@@ -1,0 +1,5 @@
+H2(k=1): coefficients a^0..a^1 identically 0: True; a^2 coefficient = -(3*theta - 2)/6; equals 1/3 - theta/2: True
+H2(k=3): coefficients a^0..a^1 identically 0: True; a^2 coefficient = (3*theta - 1)/6; equals theta/2 - 1/6: True
+H3: coefficients a^0..a^3 identically 0: True; a^4 coefficient = -(2*theta - 1)/24; equals 1/24 - theta/12: True
+H4: coefficients a^0..a^3 identically 0: True; a^4 coefficient = -theta**2*(3*theta**2 - 6*theta + 2)/24; equals theta**2*(-3*theta**2 + 6*theta - 2)/24: True
+VERIFIED

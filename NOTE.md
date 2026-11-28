@@ -1,7 +1,7 @@
 # MathOverflow 293913: maximal H(X,Y) for independent X, Y with P(X = Y) = ε
 
 Ming-Chih Kao, 28 November 2026. Written with Claude Code agents (see README §5).
-Preliminary version 0.6.0 (v0.6.0: the end ranges, Corollary 3.1 for every 0 < ε < 1/q; v0.5.0: Theorem 4 and Corollary 4.1, q = 3 computer-assisted; v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
+Preliminary version 0.7.0 (v0.7.0: Theorem 5 and Corollary 5.1, q = 5 computer-assisted; v0.6.0: the end ranges, Corollary 3.1 for every 0 < ε < 1/q; v0.5.0: Theorem 4 and Corollary 4.1, q = 3 computer-assisted; v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
 from the Astra 6.2 and Gemini 4 Neon pre-publication reviews; v0.3.0: Theorem 3; v0.4.0: Corollary 3.1; v0.4.1:
 fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.4.0).
 
@@ -13,8 +13,9 @@ every 0 < ε < 1/q (v0.6.0; v0.4.0 had 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999) 
 layout and its mirror, up to a common permutation. So for these ten q MO 293913 is answered for every ε (end ranges, v0.6.0: Lemma C computer-assisted, Lemma T a paper proof; Fable: CORRECT WITH MINOR FIXES, applied, reviews/fable-end-ranges.md). Fable refereed both (CORRECT WITH MINOR FIXES, applied); Astra 6.2 and Gemini 4 Neon reviewed the v0.4.0
 package and found both CORRECT (their fixes are applied in v0.4.1). Theorem 4 (q = 3) reduces the problem to a
 priced problem and a certified statement (C); Corollary 4.1 (computer-assisted, FLINT/Arb) settles q = 3 for
-9.18·10⁻⁷ ≤ 3ε ≤ 0.8416 (Fable: CORRECT WITH MINOR FIXES, applied). OPEN: odd q ≥ 7 outside the list, the q = 3
-end ranges, and q = 5. Theorem 2 is checked in Lean 4 / Mathlib
+9.18·10⁻⁷ ≤ 3ε ≤ 0.8416 (Fable: CORRECT WITH MINOR FIXES, applied). Theorem 5 (q = 5, v0.7.0) is the same priced-problem method with a structure lemma (at most three values, Rolle test);
+Corollary 5.1 (computer-assisted) settles q = 5 for 6.82·10⁻¹² ≤ 5ε ≤ 0.9942 (Fable: CORRECT WITH MINOR FIXES, applied, reviews/fable-theorem5.md). OPEN: odd q ≥ 7
+outside the list, and the q = 3 and q = 5 end ranges. Theorem 2 is checked in Lean 4 / Mathlib
 (Lean v4.33.1, Mathlib 0df444a; axioms propext, Classical.choice, Quot.sound only; see §Lean); Theorems 1 and 3 are
 not in Lean.
 
@@ -391,7 +392,9 @@ positive for every 0 < a ≤ a₁, and qε(a₁) ≤ 0.9999. Here a₁ is the IE
    for k < v, where v = 2 for M₀, M₁ and v = 4 for M₂, M₃, and checks c_v > 0. The exact values are
    c₂(M₀) = (m + 2)/(6q), c₂(M₁) = (m − 1)/(6q), c₄(M₂) = 1/(24q) and c₄(M₃) = m²(m² − 2m − 2)/(24q⁴) for all ten q
    (and for q = 5). These are the leading terms predicted by the normal-form expansions of the Fable and Gemini 4
-   Neon brainstorms; for general m they are not proved here (the referee checked c₂(M₀) by hand) and are not used; for M₃ the sign is that of m² − 2m − 2, positive for
+   Neon brainstorms; since v0.7.0 they are proved for every θ (the coefficients of a⁰, …, a^{v−1} vanish identically and the leading
+   ones have these closed forms, as polynomials in θ) by the exact symbolic computation `code/cusp_symbolic.py`
+   (sympy); Lemma C does not use this; for M₃ the sign is that of m² − 2m − 2, positive for
    m ≥ 3 and negative for m = 2 (q = 5: c₄ = −1/1875, so the program reports NOT CERTIFIED, as it should).
 2. Taylor's theorem: M(a) = Σ_{k<10} c_k a^k + (M⁽¹⁰⁾(ξ)/10!) a¹⁰ with ξ ∈ (0, a). An enclosure R of M⁽¹⁰⁾(ξ)/10! for
    all ξ ∈ [0, a₁] is the 10th Taylor coefficient computed in ball arithmetic at the ball point A = [0, a₁]. Every
@@ -457,8 +460,8 @@ In each case (H1)–(H4) hold ((H1) automatically), and Theorem 3 gives the clai
 
 Together with Theorem 1 (ε ≥ 1/q) and ε = 0 (disjoint supports of sizes m and m + 1), this answers MO 293913 for these
 ten values of q and every ε. The (H2) and (H4) parts of Lemma T hold for every m ≥ 3. The closed forms of the cusp leading
-coefficients in step 1 are observed for the ten q (and q = 5), not proved for general m, and Lemma C itself is a
-per-q computation.
+coefficients in step 1 hold for every m (`code/cusp_symbolic.py`, v0.7.0), so near ε = 1/q (H2)–(H4) hold for every
+m ≥ 3 at leading order; Lemma C itself is a per-q computation.
 
 *Remark on `q3_certify.c` (v0.5.0), from Astra's review of the one change in v0.5.0 that Fable had not refereed.* A box
 whose certified upper bound on σ is ≤ 0 is accepted, because all its chamber points lie on the B-line. Astra found
@@ -558,13 +561,108 @@ Theorem 3 form can work there (Remark 2). The priced problem is a 2-D problem fo
 the symmetry of Φ_λ and the Gibbs closure (Lemma 4.3). (2) Not covered: 3ε > 0.8416 (λ < 3.2) and 3ε < 9.18·10⁻⁷ (λ > 30).
 As λ ↓ 3 the landscape of Φ_λ becomes very flat. A ridge leaves p* with Φ_λ − Ψ(λ) ≈ −7.6·10⁻⁸ at distance 10⁻³
 (λ = 3.1), so the λ-slabs must shrink. For λ ≳ 32, (1 − 2t) at the B-point drops below double resolution. Both end
-ranges need an asymptotic argument. (3) q = 5 is open. The same reduction applies, but the chamber is 4-dimensional.
+ranges need an asymptotic argument. (3) q = 5: see Theorem 5 (v0.7.0), which reduces the 4-dimensional chamber to lines and 2-D families.
+
+## Theorem 5 (q = 5, computer-assisted): the priced problem again
+
+Notation of Theorem 4 with q = 5: Φ_λ(p) = H(p) + log Σ_i e^{−λp_i} on laws p of A = {0, …, 4}, Ψ(λ) = max_p Φ_λ(p), and G_λ
+the Gibbs map. Lemmas 4.1–4.3 hold for every q, with the same proofs. (H4) fails for q = 5 near ε = 1/5 (the cusp
+coefficient c₄(M₃) = −1/1875 < 0), so Theorem 3 cannot be used; the 4-dimensional simplex is reduced to a few 1- and 2-
+dimensional families instead.
+
+**Lemma 5.1 (structure of maximisers).** Let λ > 0 and let p maximise Φ_λ. Put Z = Σ_j e^{−λp_j} and
+f(x) = λ² x e^{−λx}/Z. Then:
+- (a) every p_i > 0;
+- (b) there is a constant c with log p_i + (λ/Z)e^{−λp_i} = c for all i, so every value of p is a root of
+  h(x) = log x + (λ/Z)e^{−λx} − c;
+- (c) h has at most three roots in (0, ∞), so p takes at most three distinct values;
+- (d) if p takes three distinct values, exactly one coordinate carries the middle one;
+- (e) (Rolle) if x < x′ are two values of p, then f(ξ) = 1 for some ξ ∈ (x, x′).
+
+*Proof.* (a) If p_j = 0 < p_i, moving mass t from i to j increases H at rate +∞ as t → 0+ (φ′(0+) = +∞), while
+log Z has bounded derivative, so p is not a maximiser. (b) p is an interior maximiser, and ∂Φ_λ/∂p_i = −log p_i − 1 −
+λe^{−λp_i}/Z; Lagrange makes this independent of i. (c) h′(x) = 1/x − (λ²/Z)e^{−λx} = (1 − f(x))/x. Since x e^{−λx} is
+increasing on (0, 1/λ] and decreasing on [1/λ, ∞), {f > 1} is an open interval (possibly empty), so h′ is > 0, then
+< 0, then > 0 (some pieces possibly empty), and h has at most three roots. (d) Write h′ > 0 on (0, z₁), h′ < 0 on (z₁, z₂) and h′ > 0 on (z₂, ∞) (if f ≤ 1 everywhere, h is increasing and has
+one root). Let x_a < x_b < x_c be three roots. If x_b ≥ z₂, then h is increasing on [x_b, ∞), so h > 0 after x_b,
+contradicting h(x_c) = 0. If x_b ≤ z₁, then h is increasing on (0, x_b], so h < 0 before x_b, contradicting h(x_a) = 0.
+So z₁ < x_b < z₂ and h′(x_b) < 0, i.e. f(x_b) > 1. If two coordinates i ≠ j had p_i = p_j = x_b, the second derivative of Φ_λ along p + t(e_i − e_j) at
+t = 0 would be −2/x_b + 2λ²e^{−λx_b}/Z = (2/x_b)(f(x_b) − 1) > 0 (the log Z part is λ²[r_i + r_j − (r_i − r_j)²] with
+r = G_λ(p)), so p would not be a maximiser. (e) Rolle's theorem for h on [x, x′]. ∎
+
+So, up to a permutation, a maximiser lies on one of:
+- the line L₁ = {(s, t, t, t, t) : t = (1 − s)/4, 0 ≤ s ≤ 1};
+- the line L₂ = {p₂(s) = (s, s, t, t, t) : t = (1 − 2s)/3, 0 ≤ s ≤ 1/2};
+- the interior of one of the families F(n₁, 1, n₃), (n₁, n₃) ∈ {(1, 3), (2, 2), (3, 1)}: values s₁ > s₂ > s₃ > 0 with
+  multiplicities n₁, 1, n₃ (so s₂ = 1 − n₁s₁ − n₃s₃, and 1/5 ≤ s₁ ≤ 1/n₁, 0 ≤ s₃ ≤ 1/5).
+(Two distinct values with multiplicities (k, 5 − k) give L₁ (k ∈ {1, 4}) or L₂ (k ∈ {2, 3}); one value is the uniform law,
+which lies on both lines.)
+
+**Certified statement (C5).** Let Λ = [λ_lo, λ_hi] with 5 < λ_lo. For every λ ∈ Λ there are closed intervals I_A(λ) ⊂
+(1/5, 1/2] and I_B(λ) ⊂ [0, 1/5) (constant on each slab of the certificate) such that every maximiser of Φ_λ is, up to
+permutation, p₂(s) with s ∈ I_A(λ) ∪ I_B(λ), and ψ_λ(s) = Φ_λ(p₂(s)) is strictly concave on I_A(λ) and on I_B(λ).
+
+**Theorem 5.** Assume (C5) on Λ. For λ ∈ Λ let s_A(λ) be the maximiser of ψ_λ on I_A(λ), p\* = p₂(s_A(λ)),
+r\* = G_λ(p\*) and ε(λ) = ⟨p\*, r\*⟩. Then ε is continuous and non-increasing on Λ, and for every ε with
+ε(λ_hi) ≤ ε ≤ ε(λ_lo) there is λ ∈ Λ with ε(λ) = ε. For each such λ, the maximum of H(X, Y) over independent X, Y with
+P(X = Y) = ε equals Ψ(λ) + λε, and it is attained exactly at (p\*, r\*) and (r\*, p\*), up to one common permutation of
+A. Here p\* = (x₁, x₁, x₃, x₃, x₃) and r\* = (y₁, y₁, y₃, y₃, y₃) with x₁ > y₁ and x₃ < y₃. This is the balanced
+two-block layout (m = 2) and its mirror.
+
+*Proof.* The proof of Theorem 4 applies word for word, with (C) replaced by (C5), p_A(t) by p₂(s), and "t < 1/3" by
+"s > 1/5". In step (i), G_λ(p\*) = (w₁, w₁, w₂, w₂, w₂) with w₁ < w₂ (as s > t and λ > 0), and 2w₁ + 3w₂ = 1, so
+G_λ(p\*) = p₂(w₁) with w₁ < 1/5, and (C5) puts w₁ in I_B. In step (iv), x₁ = s > 1/5 > w₁ = y₁ and x₃ = t < 1/5 < w₂ = y₃.
+The hypothesis λ_lo > 5 is not used in the proof; the certificate needs it. ∎
+
+### The certificate for (C5) (`code/q5_certify.c`, FLINT/Arb, 128-bit balls)
+
+For each λ-slab Λ′ (adaptive width), take a reference point p_ref = p₂(s_ref) with s_ref ≈ s_A at the slab's middle
+(any point works; Φ_λ(p_ref) ≤ Ψ(λ)). The program certifies, for all λ ∈ Λ′:
+1. (L₂) ψ_λ″ < 0 on I_A and I_B (ball evaluation of ψ″ = −Σ_k n_k c_k²/v_k + λ²[Σ_k n_k r_k c_k² − (Σ_k n_k r_k c_k)²],
+   with v = (s, t), n = (2, 3), c = (1, −2/3), r_k = e^{−λv_k}/Z, and −n_k c_k²/v_k ≤ −n_k c_k²/sup v_k, so that I_B may start at 0
+   and I_A may end at 1/2). I_A, I_B are the largest intervals around the numerical maximisers, from a fixed list of
+   half-widths, on which this succeeds. Then FAR (below) on [0, 1/2] ∖ (I_A ∪ I_B).
+2. (L₁) FAR on [0, 1].
+3. (families) every box of a grid over [1/5 − 10⁻⁹, 1/n₁ + 10⁻⁹] × [−10⁻⁹, 1/5 + 10⁻⁹] (in (s₁, s₃); this contains
+   [1/5, 1/n₁] × [0, 1/5] despite the rounding of the doubles 0.2 and 1/n₁) is certainly outside {s₁ ≥ s₂ ≥ s₃ ≥ 0}, or
+   passes FAR, or passes ROLLE. The family tests conclude only about ordered points s₁ > s₂ > s₃ > 0; every other
+   three-valued law is a permutation of such a point.
+- FAR: Φ_λ(p) < Φ_λ(p_ref) on the box for all λ ∈ Λ′, by the naive ball enclosure or the mean-value form of
+  D = Φ_λ(p) − Φ_λ(p_ref) in (λ, parameters) (∂_λD = ⟨p_ref, r_ref⟩ − ⟨p, r⟩).
+- ROLLE: sup f < 1 on [inf s₂, sup s₁] or on [inf s₃, sup s₂] (Z enclosed over the box and Λ′; the ξ-interval is split
+  into 8 pieces). By Lemma 5.1(e), no point of the box with s₁ > s₂ > s₃ is then a maximiser. The box points with s₁ = s₂
+  or s₂ = s₃ lie on L₁ or L₂, which steps 1–2 handle.
+
+So by Lemma 5.1 every maximiser is a permutation of p₂(s) with s ∈ I_A ∪ I_B: this is (C5). At λ_lo and λ_hi the program
+brackets s_A by certified signs of ψ′ at two points of I_A (of the first or last slab), checks ψ″ < 0 on the bracket,
+and prints certified lower and upper bounds of 5ε(λ), rounded outward to doubles. It checks I_A ⊂ (1/5, 1/2] and
+I_B ⊂ [0, 1/5) exactly. It prints
+CERTIFIED and exits 0 only if every slab and both end enclosures succeed. Negative tests (environment variables, never
+used in the runs): shifting p_ref by 0.01 (`Q5TEST_SHIFT=0.01`) or disabling ROLLE (`Q5TEST_NOROLLE=1`) makes the
+λ ∈ [8, 8.05] run fail.
+
+### The runs (v0.7.0)
+
+`code/q5_certify.out` holds five runs of the committed source (`cc -O2 q5_certify.c -lflint -lmpfr -lgmp -lm`;
+`./q5_certify lam_lo lam_hi h0`), on λ ∈ [5.01, 5.03], [5.03, 5.1], [5.1, 5.5], [5.5, 40] and [40, 80] (v0.7.0; the
+runs were redone after the referee's fixes). Consecutive runs share their end points (the same decimal strings, hence the
+same doubles), so together they cover λ ∈ [5.01d, 80], where 5.01d = 5.0099999999999998 is the double nearest 5.01 (only
+the ε-range below is claimed). Each run printed CERTIFIED and exited 0. The certified, outward-rounded ends are
+5ε(80) ∈ [6.5468·10⁻¹², 6.8137·10⁻¹²] and 5ε(5.01d) ∈ [0.994258727, 0.994262709].
+
+**Corollary 5.1 (computer-assisted).** For q = 5 and every ε with 6.82·10⁻¹² ≤ 5ε ≤ 0.9942, H(X, Y) is maximised exactly at
+the pair (p\*, r\*) of Theorem 5 for the λ with ε(λ) = ε (the balanced two-block layout: two coordinates (x₁, y₁), three
+coordinates (x₃, y₃), x₁ > y₁, x₃ < y₃) and at its mirror, up to one common permutation of the values, and nowhere else.
+
+Remarks. (1) Lemma 5.1 replaces the counting step of Theorem 3. The Rolle test needs (H2) only near the two-block
+maximisers (there f(x₁), f(x₃) < 1), not (H4). (2) Not covered: the two end ranges, 5ε > 0.9942 (λ < 5.01; the landscape
+flattens as λ ↓ 5) and 5ε < 6.82·10⁻¹² (λ > 80; the double-precision brackets of s_A lose accuracy).
 
 **Status of odd q.** Conjecture: for odd q and 0 < ε < 1/q the maximisers are exactly the balanced two-block
 layouts (m coordinates (x₁, y₁), m + 1 coordinates (x₃, y₃)) and their mirrors. PROVED (computer-assisted, Corollary
 3.1, full range since v0.6.0) for q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and every 0 < ε < 1/q, and (Corollary 4.1) for
-q = 3 and 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416. Still OPEN: the q = 3 end ranges, all other odd q ≥ 7 (prove (H2)–(H4) in
-general), and q = 5.
+q = 3 and 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416, and (Corollary 5.1, v0.7.0) for q = 5 and 6.82·10⁻¹² ≤ 5ε ≤ 0.9942. Still OPEN:
+the q = 3 and q = 5 end ranges, and all other odd q ≥ 7 (prove (H2)–(H4) in general).
 
 ## Lean
 
