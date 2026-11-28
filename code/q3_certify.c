@@ -226,7 +226,7 @@ static int concave(double t0,double t1){
       arf_clear(u); arb_clear(v); }
     arb_mul_ui(x,w[0],4,PREC); arb_addmul_ui(x,w[1],2,PREC); arb_sub(y,w[1],w[0],PREC); arb_mul(y,y,y,PREC); arb_mul_ui(y,y,4,PREC); arb_sub(x,x,y,PREC);
     arb_mul(y,LAM,LAM,PREC); arb_addmul(h,x,y,PREC); ok=arb_is_negative(h);
-    if(ok){ arf_t u; arf_init(u); arb_get_ubound_arf(u,h,PREC); double ud=arf_get_d(u,ARF_RND_UP); if(ud>CMAX) CMAX=ud; arf_clear(u);} }
+    if(ok){ arf_t u; arf_init(u); arb_get_ubound_arf(u,h,PREC); double ud=arf_get_d(u,ARF_RND_CEIL);   /* u < 0: round toward +inf (v0.7.1 fix) */ if(ud>CMAX) CMAX=ud; arf_clear(u);} }
   arb_clear(T); arb_clear(S); arb_clear(h); arb_clear(x); arb_clear(y); for(int i=0;i<3;i++){ arb_clear(p[i]); arb_clear(w[i]); } return ok; }
 static int cert_conc(double a,double b,int d){ if(concave(a,b)) return 1; if(d>40) return 0; double m=0.5*(a+b); return cert_conc(a,m,d+1)&&cert_conc(m,b,d+1); }
 static int cert_line(double a,double b,int d){ /* far on [a,b] minus I_A, I_B */
@@ -266,9 +266,12 @@ static int eps_at(double lam,double a,double b,arb_t qe){
   for(int it=0;it<120;it++){ double m=0.5*(lo+hi); if(m<=lo||m>=hi) break; arb_set_d(T,m); pA(p,T,S); grads(g,pw,L,p);
     arb_mul_2exp_si(dt,g[0],1); arb_neg(dt,dt); arb_add(dt,dt,g[1],PREC); arb_add(dt,dt,g[2],PREC);
     if(arb_is_positive(dt)){ lo=m; clo=1; } else if(arb_is_negative(dt)){ hi=m; chi=1; } else break; }
-  if(clo&&chi){ iv(T,lo,hi); pA(p,T,S); grads(g,pw,L,p); arb_mul_ui(qe,pw,3,PREC); ok=1; }
+  if(clo&&chi){ iv(T,lo,hi); pA(p,T,S); grads(g,pw,L,p); arb_mul_ui(qe,pw,3,PREC); ok=arb_is_finite(qe); }
   arb_clear(L); arb_clear(T); arb_clear(S); arb_clear(pw); arb_clear(dt); for(int i=0;i<3;i++){ arb_clear(p[i]); arb_clear(g[i]); } return ok; }
 static double FA0,FA1,LA0,LA1; static long lastnb;
+/* sign of 3x - 1, certified in Arb (0 if undecided) */
+static int third_cmp(double x){ arb_t t; arb_init(t); arb_set_d(t,x); arb_mul_ui(t,t,3,PREC); arb_sub_ui(t,t,1,PREC);
+  int s=arb_is_positive(t)?1:(arb_is_negative(t)?-1:0); arb_clear(t); return s; }
 int main(int argc,char**argv){
   setvbuf(stdout,NULL,_IOLBF,0);
   if(argc<3){ fprintf(stderr,"usage: %s lam_lo lam_hi [h0] [budget]\n",argv[0]); return 2; }
@@ -291,7 +294,7 @@ int main(int argc,char**argv){
       for(int tr=0;tr<12&&!okc;tr++){
         IA0=(double)(fminl(ta0,ta1)-sa-da); IA1=(double)(fmaxl(ta0,ta1)+sa+da);
         IB0=(double)(fminl(tb0,tb1)-sb-db); IB1=(double)(fmaxl(tb0,tb1)+sb+db);
-        if(IA0>0&&IA1<1.0/3&&IB0>1.0/3&&IB1<0.5&&cert_conc(IA0,IA1,0)&&cert_conc(IB0,IB1,0)) okc=1; else { da*=0.5L; db*=0.5L; } }
+        if(IA0>0&&third_cmp(IA1)<0&&third_cmp(IB0)>0&&IB1<0.5&&cert_conc(IA0,IA1,0)&&cert_conc(IB0,IB1,0)) okc=1; else { da*=0.5L; db*=0.5L; } }
       if(okc){ if(cert_conc(0,IA1,0)) IA0=0; if(cert_conc(IB0,0.5,0)) IB1=0.5; }
       if(okc){ CMAX=-INFINITY; okc=cert_conc(IA0,IA1,0); KAPA=-CMAX; CMAX=-INFINITY; okc=okc&&cert_conc(IB0,IB1,0); KAPB=-CMAX;
         if(!tsbound(ta0,ta1,IA0,IA1,&TSA0,&TSA1)) KAPA=0;   /* STRIPC disabled on I_A */

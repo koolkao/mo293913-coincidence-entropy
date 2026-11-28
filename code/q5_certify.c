@@ -31,6 +31,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <string.h>
 #include <time.h>
 #include <flint/arb.h>
 #define PREC 128
@@ -119,7 +120,7 @@ static int far(const Lay *L,const double *lo,const double *hi){
 /* sup of f(xi) = lam^2 xi e^{-lam xi}/Z over xi in [a,b] (a >= 0), lam in LAM, Z a ball: < 1 certified? */
 static int fsub1(const arb_t a,const arb_t b,const arb_t Z){
   arf_t al,bh; arf_init(al); arf_init(bh); arb_get_lbound_arf(al,a,PREC); arb_get_ubound_arf(bh,b,PREC); if(arf_sgn(al)<0) arf_zero(al);
-  double A=arf_get_d(al,ARF_RND_DOWN), B=arf_get_d(bh,ARF_RND_UP); int ok=1; arb_t X,f; arb_init(X); arb_init(f);
+  double A=arf_get_d(al,ARF_RND_FLOOR), B=arf_get_d(bh,ARF_RND_CEIL); int ok=1; arb_t X,f; arb_init(X); arb_init(f);
   if(!(A<=B)){ ok=0; goto out; }
   for(int i=0;i<8&&ok;i++){ double x0=A+(B-A)*i/8, x1= i==7?B:A+(B-A)*(i+1)/8; iv(X,x0,x1);
     arb_mul(f,LAM,X,PREC); arb_neg(f,f); arb_exp(f,f,PREC); arb_mul(f,f,X,PREC); arb_mul(f,f,LAM,PREC); arb_mul(f,f,LAM,PREC);
@@ -188,7 +189,7 @@ static int end_eps(double x,arb_t e5,double ia0,double ia1){
     if(ia0<=a && b<=ia1 && dpsi_sign(a,LAM)>0 && dpsi_sign(b,LAM)<0 && concave_iv(a,b,0)){ ok=1;
       arb_t P[2],v[3],r[3],Z,t; arb_init(P[0]); arb_init(P[1]); arb_init(Z); arb_init(t); for(int k=0;k<3;k++){ arb_init(v[k]); arb_init(r[k]); }
       iv(P[0],a,b); vals(v,&LINE2,P); gibbs(r,Z,&LINE2,LAM,v); arb_zero(e5);
-      for(int k=0;k<2;k++){ arb_mul(t,v[k],r[k],PREC); arb_addmul_si(e5,t,LINE2.n[k],PREC); } arb_mul_ui(e5,e5,5,PREC);
+      for(int k=0;k<2;k++){ arb_mul(t,v[k],r[k],PREC); arb_addmul_si(e5,t,LINE2.n[k],PREC); } arb_mul_ui(e5,e5,5,PREC); if(!arb_is_finite(e5)) ok=0;
       arb_clear(P[0]); arb_clear(P[1]); arb_clear(Z); arb_clear(t); for(int k=0;k<3;k++){ arb_clear(v[k]); arb_clear(r[k]); } } }
   return ok; }
 /* one slab: returns 1 if certified */
@@ -208,7 +209,7 @@ static int slab(double l0,double l1){
   { arb_t t; arb_init(t); int ok; arb_set_d(t,IB1); arb_mul_ui(t,t,5,PREC); arb_sub_ui(t,t,1,PREC); ok=arb_is_negative(t);
     arb_set_d(t,IA0); arb_mul_ui(t,t,5,PREC); arb_sub_ui(t,t,1,PREC); ok=ok&&arb_is_positive(t); arb_clear(t); if(!ok) return 0; }
   budget=4000000;
-  if(!line_far(&LINE2,0,IB0,0) && IB0>0) return 0;
+  if(IB0>0 && !line_far(&LINE2,0,IB0,0)) return 0;
   if(!line_far(&LINE2,IB1,IA0,0)) return 0;
   if(IA1<0.5 && !line_far(&LINE2,IA1,0.5,0)) return 0;
   if(!line_far(&LINE1,0,1,0)) return 0;
@@ -219,9 +220,17 @@ static int slab(double l0,double l1){
     int G=8; for(int i=0;i<G;i++) for(int j=0;j<G;j++)
       if(!fam_box(L,s1lo+(s1hi-s1lo)*i/G, i==G-1?s1hi:s1lo+(s1hi-s1lo)*(i+1)/G, s3lo+(s3hi-s3lo)*j/G, j==G-1?s3hi:s3lo+(s3hi-s3lo)*(j+1)/G,0)) return 0; }
   return 1; }
-/* print certified bounds lo <= x <= hi as doubles rounded outward */
+/* print certified bounds lo <= x <= hi: the bounds are rounded outward to doubles, and each double d is printed as a
+   17-significant-digit decimal that is certified (Arb comparison of the parsed decimal with d) to lie on the outer side
+   of d; if the nearest decimal does not, d is moved outward by one ulp and the check is repeated. */
+static void pr_dec(char *buf,double d,int up){ arb_t a,b; arb_init(a); arb_init(b); arb_set_d(b,d); double e=d;
+  for(int it=0;it<100;it++){ snprintf(buf,64,"%.16e",e); arb_set_str(a,buf,PREC);
+    if(up ? arb_ge(a,b) : arb_le(a,b)) break; e=nextafter(e, up?INFINITY:-INFINITY); }
+  if(!(up ? arb_ge(a,b) : arb_le(a,b))){ printf("FAILED: could not print an outward decimal\n"); exit(1); }
+  arb_clear(a); arb_clear(b); }
 static void pr_bounds(const char *nm,const arb_t x){ arf_t l,h; arf_init(l); arf_init(h); arb_get_lbound_arf(l,x,PREC); arb_get_ubound_arf(h,x,PREC);
-  printf("%s in [%.17g, %.17g] (certified, outward-rounded)\n",nm,arf_get_d(l,ARF_RND_FLOOR),arf_get_d(h,ARF_RND_CEIL)); arf_clear(l); arf_clear(h); }
+  char bl[64],bh[64]; pr_dec(bl,arf_get_d(l,ARF_RND_FLOOR),0); pr_dec(bh,arf_get_d(h,ARF_RND_CEIL),1);
+  printf("%s in [%s, %s] (certified; printed decimals rounded outward)\n",nm,bl,bh); arf_clear(l); arf_clear(h); }
 int main(int argc,char**argv){
   setvbuf(stdout,NULL,_IOLBF,0);
   if(argc<3){ fprintf(stderr,"usage: %s lam_lo lam_hi [h0]\n",argv[0]); return 2; }

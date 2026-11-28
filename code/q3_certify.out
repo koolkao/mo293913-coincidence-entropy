@@ -1,15 +1,89 @@
 ### ./q3_certify 3.2 3.25 1e-3   (nice 15, shared 14-core machine)
+lam=[3.2, 3.201] h=0.001 IA=[0,0.262804] IB=[0.396357,0.5] slabs=1 boxes=176539 fails=0 cnt far 6/76950 fibA 4809 stripA 2936 fibB 6351 stripB 2005 stripcA 47 stripcB 66  4s
+lam=[3.209471515, 3.211884919] h=0.00241 IA=[0,0.261537] IB=[0.398334,0.5] slabs=7 boxes=2267638 fails=1 cnt far 42/983270 fibA 60096 stripA 43063 fibB 89422 stripB 26907 stripcA 204 stripcB 217  58s
+lam=[3.222107516, 3.225019776] h=0.00291 IA=[0,0.259569] IB=[0.401032,0.5] slabs=13 boxes=4706534 fails=3 cnt far 78/2043467 fibA 120886 stripA 92764 fibB 186868 stripB 52898 stripcA 347 stripcB 434  119s
+lam=[3.234652151, 3.237355406] h=0.0027 IA=[0,0.257522] IB=[0.403671,0.5] slabs=18 boxes=6762409 fails=5 cnt far 104/2936682 fibA 173726 stripA 136055 fibB 267868 stripB 74318 stripcA 420 stripcB 681  171s
+lam=[3.245438139, 3.25] h=0.00594 IA=[0,0.256252] IB=[0.405637,0.5] slabs=21 boxes=7840598 fails=5 cnt far 119/3403852 fibA 201818 stripA 157131 fibB 311306 stripB 86042 stripcA 433 stripcB 759  198s
 q*eps(lam_lo) in [0.841604122140540 +/- 5.34e-16] (certified)
 q*eps(lam_hi) in [0.807376502829526 +/- 4.74e-16] (certified)
-CERTIFIED lambda in [3.2000000000000002, 3.25]: slabs 21, boxes 7840598, failed slab attempts 5, min h 0.001, 214 s
+CERTIFIED lambda in [3.2000000000000002, 3.25]: slabs 21, boxes 7840598, failed slab attempts 5, min h 0.001, 198 s
 EXIT 0
 ### ./q3_certify 3.25 3.3 1e-3   (nice 15, shared 14-core machine)
+lam=[3.25, 3.251] h=0.001 IA=[0,0.254801] IB=[0.406896,0.5] slabs=1 boxes=80279 fails=0 cnt far 5/35323 fibA 1624 stripA 1574 fibB 2998 stripB 593 stripcA 34 stripcB 126  2s
+lam=[3.26275603, 3.267582839] h=0.00483 IA=[0,0.253705] IB=[0.40893,0.5] slabs=7 boxes=1196945 fails=0 cnt far 35/519367 fibA 30721 stripA 26298 fibB 47232 stripB 10797 stripcA 134 stripcB 636  30s
+lam=[3.277936344, 3.283238594] h=0.0053 IA=[0,0.251604] IB=[0.411649,0.5] slabs=10 boxes=2440241 fails=1 cnt far 49/1061249 fibA 61152 stripA 46724 fibB 95971 stripB 21537 stripcA 172 stripcB 781  62s
+lam=[3.290131519, 3.299092321] h=0.00896 IA=[0,0.250594] IB=[0.413449,0.5] slabs=12 boxes=3136163 fails=1 cnt far 57/1362236 fibA 79996 stripA 61173 fibB 123839 stripB 27674 stripcA 183 stripcB 824  81s
 q*eps(lam_lo) in [0.807376502829526 +/- 4.74e-16] (certified)
 q*eps(lam_hi) in [0.775007684311606 +/- 3.61e-16] (certified)
-CERTIFIED lambda in [3.25, 3.2999999999999998]: slabs 13, boxes 3176692, failed slab attempts 1, min h 0.001, 86 s
+CERTIFIED lambda in [3.25, 3.2999999999999998]: slabs 13, boxes 3176692, failed slab attempts 1, min h 0.001, 81 s
 EXIT 0
 ### ./q3_certify 3.3 30 1e-3   (nice 15, shared 14-core machine)
+lam=[3.3, 3.301] h=0.001 IA=[0,0.247727] IB=[0.415822,0.5] slabs=1 boxes=43627 fails=0 cnt far 4/19388 fibA 802 stripA 1143 fibB 1490 stripB 342 stripcA 0 stripcB 111  1s
+lam=[3.31275603, 3.317582839] h=0.00483 IA=[0,0.24675] IB=[0.417566,0.5] slabs=7 boxes=634865 fails=0 cnt far 28/274673 fibA 16302 stripA 14064 fibB 25561 stripB 5480 stripcA 117 stripcB 534  15s
+lam=[3.332014998, 3.342619497] h=0.0106 IA=[0,0.245279] IB=[0.420109,0.5] slabs=10 boxes=1328960 fails=0 cnt far 40/574304 fibA 33660 stripA 28409 fibB 55237 stripB 11272 stripcA 141 stripcB 653  33s
+lam=[3.356405346, 3.37432695] h=0.0179 IA=[0,0.243433] IB=[0.423181,0.5] slabs=12 boxes=1965136 fails=0 cnt far 48/848441 fibA 49799 stripA 43068 fibB 82729 stripB 15190 stripcA 147 stripcB 713  50s
+lam=[3.37432695, 3.397625036] h=0.0233 IA=[0,0.242091] IB=[0.42534,0.5] slabs=13 boxes=2326359 fails=0 cnt far 52/1004302 fibA 58749 stripA 51708 fibB 98370 stripB 18144 stripcA 148 stripcB 737  59s
+lam=[3.397625036, 3.427912546] h=0.0303 IA=[0,0.240367] IB=[0.428028,0.5] slabs=14 boxes=2684410 fails=0 cnt far 56/1157272 fibA 68222 stripA 60667 fibB 114778 stripB 20829 stripcA 150 stripcB 753  68s
+lam=[3.427912546, 3.46728631] h=0.0394 IA=[0,0.238165] IB=[0.431339,0.5] slabs=15 boxes=3038631 fails=0 cnt far 61/1310050 fibA 77402 stripA 67030 fibB 129756 stripB 23198 stripcA 150 stripcB 755  78s
+lam=[3.46728631, 3.518472203] h=0.0512 IA=[0,0.235372] IB=[0.435356,0.5] slabs=16 boxes=3369548 fails=0 cnt far 66/1451593 fibA 85996 stripA 73081 fibB 144900 stripB 25550 stripcA 150 stripcB 766  86s
+lam=[3.518472203, 3.585013864] h=0.0665 IA=[0,0.231864] IB=[0.440145,0.5] slabs=17 boxes=3638599 fails=0 cnt far 74/1566227 fibA 93177 stripA 79109 fibB 157450 stripB 27043 stripcA 150 stripcB 773  93s
+lam=[3.585013864, 3.671518023] h=0.0865 IA=[0,0.22545] IB=[0.445733,0.5] slabs=18 boxes=3851950 fails=0 cnt far 84/1657241 fibA 98457 stripA 84046 fibB 167677 stripB 28120 stripcA 150 stripcB 781  99s
+lam=[3.671518023, 3.78397343] h=0.112 IA=[0,0.213772] IB=[0.452085,0.5] slabs=19 boxes=4015595 fails=0 cnt far 97/1727160 fibA 102314 stripA 87076 fibB 175582 stripB 28701 stripcA 152 stripcB 792  103s
+lam=[3.78397343, 3.930165459] h=0.146 IA=[0,0.200092] IB=[0.459081,0.5] slabs=20 boxes=4131478 fails=0 cnt far 121/1776312 fibA 105121 stripA 89554 fibB 181439 stripB 29136 stripcA 152 stripcB 799  106s
+lam=[3.930165459, 4.120215097] h=0.19 IA=[0,0.184372] IB=[0.466498,0.5] slabs=21 boxes=4205897 fails=0 cnt far 167/1807388 fibA 106830 stripA 91275 fibB 185716 stripB 29401 stripcA 153 stripcB 816  108s
+lam=[4.120215097, 4.367279626] h=0.247 IA=[0,0.166685] IB=[0.473998,0.5] slabs=22 boxes=4253056 fails=0 cnt far 345/1826667 fibA 107940 stripA 92296 fibB 188602 stripB 29523 stripcA 153 stripcB 839  109s
+lam=[4.367279626, 4.52787157] h=0.161 IA=[0,0.14185] IB=[0.48249,0.5] slabs=23 boxes=4270525 fails=1 cnt far 447/1833877 fibA 108388 stripA 92697 fibB 189557 stripB 29567 stripcA 153 stripcB 876  109s
+lam=[4.52787157, 4.736641097] h=0.209 IA=[0,0.131556] IB=[0.48565,0.5] slabs=24 boxes=4286164 fails=1 cnt far 762/1839965 fibA 108729 stripA 92956 fibB 190470 stripB 29602 stripcA 154 stripcB 936  110s
+lam=[4.736641097, 4.87234129] h=0.136 IA=[0,0.115866] IB=[0.48961,0.5] slabs=25 boxes=4292703 fails=2 cnt far 918/1842510 fibA 108858 stripA 93060 fibB 190895 stripB 29609 stripcA 159 stripcB 962  110s
+lam=[4.87234129, 5.04875154] h=0.176 IA=[0,0.10915] IB=[0.491158,0.5] slabs=26 boxes=4299544 fails=2 cnt far 1217/1844977 fibA 108965 stripA 93181 fibB 191318 stripB 29613 stripcA 164 stripcB 1000  110s
+lam=[5.04875154, 5.163418203] h=0.115 IA=[0,0.0984183] IB=[0.493236,0.5] slabs=27 boxes=4307037 fails=3 cnt far 1415/1847263 fibA 109055 stripA 93234 fibB 192197 stripB 29623 stripcA 174 stripcB 1073  110s
+lam=[5.163418203, 5.312484864] h=0.149 IA=[0,0.0937399] IB=[0.494075,0.5] slabs=28 boxes=4311004 fails=3 cnt far 1687/1848673 fibA 109132 stripA 93278 fibB 192345 stripB 29627 stripcA 182 stripcB 1080  110s
+lam=[5.312484864, 5.506271524] h=0.194 IA=[0,0.0880108] IB=[0.495015,0.5] slabs=29 boxes=4316175 fails=3 cnt far 2199/1850330 fibA 109229 stripA 93314 fibB 192525 stripB 29635 stripcA 186 stripcB 1098  110s
+lam=[5.506271524, 5.632232853] h=0.126 IA=[0,0.0788293] IB=[0.496256,0.5] slabs=30 boxes=4318460 fails=4 cnt far 2435/1851085 fibA 109294 stripA 93337 fibB 192601 stripB 29636 stripcA 193 stripcB 1101  110s
+lam=[5.632232853, 5.795982581] h=0.164 IA=[0,0.0748225] IB=[0.496752,0.5] slabs=31 boxes=4321077 fails=4 cnt far 2741/1851863 fibA 109362 stripA 93361 fibB 192684 stripB 29639 stripcA 197 stripcB 1102  110s
+lam=[5.902419904, 6.040788424] h=0.138 IA=[0,0.065313] IB=[0.497728,0.5] slabs=33 boxes=4324603 fails=5 cnt far 3201/1852889 fibA 109459 stripA 93390 fibB 192792 stripB 29640 stripcA 225 stripcB 1103  110s
+lam=[6.130727962, 6.247649361] h=0.117 IA=[0,0.0582505] IB=[0.498315,0.5] slabs=35 boxes=4327571 fails=6 cnt far 3637/1853707 fibA 109546 stripA 93404 fibB 192882 stripB 29642 stripcA 247 stripcB 1103  110s
+lam=[6.323648271, 6.422446853] h=0.0988 IA=[0,0.0528866] IB=[0.498688,0.5] slabs=37 boxes=4330199 fails=7 cnt far 4016/1854449 fibA 109623 stripA 93414 fibB 192959 stripB 29643 stripcA 260 stripcB 1103  110s
+lam=[6.55088501, 6.634369813] h=0.0835 IA=[0,0.0472656] IB=[0.499018,0.5] slabs=39 boxes=4332825 fails=8 cnt far 4415/1855169 fibA 109704 stripA 93426 fibB 193031 stripB 29643 stripcA 276 stripcB 1103  110s
+lam=[6.813444713, 6.905152768] h=0.0917 IA=[0,0.0417664] IB=[0.499284,0.5] slabs=42 boxes=4336374 fails=9 cnt far 4954/1856112 fibA 109843 stripA 93448 fibB 193127 stripB 29644 stripcA 277 stripcB 1103  110s
+lam=[7.042256311, 7.14299761] h=0.101 IA=[0,0.0375081] IB=[0.499454,0.5] slabs=45 boxes=4339731 fails=10 cnt far 5487/1856975 fibA 109982 stripA 93470 fibB 193211 stripB 29647 stripcA 277 stripcB 1103  110s
+lam=[7.348938009, 7.420869815] h=0.0719 IA=[0,0.0321403] IB=[0.499627,0.5] slabs=49 boxes=4343881 fails=12 cnt far 6147/1858092 fibA 110135 stripA 93503 fibB 193323 stripB 29652 stripcA 277 stripcB 1103  111s
+lam=[7.575163538, 7.654180627] h=0.079 IA=[0,0.0288692] IB=[0.499714,0.5] slabs=52 boxes=4346826 fails=13 cnt far 6635/1858860 fibA 110240 stripA 93527 fibB 193398 stripB 29654 stripcA 277 stripcB 1103  111s
+lam=[7.872131487, 7.945477717] h=0.0733 IA=[0,0.0249722] IB=[0.499798,0.5] slabs=57 boxes=4351449 fails=15 cnt far 7439/1860066 fibA 110386 stripA 93568 fibB 193506 stripB 29657 stripcA 277 stripcB 1103  111s
+lam=[8.147786788, 8.215869143] h=0.0681 IA=[0,0.0218175] IB=[0.499854,0.5] slabs=62 boxes=4355876 fails=17 cnt far 8203/1861207 fibA 110534 stripA 93608 fibB 193618 stripB 29657 stripcA 277 stripcB 1103  111s
+lam=[8.466855252, 8.507932817] h=0.0411 IA=[0,0.0185521] IB=[0.4999,0.5] slabs=68 boxes=4361192 fails=20 cnt far 9175/1862551 fibA 110730 stripA 93652 fibB 193730 stripB 29657 stripcA 277 stripcB 1103  111s
+lam=[8.737958246, 8.787526636] h=0.0496 IA=[0,0.0162869] IB=[0.499926,0.5] slabs=74 boxes=4366322 fails=22 cnt far 10153/1863783 fibA 110907 stripA 93694 fibB 193840 stripB 29657 stripcA 277 stripcB 1103  111s
+lam=[9.066272747, 9.116815821] h=0.0505 IA=[0,0.0138716] IB=[0.499949,0.5] slabs=82 boxes=4372942 fails=25 cnt far 11448/1865392 fibA 111126 stripA 93744 fibB 193986 stripB 29657 stripcA 277 stripcB 1103  111s
+lam=[9.399050706, 9.432549706] h=0.0335 IA=[0,0.0117289] IB=[0.499965,0.5] slabs=91 boxes=4380157 fails=29 cnt far 12944/1867122 fibA 111345 stripA 93786 fibB 194138 stripB 29657 stripcA 277 stripcB 1103  111s
+lam=[9.748139637, 9.785661875] h=0.0375 IA=[0,0.00988706] IB=[0.499976,0.5] slabs=102 boxes=4389014 fails=33 cnt far 14799/1869167 fibA 111643 stripA 93829 fibB 194309 stripB 29657 stripcA 277 stripcB 1103  111s
+lam=[10.11314003, 10.14045866] h=0.0273 IA=[0,0.00823552] IB=[0.499984,0.5] slabs=114 boxes=4398694 fails=38 cnt far 16884/1871388 fibA 111975 stripA 93867 fibB 194486 stripB 29657 stripcA 277 stripcB 1103  111s
+lam=[10.47417016, 10.50778383] h=0.0336 IA=[0,0.0069003] IB=[0.499989,0.5] slabs=128 boxes=4409788 fails=43 cnt far 19303/1873887 fibA 112332 stripA 93903 fibB 194696 stripB 29657 stripcA 277 stripcB 1103  111s
+lam=[10.87096785, 10.89368443] h=0.0227 IA=[0,0.00565277] IB=[0.499993,0.5] slabs=145 boxes=4422895 fails=50 cnt far 22282/1876811 fibA 112724 stripA 93920 fibB 194924 stripB 29657 stripcA 277 stripcB 1103  111s
+lam=[11.28819718, 11.30506154] h=0.0169 IA=[0,0.00458857] IB=[0.499995,0.5] slabs=165 boxes=4438809 fails=58 cnt far 25910/1880276 fibA 113190 stripA 93940 fibB 195205 stripB 29657 stripcA 277 stripcB 1103  111s
+lam=[11.71891713, 11.73679602] h=0.0179 IA=[0,0.00370545] IB=[0.499997,0.5] slabs=189 boxes=4457639 fails=67 cnt far 30155/1884445 fibA 113731 stripA 93944 fibB 195548 stripB 29657 stripcA 277 stripcB 1103  112s
+lam=[12.16190836, 12.18272981] h=0.0208 IA=[0,0.00297485] IB=[0.499998,0.5] slabs=216 boxes=4478490 fails=77 cnt far 34948/1889002 fibA 114334 stripA 93944 fibB 195925 stripB 29657 stripcA 277 stripcB 1103  112s
+lam=[12.64140752, 12.65603777] h=0.0146 IA=[0,0.00233909] IB=[0.499999,0.5] slabs=249 boxes=4504623 fails=90 cnt far 41184/1894616 fibA 115068 stripA 93944 fibB 196313 stripB 29657 stripcA 277 stripcB 1103  112s
+lam=[13.13697659, 13.15310294] h=0.0161 IA=[0,0.00182787] IB=[0.499999,0.5] slabs=289 boxes=4536353 fails=105 cnt far 48716/1901487 fibA 115961 stripA 93944 fibB 196753 stripB 29657 stripcA 277 stripcB 1103  112s
+lam=[13.65073434, 13.66467661] h=0.0139 IA=[0,0.00141386] IB=[0.5,0.5] slabs=336 boxes=4574176 fails=123 cnt far 57986/1909419 fibA 117009 stripA 93944 fibB 197246 stripB 29657 stripcA 277 stripcB 1103  113s
+lam=[14.18863233, 14.19901824] h=0.0104 IA=[0,0.00107997] IB=[0.5,0.5] slabs=393 boxes=4621273 fails=145 cnt far 69427/1919376 fibA 118322 stripA 93944 fibB 197873 stripB 29657 stripcA 277 stripcB 1103  113s
+lam=[14.75748601, 14.76311883] h=0.00563 IA=[0,0.000811918] IB=[0.5,0.5] slabs=462 boxes=4678500 fails=172 cnt far 83476/1931357 fibA 119871 stripA 93944 fibB 198632 stripB 29657 stripcA 277 stripcB 1103  114s
+lam=[15.34851024, 15.35486283] h=0.00635 IA=[0,0.000604498] IB=[0.5,0.5] slabs=547 boxes=4751013 fails=204 cnt far 101619/1946177 fibA 121878 stripA 93944 fibB 199567 stripB 29657 stripcA 277 stripcB 1103  114s
+lam=[15.97243006, 15.97774873] h=0.00532 IA=[0,0.000442486] IB=[0.5,0.5] slabs=652 boxes=4843156 fails=244 cnt far 124524/1964943 fibA 124417 stripA 93944 fibB 200694 stripB 29657 stripcA 277 stripcB 1103  115s
+lam=[16.6259709, 16.62960237] h=0.00363 IA=[0,0.000319059] IB=[0.5,0.5] slabs=780 boxes=4957902 fails=293 cnt far 153936/1987667 fibA 127443 stripA 93944 fibB 201929 stripB 29657 stripcA 277 stripcB 1103  116s
+lam=[17.30970158, 17.31506225] h=0.00536 IA=[0,0.000226811] IB=[0.5,0.5] slabs=940 boxes=5105798 fails=353 cnt far 191258/2017308 fibA 131710 stripA 93944 fibB 203236 stripB 29657 stripcA 277 stripcB 1103  117s
+lam=[18.03031194, 18.03314675] h=0.00283 IA=[0,0.000158102] IB=[0.5,0.5] slabs=1141 boxes=5296245 fails=430 cnt far 240825/2054334 fibA 136586 stripA 93944 fibB 204844 stripB 29657 stripcA 277 stripcB 1103  119s
+lam=[18.78407713, 18.78720505] h=0.00313 IA=[0,0.000108474] IB=[0.5,0.5] slabs=1395 boxes=5546863 fails=526 cnt far 305206/2102834 fibA 143732 stripA 93944 fibB 206876 stripB 29657 stripcA 277 stripcB 1103  121s
+lam=[19.57570219, 19.5777584] h=0.00206 IA=[0,7.30004e-05] IB=[0.5,0.5] slabs=1721 boxes=5877625 fails=650 cnt far 391852/2165931 fibA 152446 stripA 93944 fibB 209484 stripB 29657 stripcA 277 stripcB 1103  124s
+lam=[20.40500349, 20.40739489] h=0.00239 IA=[0,4.82281e-05] IB=[0.5,0.5] slabs=2139 boxes=6318361 fails=808 cnt far 505700/2248965 fibA 164802 stripA 93944 fibB 213225 stripB 29657 stripcA 277 stripcB 1103  128s
+lam=[21.27692957, 21.2783903] h=0.00146 IA=[0,3.11793e-05] IB=[0.5,0.5] slabs=2684 boxes=6911304 fails=1015 cnt far 658893/2361937 fibA 180973 stripA 93944 fibB 217585 stripB 29657 stripcA 277 stripcB 1103  133s
+lam=[22.19140816, 22.19254301] h=0.00113 IA=[0,1.9736e-05] IB=[0.5,0.5] slabs=3399 boxes=7721825 fails=1286 cnt far 870379/2512046 fibA 202630 stripA 93944 fibB 223305 stripB 29657 stripcA 277 stripcB 1103  140s
+lam=[23.15172922, 23.15238443] h=0.000655 IA=[0,1.22089e-05] IB=[0.5,0.5] slabs=4348 boxes=8839052 fails=1646 cnt far 1161330/2717565 fibA 233689 stripA 93944 fibB 230897 stripB 29657 stripcA 277 stripcB 1103  150s
+lam=[24.15929599, 24.16006115] h=0.000765 IA=[0,7.3774e-06] IB=[0.5,0.5] slabs=5622 boxes=10403628 fails=2128 cnt far 1569644/3003165 fibA 276671 stripA 93944 fibB 241089 stripB 29657 stripcA 277 stripcB 1103  162s
+lam=[25.21773959, 25.21814854] h=0.000409 IA=[0,4.34536e-06] IB=[0.5,0.5] slabs=7358 boxes=12631452 fails=2786 cnt far 2152311/3403791 fibA 338253 stripA 93944 fibB 254977 stripB 29657 stripcA 277 stripcB 1103  181s
+lam=[26.3288271, 26.32936664] h=0.00054 IA=[0,2.49329e-06] IB=[0.5,0.5] slabs=9750 boxes=15836194 fails=3691 cnt far 2995322/3972867 fibA 424593 stripA 93944 fibB 274113 stripB 29657 stripcA 277 stripcB 1103  208s
+lam=[27.49569607, 27.49592181] h=0.000226 IA=[0,1.39109e-06] IB=[0.5,0.5] slabs=13094 boxes=20521884 fails=4958 cnt far 4238399/4789932 fibA 552470 stripA 93944 fibB 300865 stripB 29657 stripcA 277 stripcB 1103  246s
+lam=[28.72069119, 28.7208832] h=0.000192 IA=[0,7.53957e-07] IB=[0.5,0.5] slabs=17833 boxes=27463255 fails=6752 cnt far 6064647/5995365 fibA 741371 stripA 93944 fibB 338777 stripB 29657 stripcA 277 stripcB 1103  301s
 q*eps(lam_lo) in [0.775007684311606 +/- 3.61e-16] (certified)
 q*eps(lam_hi) in [9.177065404184551e-7 +/- 9.00e-23] (certified)
-CERTIFIED lambda in [3.2999999999999998, 30]: slabs 24594, boxes 37817234, failed slab attempts 9311, min h 0.000112, 423 s
+CERTIFIED lambda in [3.2999999999999998, 30]: slabs 24594, boxes 37817234, failed slab attempts 9311, min h 0.000112, 382 s
 EXIT 0

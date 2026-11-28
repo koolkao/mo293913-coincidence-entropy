@@ -1,7 +1,7 @@
 # MathOverflow 293913: maximal H(X,Y) for independent X, Y with P(X = Y) = ε
 
 Ming-Chih Kao, 28 November 2026. Written with Claude Code agents (see README §5).
-Preliminary version 0.7.0 (v0.7.0: Theorem 5 and Corollary 5.1, q = 5 computer-assisted; v0.6.0: the end ranges, Corollary 3.1 for every 0 < ε < 1/q; v0.5.0: Theorem 4 and Corollary 4.1, q = 3 computer-assisted; v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
+Preliminary version 0.7.1 (v0.7.1: fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.5.0–v0.7.0, see below; v0.7.0: Theorem 5 and Corollary 5.1, q = 5 computer-assisted; v0.6.0: the end ranges, Corollary 3.1 for every 0 < ε < 1/q; v0.5.0: Theorem 4 and Corollary 4.1, q = 3 computer-assisted; v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
 from the Astra 6.2 and Gemini 4 Neon pre-publication reviews; v0.3.0: Theorem 3; v0.4.0: Corollary 3.1; v0.4.1:
 fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.4.0).
 
@@ -14,7 +14,7 @@ layout and its mirror, up to a common permutation. So for these ten q MO 293913 
 package and found both CORRECT (their fixes are applied in v0.4.1). Theorem 4 (q = 3) reduces the problem to a
 priced problem and a certified statement (C); Corollary 4.1 (computer-assisted, FLINT/Arb) settles q = 3 for
 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416 (Fable: CORRECT WITH MINOR FIXES, applied). Theorem 5 (q = 5, v0.7.0) is the same priced-problem method with a structure lemma (at most three values, Rolle test);
-Corollary 5.1 (computer-assisted) settles q = 5 for 6.82·10⁻¹² ≤ 5ε ≤ 0.9942 (Fable: CORRECT WITH MINOR FIXES, applied, reviews/fable-theorem5.md). OPEN: odd q ≥ 7
+Corollary 5.1 (computer-assisted) settles q = 5 for 6.82·10⁻¹² ≤ 5ε ≤ 0.9942 (Fable: CORRECT WITH MINOR FIXES, applied, reviews/fable-theorem5.md). Astra 6.2 and Gemini 4 Neon reviewed the v0.5.0–v0.7.0 additions (reviews/prepub-v070-*.md); both found one rounding-direction defect in the q = 3 certifier (fixed in v0.7.1, runs redone with the same results) and otherwise only wording and reporting issues (fixed). OPEN: odd q ≥ 7
 outside the list, and the q = 3 and q = 5 end ranges. Theorem 2 is checked in Lean 4 / Mathlib
 (Lean v4.33.1, Mathlib 0df444a; axioms propext, Classical.choice, Quot.sound only; see §Lean); Theorems 1 and 3 are
 not in Lean.
@@ -383,7 +383,8 @@ neighbourhood of [0, a₁], with no division by a.
 
 **Lemma C (computer-assisted).** For each q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101}, the four margins are
 positive for every 0 < a ≤ a₁, and qε(a₁) ≤ 0.9999. Here a₁ is the IEEE double nearest 0.0207
-(a₁ = 0.020699999999999999650…, printed exactly by the program).
+(a₁ = 0.020699999999999999650…; the program prints it to 25 significant digits, and its checks use the exact
+binary value).
 
 *Certificate* (`code/odd_cusp.c`, FLINT 3 + Arb, 256 bits; `./odd_cusp q 0.0207 10 9999/10000`):
 1. The Taylor coefficients c₀, …, c₉ of each margin at a = 0 are computed exactly in ℚ (fmpq_poly power-series
@@ -400,7 +401,7 @@ positive for every 0 < a ≤ a₁, and qε(a₁) ≤ 0.9999. Here a₁ is the IE
    all ξ ∈ [0, a₁] is the 10th Taylor coefficient computed in ball arithmetic at the ball point A = [0, a₁]. Every
    operation is a ball power-series operation (mullow, div_series, log_series). κ is evaluated by Horner on its
    first 161 coefficients, plus a per-coefficient tail bound from the majorant
-   Σ_{k>160} 2ρ^{k+1}x^k (ρ = 1 − θ ≥ |ℓ_{k+1}|^{1/(k+1)}): coefficient j of the tail composed with a series X is at most
+   Σ_{k>160} 2ρ^{k+1}x^k (ρ = 1 − θ; |ℓ_{k+1}| ≤ 2ρ^{k+1}/(k+1) ≤ 2ρ^{k+1}, as 1 − θ ≥ θ): coefficient j of the tail composed with a series X is at most
    T̂(X̂(1/2))·2^j, where X̂ is the majorant of X. The value enclosures of B (sign checks of B²κ(−aB) − κ(a) on A) and of
    w (sign checks of w + log w − s) are certified. Their higher Taylor coefficients come from the exact linear
    recursion: coefficient k of the defining equation is F_B(ξ, B₀)·B_k + r_k, with r_k depending only on B₀, …,
@@ -413,7 +414,8 @@ positive for every 0 < a ≤ a₁, and qε(a₁) ≤ 0.9999. Here a₁ is the IE
    check them.)
 
 The program prints CERTIFIED and exits 0 only if 1–4 all succeed. Run log `code/odd_cusp.out`: all ten q are
-CERTIFIED, with a single box for each margin, |R| < 0.02 for every margin and q, and qε(a₁) ≈ 0.99989 < 0.9999.
+CERTIFIED, with a single box for each margin, |R| < 0.02 for every margin and q (a run summary: the positivity test
+uses the full remainder ball, not this bound), and qε(a₁) ≈ 0.99989 < 0.9999.
 `code/odd_cusp_direct.py` (mpmath, not part of the proof) cross-checks the ball formulas against the direct
 formulas at sample points (test mode `CUSP_EVAL=a`).
 
@@ -548,9 +550,14 @@ maximiser; and the line maximisers lie in I_A ∪ I_B by 1. This is (C).
 
 `code/q3_certify.out` holds three runs of the committed source (`cc -O2 q3_certify.c -lflint -lmpfr -lgmp -lm`;
 `./q3_certify lam_lo lam_hi 1e-3`), on λ ∈ [3.2, 3.25], [3.25, 3.3] and [3.3, 30] (the end points are the same
-decimal strings, so the pieces cover [3.2, 30]). Each run printed CERTIFIED and exited 0. Each run also certifies
-q·ε at its two ends: q·ε(30) ∈ [9.177065404184551·10⁻⁷ ± 9.0·10⁻²³] and q·ε(3.2) ∈ [0.841604122140540 ± 5.4·10⁻¹⁶]. The per-slab intervals I_A, I_B, κ and the t_A brackets are
-logged in `code/q3_slabs.log.xz`.
+decimal strings, hence the same doubles, so the pieces cover [3.2d, 30], where 3.2d = 3.2000000000000002 is the double
+nearest 3.2; only the ε-range below is claimed). Each run printed CERTIFIED and exited 0. Each run also certifies
+q·ε at its two ends: q·ε(30) ∈ [9.177065404184551·10⁻⁷ ± 9.0·10⁻²³] and q·ε(3.2d) ∈ [0.841604122140540 ± 5.4·10⁻¹⁶].
+(v0.7.1: the three runs were redone after the fix of a rounding direction in STRIPC found by the Astra 6.2 and
+Gemini 4 Neon reviews: the negative upper bound of ψ″ was converted to a double with ARF_RND_UP, which rounds away from
+0, instead of ARF_RND_CEIL. The fixed runs certify the same ranges with the same end enclosures.) The per-slab intervals I_A, I_B, κ and the t_A brackets are
+logged in `code/q3_slabs.log.xz` (from the v0.5.0 runs; a diagnostic log, not part of the certificate; the v0.7.1
+fix changes κ by at most one unit in the last place of a double, below the 6 printed digits).
 
 **Corollary 4.1 (computer-assisted).** For q = 3 and every ε with 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416, H(X, Y) is maximised exactly
 at the balanced two-block layout (one coordinate (x₁, y₁), two coordinates (x₃, y₃), x₁ > y₁, x₃ < y₃) and at its
@@ -558,7 +565,7 @@ mirror, up to one common permutation of the values, and nowhere else.
 
 Remarks. (1) This proof does not use Theorem 3. That matters, because (H4) fails for q = 3, so no argument of the
 Theorem 3 form can work there (Remark 2). The priced problem is a 2-D problem for each λ. The counting step is replaced by
-the symmetry of Φ_λ and the Gibbs closure (Lemma 4.3). (2) Not covered: 3ε > 0.8416 (λ < 3.2) and 3ε < 9.18·10⁻⁷ (λ > 30).
+the symmetry of Φ_λ and the Gibbs closure (Lemma 4.3). (2) Not covered: 3ε > 0.8416 and 3ε < 9.18·10⁻⁷ (prices roughly below 3.2 and above 30).
 As λ ↓ 3 the landscape of Φ_λ becomes very flat. A ridge leaves p* with Φ_λ − Ψ(λ) ≈ −7.6·10⁻⁸ at distance 10⁻³
 (λ = 3.1), so the λ-slabs must shrink. For λ ≳ 32, (1 − 2t) at the B-point drops below double resolution. Both end
 ranges need an asymptotic argument. (3) q = 5: see Theorem 5 (v0.7.0), which reduces the 4-dimensional chamber to lines and 2-D families.
@@ -612,7 +619,7 @@ two-block layout (m = 2) and its mirror.
 *Proof.* The proof of Theorem 4 applies word for word, with (C) replaced by (C5), p_A(t) by p₂(s), and "t < 1/3" by
 "s > 1/5". In step (i), G_λ(p\*) = (w₁, w₁, w₂, w₂, w₂) with w₁ < w₂ (as s > t and λ > 0), and 2w₁ + 3w₂ = 1, so
 G_λ(p\*) = p₂(w₁) with w₁ < 1/5, and (C5) puts w₁ in I_B. In step (iv), x₁ = s > 1/5 > w₁ = y₁ and x₃ = t < 1/5 < w₂ = y₃.
-The hypothesis λ_lo > 5 is not used in the proof; the certificate needs it. ∎
+The proof uses λ > 0 (steps (i) and (iv)); the stronger hypothesis λ_lo > 5 is needed only by the certificate. ∎
 
 ### The certificate for (C5) (`code/q5_certify.c`, FLINT/Arb, 128-bit balls)
 
@@ -635,7 +642,8 @@ For each λ-slab Λ′ (adaptive width), take a reference point p_ref = p₂(s_r
 
 So by Lemma 5.1 every maximiser is a permutation of p₂(s) with s ∈ I_A ∪ I_B: this is (C5). At λ_lo and λ_hi the program
 brackets s_A by certified signs of ψ′ at two points of I_A (of the first or last slab), checks ψ″ < 0 on the bracket,
-and prints certified lower and upper bounds of 5ε(λ), rounded outward to doubles. It checks I_A ⊂ (1/5, 1/2] and
+and prints certified lower and upper bounds of 5ε(λ), rounded outward to doubles and then printed as decimals
+that are checked (in Arb) to lie outside those doubles (v0.7.1). It checks I_A ⊂ (1/5, 1/2] and
 I_B ⊂ [0, 1/5) exactly. It prints
 CERTIFIED and exits 0 only if every slab and both end enclosures succeed. Negative tests (environment variables, never
 used in the runs): shifting p_ref by 0.01 (`Q5TEST_SHIFT=0.01`) or disabling ROLLE (`Q5TEST_NOROLLE=1`) makes the
@@ -645,18 +653,20 @@ used in the runs): shifting p_ref by 0.01 (`Q5TEST_SHIFT=0.01`) or disabling ROL
 
 `code/q5_certify.out` holds five runs of the committed source (`cc -O2 q5_certify.c -lflint -lmpfr -lgmp -lm`;
 `./q5_certify lam_lo lam_hi h0`), on λ ∈ [5.01, 5.03], [5.03, 5.1], [5.1, 5.5], [5.5, 40] and [40, 80] (v0.7.0; the
-runs were redone after the referee's fixes). Consecutive runs share their end points (the same decimal strings, hence the
+runs were redone after the referee's fixes, and again in v0.7.1 after the review fixes: finiteness check of the end
+enclosure, FLOOR/CEIL conversions in ROLLE, outward decimal printing; same results). Consecutive runs share their end points (the same decimal strings, hence the
 same doubles), so together they cover λ ∈ [5.01d, 80], where 5.01d = 5.0099999999999998 is the double nearest 5.01 (only
 the ε-range below is claimed). Each run printed CERTIFIED and exited 0. The certified, outward-rounded ends are
-5ε(80) ∈ [6.5468·10⁻¹², 6.8137·10⁻¹²] and 5ε(5.01d) ∈ [0.994258727, 0.994262709].
+5ε(80) ∈ [6.5468·10⁻¹², 6.8137·10⁻¹²] and 5ε(5.01d) ∈ [0.994258727, 0.994262709]. (The run logs show every run's
+command, end enclosures, CERTIFIED line and exit status.)
 
 **Corollary 5.1 (computer-assisted).** For q = 5 and every ε with 6.82·10⁻¹² ≤ 5ε ≤ 0.9942, H(X, Y) is maximised exactly at
-the pair (p\*, r\*) of Theorem 5 for the λ with ε(λ) = ε (the balanced two-block layout: two coordinates (x₁, y₁), three
+the pair (p\*, r\*) of Theorem 5 for any λ in the certified interval with ε(λ) = ε (the balanced two-block layout: two coordinates (x₁, y₁), three
 coordinates (x₃, y₃), x₁ > y₁, x₃ < y₃) and at its mirror, up to one common permutation of the values, and nowhere else.
 
 Remarks. (1) Lemma 5.1 replaces the counting step of Theorem 3. The Rolle test needs (H2) only near the two-block
-maximisers (there f(x₁), f(x₃) < 1), not (H4). (2) Not covered: the two end ranges, 5ε > 0.9942 (λ < 5.01; the landscape
-flattens as λ ↓ 5) and 5ε < 6.82·10⁻¹² (λ > 80; the double-precision brackets of s_A lose accuracy).
+maximisers (there f(x₁), f(x₃) < 1), not (H4). (2) Not covered: the two end ranges, 5ε > 0.9942 (prices roughly below 5.01; the landscape
+flattens as λ ↓ 5) and 5ε < 6.82·10⁻¹² (prices roughly above 80; the double-precision brackets of s_A lose accuracy).
 
 **Status of odd q.** Conjecture: for odd q and 0 < ε < 1/q the maximisers are exactly the balanced two-block
 layouts (m coordinates (x₁, y₁), m + 1 coordinates (x₃, y₃)) and their mirrors. PROVED (computer-assisted, Corollary

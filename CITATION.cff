@@ -31,7 +31,7 @@ abstract: >-
   1-3, Corollary 3.1 with its program, and Theorem 4 with its program (q3_certify.c); Astra 6.2 and Gemini 4 Neon reviewed Theorems 1-2 (v0.1.1) and Theorem 3 and
   Corollary 3.1 (v0.4.0); all found them correct, and their fixes are applied. Text, code and Lean were
   written by Claude Code agents directed by the author, who is responsible for the work.
-version: 0.7.0
+version: 0.7.1
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/mo293913-coincidence-entropy"
