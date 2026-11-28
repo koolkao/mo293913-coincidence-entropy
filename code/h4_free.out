@@ -1,0 +1,55 @@
+$ H4_MODE=H4 nice -n 15 ./h4_free 0.3 20 0.002 1.15 0.9 8 0.1 CPG
+margin: H4 (Q); phi-test weight range [0.42857142857142855, 0.5]
+h4_free: A1 = 0.29999999999999999, N = 20, DOM = [0.002,1.1499999999999999] x [0.90000000000000002,8], RHO = 0.10000000000000001, theta in [0.42857142857142855, 1/2]
+Part C (cusp, 0 < a <= A1; margins H2 k=1,3 and H4): theta boxes 2832, ok, 83s
+Part P (a >= A1, y <= 15 => (u3,v3) in DOM, r >= RHO): boxes 5491 (+711 tail), ok, 83s; hull of enclosures: first coord in [0.00236087,1.09721], second in [0.901224,7.87401], r >= 0.104918
+Part G (crossing test on DOM): M>0 7609, M<0 3509, phi 3351, corner 78 boxes; min r of phi boxes 0.03975; ok, 123s
+CERTIFIED
+exit 0
+
+$ H4_MODE=H2_3 nice -n 15 ./h4_free 0.3 20 0.002 1.15 0.9 8 0.1 CPG
+margin: H2 k=3 (1 - u3 v3); phi-test weight range [0.42857142857142855, 0.5]
+h4_free: A1 = 0.29999999999999999, N = 20, DOM = [0.002,1.1499999999999999] x [0.90000000000000002,8], RHO = 0.10000000000000001, theta in [0.42857142857142855, 1/2]
+Part C (cusp, 0 < a <= A1; margins H2 k=1,3 and H4): theta boxes 2832, ok, 97s
+Part P (a >= A1, y <= 15 => (u3,v3) in DOM, r >= RHO): boxes 5491 (+711 tail), ok, 97s; hull of enclosures: first coord in [0.00236087,1.09721], second in [0.901224,7.87401], r >= 0.104918
+Part G (crossing test on DOM): M>0 1109, M<0 2941, phi 173, corner 45 boxes; min r of phi boxes 0.0921309; ok, 98s
+CERTIFIED
+exit 0
+
+$ H4_MODE=H2_1 nice -n 15 ./h4_free 0.3 20 0.00001 1.2 0.9 10 0.1 CPG
+margin: H2 k=1 via the mirrored point (v1,u1); phi-test weight range [0.5, 0.57142857142857151]
+h4_free: A1 = 0.29999999999999999, N = 20, DOM = [1.0000000000000001e-05,1.2] x [0.90000000000000002,10], RHO = 0.10000000000000001, theta in [0.42857142857142855, 1/2]
+Part C (cusp, 0 < a <= A1; margins H2 k=1,3 and H4): theta boxes 2832, ok, 106s
+Part P (a >= A1, y <= 15 => (v1,u1) in DOM, r >= RHO): boxes 5841 (+742 tail), ok, 106s; hull of enclosures: first coord in [1.12907e-05,1.12621], second in [0.937615,8.75378], r >= 0.124981
+Part G (crossing test on DOM): M>0 904, M<0 3124, phi 154, corner 41 boxes; min r of phi boxes 0.0975086; ok, 107s
+CERTIFIED
+exit 0
+
+# negative controls (weight range starting below theta_c = 1 - 1/sqrt 3 = 0.42265 for H4; below 1/3 for H2 k=3)
+$ H4_MODE=H4 H4_TLO=0.42 nice -n 15 ./h4_free 0.3 20 0.002 1.15 0.9 8 0.1 G
+NEGATIVE-CONTROL MODE: theta_lo = 0.42 (never CERTIFIED)
+margin: H4 (Q); phi-test weight range [0.41999999999999998, 0.5]
+h4_free: A1 = 0.29999999999999999, N = 20, DOM = [0.002,1.1499999999999999] x [0.90000000000000002,8], RHO = 0.10000000000000001, theta in [0.41999999999999998, 1/2]
+G FAILED box u [0.45043749144673351,0.45043749999999999] v [1.942714772839099,1.9427147794514892]
+Part G (crossing test on DOM): M>0 4512, M<0 1220, phi 1329, corner 0 boxes; min r of phi boxes 0.782533; FAILED, 6s
+NOT CERTIFIED
+exit 1
+
+$ H4_MODE=H4 H4_TLO=0.40 nice -n 15 ./h4_free 0.3 20 0.002 1.15 0.9 8 0.1 G
+NEGATIVE-CONTROL MODE: theta_lo = 0.4 (never CERTIFIED)
+margin: H4 (Q); phi-test weight range [0.40000000000000002, 0.5]
+h4_free: A1 = 0.29999999999999999, N = 20, DOM = [0.002,1.1499999999999999] x [0.90000000000000002,8], RHO = 0.10000000000000001, theta in [0.40000000000000002, 1/2]
+G FAILED box u [0.18137499144673347,0.18137499999999998] v [3.2779993029311303,3.2779993095435205]
+Part G (crossing test on DOM): M>0 3360, M<0 264, phi 476, corner 0 boxes; min r of phi boxes 1.63886; FAILED, 4s
+NOT CERTIFIED
+exit 1
+
+$ H4_MODE=H2_3 H4_TLO=0.32 nice -n 15 ./h4_free 0.3 20 0.002 1.15 0.9 8 0.1 G
+NEGATIVE-CONTROL MODE: theta_lo = 0.32 (never CERTIFIED)
+margin: H2 k=3 (1 - u3 v3); phi-test weight range [0.32000000000000001, 0.5]
+h4_free: A1 = 0.29999999999999999, N = 20, DOM = [0.002,1.1499999999999999] x [0.90000000000000002,8], RHO = 0.10000000000000001, theta in [0.32000000000000001, 1/2]
+G FAILED box u [0.46837499144673345,0.46837499999999999] v [2.1350413613021368,2.135041367914527]
+Part G (crossing test on DOM): M>0 1031, M<0 644, phi 144, corner 0 boxes; min r of phi boxes 0.884773; FAILED, 0s
+NOT CERTIFIED
+exit 1
+

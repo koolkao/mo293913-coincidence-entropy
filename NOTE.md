@@ -1,7 +1,7 @@
 # MathOverflow 293913: maximal H(X,Y) for independent X, Y with P(X = Y) = ε
 
 Ming-Chih Kao, 28 November 2026. Written with Claude Code agents (see README §5).
-Preliminary version 0.7.1 (v0.7.1: fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.5.0–v0.7.0, see below; v0.7.0: Theorem 5 and Corollary 5.1, q = 5 computer-assisted; v0.6.0: the end ranges, Corollary 3.1 for every 0 < ε < 1/q; v0.5.0: Theorem 4 and Corollary 4.1, q = 3 computer-assisted; v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
+Preliminary version 0.8.0 (v0.8.0: Theorem 6, (H2) and (H4) for every odd q ≥ 7, computer-assisted; v0.7.1: fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.5.0–v0.7.0, see below; v0.7.0: Theorem 5 and Corollary 5.1, q = 5 computer-assisted; v0.6.0: the end ranges, Corollary 3.1 for every 0 < ε < 1/q; v0.5.0: Theorem 4 and Corollary 4.1, q = 3 computer-assisted; v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
 from the Astra 6.2 and Gemini 4 Neon pre-publication reviews; v0.3.0: Theorem 3; v0.4.0: Corollary 3.1; v0.4.1:
 fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.4.0).
 
@@ -14,8 +14,9 @@ layout and its mirror, up to a common permutation. So for these ten q MO 293913 
 package and found both CORRECT (their fixes are applied in v0.4.1). Theorem 4 (q = 3) reduces the problem to a
 priced problem and a certified statement (C); Corollary 4.1 (computer-assisted, FLINT/Arb) settles q = 3 for
 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416 (Fable: CORRECT WITH MINOR FIXES, applied). Theorem 5 (q = 5, v0.7.0) is the same priced-problem method with a structure lemma (at most three values, Rolle test);
-Corollary 5.1 (computer-assisted) settles q = 5 for 6.82·10⁻¹² ≤ 5ε ≤ 0.9942 (Fable: CORRECT WITH MINOR FIXES, applied, reviews/fable-theorem5.md). Astra 6.2 and Gemini 4 Neon reviewed the v0.5.0–v0.7.0 additions (reviews/prepub-v070-*.md); both found one rounding-direction defect in the q = 3 certifier (fixed in v0.7.1, runs redone with the same results) and otherwise only wording and reporting issues (fixed). OPEN: odd q ≥ 7
-outside the list, and the q = 3 and q = 5 end ranges. Theorem 2 is checked in Lean 4 / Mathlib
+Corollary 5.1 (computer-assisted) settles q = 5 for 6.82·10⁻¹² ≤ 5ε ≤ 0.9942 (Fable: CORRECT WITH MINOR FIXES, applied, reviews/fable-theorem5.md). Astra 6.2 and Gemini 4 Neon reviewed the v0.5.0–v0.7.0 additions (reviews/prepub-v070-*.md); both found one rounding-direction defect in the q = 3 certifier (fixed in v0.7.1, runs redone with the same results) and otherwise only wording and reporting issues (fixed). Theorem 6 (v0.8.0, computer-assisted; Fable: CORRECT WITH MINOR FIXES, applied) proves (H2) and (H4) for every
+odd q ≥ 7 and every 0 < ε < 1/q, so for any other odd q only (H3) remains. OPEN: odd q ≥ 7
+outside the list ((H3) only), and the q = 3 and q = 5 end ranges. Theorem 2 is checked in Lean 4 / Mathlib
 (Lean v4.33.1, Mathlib 0df444a; axioms propext, Classical.choice, Quot.sound only; see §Lean); Theorems 1 and 3 are
 not in Lean.
 
@@ -470,6 +471,85 @@ whose certified upper bound on σ is ≤ 0 is accepted, because all its chamber 
 this SOUND, and the published runs are unaffected. Such accepts are counted in the `fibB` counter (cnt[4]) together
 with genuine B-fiber accepts, so the per-test counts printed in `q3_certify.out` merge the two kinds.
 
+## Theorem 6 (v0.8.0, computer-assisted): (H2) and (H4) for every odd q ≥ 7
+
+Notation of "Certified ranges" and "The end ranges": θ ∈ (0, 1), a ∈ (0, 1/θ), b = b(a), P_k, R_k, L, u_k = LP_k,
+v_k = LR_k, y = g_θ(a); the balanced layout Z(a) with weight θ has m coordinates T₁ and m + 1 coordinates T₃ when
+θ = m/q. Lemmas C and T and `odd_certify.c` are per-q computations. Here θ is a free parameter in [3/7, 1/2], which
+contains m/q for every m ≥ 3.
+
+**Lemma 6.1 (the weight is a function of (u₃, v₃) and one root).** Let Z(a) be the layout of weight θ, and s = v₃ − v₁.
+Then s > 0,
+
+  φ_{u₃,v₃}(s) = 0, where φ_{u,v}(s) := v(1 − exp(−u(eˢ − 1))) − s,     and     θ = (v₃ − u₃)/(s + u₃(eˢ − 1)).
+
+*Proof.* s = L(R₃ − R₁) = Lb > 0. By (K), −log x_k − 1 = α + λy_k, so u_k = λx_k = λe^{−1−α}e^{−v_k}; likewise
+v_k = λe^{−1−β}e^{−u_k}. Hence u₁ = u₃e^{v₃−v₁} = u₃eˢ and v₁ = v₃e^{u₃−u₁} = v₃exp(−u₃(eˢ − 1)), and
+s = v₃ − v₁ = v₃(1 − exp(−u₃(eˢ − 1))). The weights give θu₁ + (1 − θ)u₃ = L = θv₁ + (1 − θ)v₃ (from
+θP₁ + (1 − θ)P₃ = 1 = θR₁ + (1 − θ)R₃), so θ[(u₁ − u₃) + (v₃ − v₁)] = v₃ − u₃, with u₁ − u₃ = u₃(eˢ − 1). ∎
+
+*Mirror.* (v₁, u₁) is the (u₃, v₃) of a layout of weight 1 − θ: with s′ = u₁ − u₃ one has e^{s′} = v₃/v₁, so
+v₁(e^{s′} − 1) = s and u₁(1 − e^{−s}) = u₁ − u₃ = s′, i.e. φ_{v₁,u₁}(s′) = 0, and
+(u₁ − v₁)/(s′ + v₁(e^{s′} − 1)) = (u₁ − v₁)/((u₁ − u₃) + (v₃ − v₁)) = 1 − θ.
+
+**Margins as functions of a point.** (H4) ⇔ Q(u₃, v₃) > 0, where Q(u, v) = log(1 + u) + log(1 + v) − 2 log(1 + w) and
+w + log w = (u + v + log(uv))/2 (Remark 3). (H2) for k = 3 ⇔ 1 − u₃v₃ > 0, and for k = 1 ⇔ 1 − u₁v₁ > 0, i.e. the
+(H2) quantity of the mirrored point (v₁, u₁). None of these depends on θ.
+
+**Theorem 6 (computer-assisted).** For every θ ∈ [3/7, 1/2) and every a ∈ (0, 1/θ), Z(a) satisfies (H2) (both k) and
+(H4). In particular this holds for θ = m/q, for every odd q = 2m + 1 ≥ 7 and every 0 < ε < 1/q.
+
+*Proof.* Fix θ ∈ [3/7, 1/2). Write M(a) for one of the three margins along a ↦ Z(a) (continuous in a).
+- y ≥ 15: Lemma T, (H2) and (H4) parts. Their proof uses θ only through θ ∈ [3/7, 1/2) (the bounds e^{−θy}/θ ≤ (7/3)e^{−3y/7},
+  1 − θ > 1/2, θ(1 − θ) ≤ 1/4, and W\* increasing in θ; the integrality step δ/θ = 1/m enters only the (H3) part), so they
+  hold for every real θ ∈ [3/7, 1/2).
+- 0 < a ≤ A₁ (Part C; A₁ is the double nearest 0.3): as Lemma C, but with θ ranging over a ball: the Taylor coefficients of M at a = 0
+  of orders v, …, N − 1 (N = 20; those of order < v vanish identically in θ by `code/cusp_symbolic.py`) and the
+  Lagrange remainder at the ball [0, A₁], computed with θ in each of 2832 adaptive boxes covering [3/7d, 1/2]
+  (3/7d < 3/7 is the double nearest 3/7); the reduced polynomial is certified positive on [0, A₁]. The κ tail bound uses
+  ρ = an upper bound of max(θ, 1 − θ) over the θ-ball, since |ℓ_{k+1}| ≤ 2 max(θ, 1 − θ)^{k+1}/(k+1).
+- A₁ ≤ a, y ≤ 15 (Parts P and G, crossing argument). Suppose M(a′) ≤ 0 for some a′ ≥ A₁ with y(a′) < 15. Since
+  M(A₁) > 0, the point a\* = min{a ∈ [A₁, a′] : M(a) ≤ 0} has M(a\*) = 0, a\* > A₁ and y(a\*) < 15. Let X = (u₃, v₃) for
+  (H4) and (H2, k = 3), and X = (v₁, u₁) for (H2, k = 1), at a\*. Part P certifies that X ∈ DOM and (X₂ − X₁)/2 ≥ ρ = 0.1
+  for every layout with a ≥ A₁, y ≤ 15, θ ∈ [3/7d, 1/2]. Part G covers DOM by boxes, and certifies on each box
+  that r < ρ on the whole box (then the box holds no such X, by Part P), or that the margin (as a function of the point)
+  is > 0, or is < 0, or that φ_{u,v}(s) > 0 for every (u, v) in the box and
+  every s > 0 with (v − u)/(s + u(eˢ − 1)) in the weight range ([3/7d, 1/2], resp. [1/2, 4/7⁺] for the mirror). X lies in
+  some box; r(X) ≥ ρ and the margin vanishes at X, so the last alternative holds there; but by Lemma 6.1 (or its mirror) X has a root
+  s of φ_X with weight θ (resp. 1 − θ) in that range. Contradiction. ∎
+
+**The certificate (`code/h4_free.c`, FLINT 3 / Arb, 256 bits).**
+- Part P: boxes in (P₃, θ) over [P_c, 1 − θ_lo A₁] × [3/7d, 1/2] in 256 θ-strips, a = (1 − P₃)/θ; b enclosed by
+  certified signs of g_{1−θ}(b) − g_θ(a); u₃ = LP₃, v₃ = LR₃, r = Lθ(a + b)/2 (mirror: v₁ = LR₁, u₁ = LP₁,
+  r = L(1 − θ)(a + b)/2). A box is accepted if y > 15 on it or the enclosures lie in DOM with r ≥ ρ. The upper P₃ limit is padded upward
+  (v0.8.0, referee fix) so that every a ≥ A₁ is covered despite rounding of 1 − θ_lo A₁. Below P_c = 10⁻⁷
+  y > 15 holds (certified at P₃ = P_c on each strip; y decreases in P₃ at fixed θ).
+- Part G: a 64 × 64 grid on DOM, bisected adaptively. Margin sign by the mean-value form
+  Q(m) + ∇Q(box)·(box − m), ∂_uQ = 1/(1 + u) − w(1 + u)/(u(1 + w)²) (and in v), w enclosed by certified signs; (H2)
+  sign directly. φ-test: D(s) = s + u(eˢ − 1) increases in s and u, so weight ∈ [θ_lo, θ_hi] forces s ∈ [s_a, s_b] with
+  D(s_a; u_hi) < 2r_lo/θ_hi and D(s_b; u_lo) > 2r_hi/θ_lo (certified); on [s_a, s_b] the monotone lower bound
+  φ ≥ v_lo(1 − exp(−u_lo(e^{s₀} − 1))) − s₁ on s-pieces [s₀, s₁] is certified positive.
+- Runs (`code/h4_free.out`): (H4) and (H2, k = 3) with DOM = [0.002, 1.15] × [0.9, 8]; (H2, k = 1) with
+  DOM = [10⁻⁵, 1.2] × [0.9, 10]; all CERTIFIED, 1.5–2.6 min each (the printed u-, v-ranges are hulls of enclosures, not true ranges). Negative controls: lowering the weight bound to
+  0.42 or 0.40 for (H4) (below θ_c = 1 − 1/√3 ≈ 0.42265, where the cusp coefficient −3θ² + 6θ − 2 of (H4) vanishes) and
+  to 0.32 for (H2, k = 3) (below 1/3) makes Part G fail, as it must: q = 5 (θ = 0.4) violates (H4), q = 3 violates both.
+
+*Why it works.* Along the zero set {Q = 0} of the θ-free function Q, the weight of the layout through the point is
+nearly constant: it decreases from θ_c = 1 − 1/√3 ≈ 0.42265 at the cusp (u, v) = (1, 1) to about 0.41 at y ≈ 6 (mpmath
+scan, not part of the proof), so it stays below 3/7 ≈ 0.42857 with a margin of about 0.006. In the (a, θ)
+coordinates of `odd_certify.c` the same fact is hidden by cancellation (the (H4) margin is O(a⁴), but the ball enclosure of
+its θ-derivative over a box is only O(a) wide), which is why 2-D mean-value boxes in (a, θ) failed.
+
+**Corollary 6.1.** For every odd q ≥ 7 and 0 < ε < 1/q, the conclusion of Corollary 3.1 (the balanced two-block layout
+and its mirror are the only maximisers) holds as soon as (H3) holds at Z(a(ε)) ((H1) is automatic). (H3) is certified for
+the ten q of Corollary 3.1. For q ≤ 121 the (H3) part of Lemma T covers y ≥ 15 and Lemma C's computation covers the cusp,
+so a per-q run of `odd_certify.c` would settle any further q ≤ 121. Still OPEN: (H3) uniformly in q. Its cusp coefficient
+(1 − 2θ)/24 = 1/(24q) tends to 0, and the margin vanishes identically at θ = 1/2, so the θ-free method does not apply
+directly.
+
+Referee: Fable (fresh context), CORRECT WITH MINOR FIXES (`reviews/fable-theorem6.md`). The one proof-critical item, a
+possible rounding sliver just above a = A₁ at the upper P₃ limit of Part P, is fixed (padded limit) and all runs are redone.
+
 ## Theorem 4 (q = 3, computer-assisted): the priced problem
 
 Notation as before; q = 3, A = {0, 1, 2}, φ(t) = −t log t, F(p, r) = H(p) + H(r). For λ ∈ ℝ and a law p put
@@ -671,8 +751,8 @@ flattens as λ ↓ 5) and 5ε < 6.82·10⁻¹² (prices roughly above 80; the do
 **Status of odd q.** Conjecture: for odd q and 0 < ε < 1/q the maximisers are exactly the balanced two-block
 layouts (m coordinates (x₁, y₁), m + 1 coordinates (x₃, y₃)) and their mirrors. PROVED (computer-assisted, Corollary
 3.1, full range since v0.6.0) for q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and every 0 < ε < 1/q, and (Corollary 4.1) for
-q = 3 and 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416, and (Corollary 5.1, v0.7.0) for q = 5 and 6.82·10⁻¹² ≤ 5ε ≤ 0.9942. Still OPEN:
-the q = 3 and q = 5 end ranges, and all other odd q ≥ 7 (prove (H2)–(H4) in general).
+q = 3 and 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416, and (Corollary 5.1, v0.7.0) for q = 5 and 6.82·10⁻¹² ≤ 5ε ≤ 0.9942. Since v0.8.0, (H2) and (H4)
+hold for every odd q ≥ 7 (Theorem 6). Still OPEN: the q = 3 and q = 5 end ranges, and all other odd q ≥ 7 ((H3) only).
 
 ## Lean
 
