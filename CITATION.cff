@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite it as below."
+title: "Maximal joint entropy of independent X, Y with given P(X = Y): an answer to MathOverflow 293913 (preliminary)"
+authors:
+  - family-names: Kao
+    given-names: Ming-Chih
+    affiliation: Stanford University
+type: software
+abstract: >-
+  Preliminary answer to MathOverflow 293913: for independent X, Y on q points with P(X=Y) = eps, the maximal joint
+  entropy H(X,Y). Theorem 1 (eps >= 1/q, every q): the asker's hypothesis is true; the maximum is 2H(alpha, beta,
+  ..., beta) with alpha = (1+sqrt((q-1)(q eps-1)))/q, beta = (1-alpha)/(q-1), attained only at p = r = that law.
+  Proof: concavity symmetrisation, reduction to fixed index of coincidence, and a self-contained proof that
+  entropy at fixed index of coincidence is maximised by (alpha, beta, ..., beta). That step may be known
+  (Harremoes-Topsoe 2001, suggested by our referee; not yet checked). Theorem 2 (eps < 1/q, q even): the maximum
+  is -q(h log h + l log l), h, l = (1 +- sqrt(1-q eps))/q, attained only when p is h on one half and l on the
+  other and r is p with the halves swapped; proof by a Lagrangian duality certificate. Odd q with 0 < eps < 1/q is
+  open (eps = 0 exact; strict upper bound; numerics). Paper proofs only, no Lean yet; one referee (Fable) found
+  both theorems correct. Text and code written by Claude Code agents directed by the author, who is responsible
+  for the work.
+version: 0.1.0
+date-released: 2026-11-28
+license: Apache-2.0
+repository-code: "https://github.com/koolkao/mo293913-coincidence-entropy"
+keywords: [entropy, index of coincidence, collision probability, maximum entropy, independent random variables, MathOverflow]
+references:
+  - type: generic
+    title: "Maximazing the joint entropy given the probability of equality (MathOverflow question 293913)"
+    authors: [{name: Nikita}]
+    url: "https://mathoverflow.net/questions/293913"
+  - type: article
+    title: "Inequalities between entropy and index of coincidence derived from information diagrams"
+    authors:
+      - {family-names: Harremoës, given-names: Peter}
+      - {family-names: Topsøe, given-names: Flemming}
+    journal: "IEEE Transactions on Information Theory"
+    volume: 47
+    issue: 7
+    start: 2944
+    end: 2960
+    year: 2001
+    doi: 10.1109/18.959272

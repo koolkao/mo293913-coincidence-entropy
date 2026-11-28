@@ -1,0 +1,17 @@
+q=2 eps=0.00100: max_grid G - G(h,l) = -1.28e-07 <= 0; value -q(h log h + l log l) = 0.008604
+q=2 eps=0.15000: max_grid G - G(h,l) = -3.60e-07 <= 0; value -q(h log h + l log l) = 0.565658
+q=2 eps=0.30000: max_grid G - G(h,l) = -5.06e-08 <= 0; value -q(h log h + l log l) = 0.954131
+q=2 eps=0.47500: max_grid G - G(h,l) = -2.75e-09 <= 0; value -q(h log h + l log l) = 1.335869
+q=4 eps=0.00100: max_grid G - G(h,l) = -2.40e-07 <= 0; value -q(h log h + l log l) = 1.402123
+q=4 eps=0.07500: max_grid G - G(h,l) = -2.05e-07 <= 0; value -q(h log h + l log l) = 1.951953
+q=4 eps=0.15000: max_grid G - G(h,l) = -2.53e-08 <= 0; value -q(h log h + l log l) = 2.340425
+q=4 eps=0.23750: max_grid G - G(h,l) = -1.37e-09 <= 0; value -q(h log h + l log l) = 2.722163
+q=6 eps=0.00100: max_grid G - G(h,l) = -4.98e-08 <= 0; value -q(h log h + l log l) = 2.219759
+q=6 eps=0.05000: max_grid G - G(h,l) = -4.86e-07 <= 0; value -q(h log h + l log l) = 2.762883
+q=6 eps=0.10000: max_grid G - G(h,l) = -4.27e-07 <= 0; value -q(h log h + l log l) = 3.151356
+q=6 eps=0.15833: max_grid G - G(h,l) = -1.10e-07 <= 0; value -q(h log h + l log l) = 3.533094
+q=8 eps=0.00100: max_grid G - G(h,l) = -4.65e-07 <= 0; value -q(h log h + l log l) = 2.801493
+q=8 eps=0.03750: max_grid G - G(h,l) = -1.82e-06 <= 0; value -q(h log h + l log l) = 3.338247
+q=8 eps=0.07500: max_grid G - G(h,l) = -1.26e-08 <= 0; value -q(h log h + l log l) = 3.726720
+q=8 eps=0.11875: max_grid G - G(h,l) = -6.86e-10 <= 0; value -q(h log h + l log l) = 4.108458
+OK
