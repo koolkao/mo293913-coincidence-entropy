@@ -1,6 +1,6 @@
 # Maximal joint entropy of independent X, Y with given P(X = Y): an answer to MathOverflow 293913 (preliminary)
 
-Version 0.2.0 (preliminary, 28 November 2026). v0.1.1: Harremoës–Topsøe (2001) read and credited. v0.2.0: Lean proof
+Version 0.3.0 (preliminary, 28 November 2026). v0.3.0: Theorem 3 (odd q, a counting certificate) and odd-q numerics. v0.1.1: Harremoës–Topsøe (2001) read and credited. v0.2.0: Lean proof
 of Theorem 2; fixes from the Astra 6.2 and Gemini 4 Neon pre-publication reviews.
 
 ## 1. The question and the results
@@ -14,7 +14,7 @@ P(X=k) = P(Y=k) = (1−α)/(q−1), with α² + (1−α)²/(q−1) = ε. A comme
 |---|---|---|
 | 1/q ≤ ε ≤ 1, every q ≥ 2 | **Theorem 1.** The asker's hypothesis is true: max H(X,Y) = 2H(α, β, …, β), α = (1 + √((q−1)(qε−1)))/q, β = (1−α)/(q−1), attained only when the laws p of X and r of Y are both (α, β, …, β), up to one common permutation of the values | paper proof; referees CORRECT (see below) |
 | 0 ≤ ε < 1/q, q even | **Theorem 2.** max H(X,Y) = −q(h log h + ℓ log ℓ), h, ℓ = (1 ± √(1−qε))/q, attained only when P(X = i) = h on one half of the points and ℓ on the other, and the law of Y assigns ℓ to the first half and h to the second (up to a permutation of the values) | paper proof (duality certificate); referees CORRECT; Lean-checked |
-| 0 ≤ ε < 1/q, q odd | ε = 0 is exact (log((q−1)/2) + log((q+1)/2)); for 0 < ε < 1/q only a strict upper bound and numerics | **OPEN** |
+| 0 ≤ ε < 1/q, q odd | ε = 0 is exact (log((q−1)/2) + log((q+1)/2)). **Theorem 3** (conditional): if the balanced two-block KKT layout (m = (q−1)/2 coordinates (x₁, y₁), m + 1 coordinates (x₃, y₃)) satisfies four explicit inequalities (H1)–(H4), it and its mirror are the only maximisers. (H1)–(H4) hold numerically (40 digits, not interval-certified) for q = 7, 9, …, 101 (ten values) on a 105-point ε grid; (H4) fails for q = 3, 5. Exhaustive layout scans for q = 3, …, 13 find the balanced two-block layout optimal | Theorem 3: paper proof, referee (Fable) CORRECT WITH MINOR FIXES (applied); odd q in general: **OPEN** (conjecture: balanced two-block) |
 
 Theorem 2 is checked in Lean 4 / Mathlib (bound and attainment; not the uniqueness of the maximiser); Theorem 1 and the odd-q remarks are not in Lean. Here H(X,Y) = H(X) + H(Y) by independence, with natural logarithms.
 
@@ -59,22 +59,24 @@ no proof placeholders, no added axioms and no `native_decide`.
 
 | File | What it is |
 |---|---|
-| `NOTE.md` | statements and proofs (Theorems 1, 2; odd-q remarks; the Lean summary) |
+| `NOTE.md` | statements and proofs (Theorems 1, 2, 3; odd-q numerics; the Lean summary) |
 | `MO293913Statement.lean`, `MO293913.lean` | the Lean statement and proof of Theorem 2 |
 | `Check.lean` | an independent restatement, and the axiom report |
 | `BUILD-LOG.txt` | a fresh-clone build on the pinned toolchain |
 | `code/search_eps_ge_1_over_q.py` | ε ≥ 1/q: compares the formula with the best two-level laws (q = 2, …, 6, 8, 10) and with SLSQP over all (p, r) (60 starts, q = 2, …, 6), at interior ε; asserts agreement |
 | `code/search_eps_lt_1_over_q.py` | ε < 1/q: SLSQP over all (p, r) (80 starts, q = 2, …, 6, four interior ε); asserts agreement with Theorem 2 for even q; prints candidates for odd q |
 | `code/check_certificate.py` | finite-grid check of the Theorem 2 certificate G ≤ G(h,ℓ) for q = 2, 4, 6, 8; prints the predicted values |
+| `code/odd_scan.c` | odd q: exhaustive p-space scan of all two-type and three-type layouts (C) |
+| `code/odd_hypotheses.py` | odd q: checks (H1)–(H4) of Theorem 3 at the best balanced layout (mpmath, 40 digits) |
 | `code/*.out` | their outputs |
 | `reviews/` | the referee reports: Fable (an Anthropic model), and the pre-publication reviews by Astra 6.2 and Gemini 4 Neon |
 
-The scripts need Python 3 with numpy and scipy. They are numerical illustrations, not part of the proofs.
+The scripts need Python 3 with numpy, scipy and mpmath; `odd_scan.c` needs a C compiler (`cc -O3 odd_scan.c -lm`). They are numerical illustrations, not part of the proofs.
 
 ## 5. Authorship, AI disclosure, license
 
 - Ming-Chih Kao (Stanford University, GitHub @koolkao).
-- The proofs, code and text were written by Claude Code agents (Anthropic), directed by the owner. All referees are AI models: Fable (Anthropic) refereed both theorems, and Astra 6.2 and Gemini 4 Neon reviewed
+- The proofs, code and text were written by Claude Code agents (Anthropic), directed by the owner. All referees are AI models: Fable (Anthropic) refereed Theorems 1–3 (Theorem 3: v0.3.0; Theorem 3 was found with brainstorming help from Fable and Gemini 4 Neon), and Astra 6.2 and Gemini 4 Neon reviewed
   the v0.1.1 package separately before v0.2.0; their fixes are applied. The owner directed the work and is
   responsible for it.
 - Code and text: Apache License 2.0 (`LICENSE`). The question is by Nikita on MathOverflow (CC BY-SA 3.0).

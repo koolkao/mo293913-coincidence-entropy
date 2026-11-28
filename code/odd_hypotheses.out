@@ -1,0 +1,10 @@
+q=7 points=105 fails=0 max lam^2xy=0.999998 min H4/H3=0.026239 at eps*q=0.99999
+q=9 points=105 fails=0 max lam^2xy=0.999998 min H4/H3=0.13169 at eps*q=0.99999
+q=11 points=105 fails=0 max lam^2xy=0.999998 min H4/H3=0.24418 at eps*q=0.99999
+q=13 points=105 fails=0 max lam^2xy=0.999997 min H4/H3=0.36049 at eps*q=0.99999
+q=15 points=105 fails=0 max lam^2xy=0.999997 min H4/H3=0.47911 at eps*q=0.99999
+q=21 points=105 fails=0 max lam^2xy=0.999997 min H4/H3=0.84224 at eps*q=0.99999
+q=31 points=105 fails=0 max lam^2xy=0.999997 min H4/H3=1.4577 at eps*q=0.99999
+q=41 points=105 fails=0 max lam^2xy=0.999997 min H4/H3=2.0777 at eps*q=0.99999
+q=61 points=105 fails=0 max lam^2xy=0.999997 min H4/H3=3.3227 at eps*q=0.99999
+q=101 points=105 fails=0 max lam^2xy=0.999997 min H4/H3=5.8187 at eps*q=0.99999

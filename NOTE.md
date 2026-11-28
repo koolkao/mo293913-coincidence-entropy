@@ -145,6 +145,135 @@ all (p, r) (80 starts) agrees with −q(h log h + ℓ log ℓ) to 1e-6 (finite n
   appeared two-block at the printed precision; the script does not test this. NOT proved: stationary points can
   have three pair types (e.g. a single diagonal pair (z, z) next to (q−1)/2 pairs of each swapped type), which we
   have not excluded. OPEN.
+  (Superseded in v0.3.0 by Theorem 3 below, which excludes three-type layouts whenever its hypotheses hold.)
+
+## Theorem 3 (ε < 1/q, q odd): a counting certificate
+
+Notation as before: φ(t) = −t log t (φ(0) = 0), F(p, r) = H(p) + H(r), feasible means p, r are laws on
+A = {1, …, q} with ⟨p, r⟩ = ε. Let q = 2m + 1 ≥ 3 and 0 < ε < 1/q.
+
+**Balanced layout.** A *balanced two-block layout* is a feasible pair Z = (p, r) in which m coordinates carry
+the pair T₁ = (x₁, y₁) and the other m + 1 coordinates carry T₃ = (x₃, y₃), all four numbers positive. It is a
+*KKT layout* if there are reals α, β, λ with
+
+  φ'(x_k) = α + λ y_k,  φ'(y_k) = β + λ x_k   (k = 1, 3),  φ'(t) = −log t − 1.        (K)
+
+Put G(a, b) = φ(a) + φ(b) − αa − βb − λab for a, b ≥ 0, and G₁ = G(T₁), G₃ = G(T₃).
+
+**Theorem 3.** Let Z be a balanced KKT layout such that
+
+- (H1) λ > 0, x₁ > y₁ and x₃ < y₃;
+- (H2) λ² x_k y_k < 1 for k = 1, 3;
+- (H3) G₁ > G₃;
+- (H4) G(s, s) < G₃ for every s ≥ 0.
+
+(The hypothesis ε < 1/q is not used in the proof; it is where balanced KKT layouts satisfying (H1)–(H4) occur.)
+Then for every feasible (p, r), F(p, r) ≤ F(Z) = m[φ(x₁) + φ(y₁)] + (m + 1)[φ(x₃) + φ(y₃)], with equality iff
+(p, r) is Z or its mirror Z' = (r_Z, p_Z) (m coordinates (y₁, x₁), m + 1 coordinates (y₃, x₃)), up to one and the
+same permutation of A applied to p and r.
+
+**Proof.** *Step 1 (the identity).* For every feasible (p, r),
+Σ_i G(p_i, r_i) = F(p, r) − α − β − λε, since Σp_i = Σr_i = 1 and Σp_i r_i = ε. The same holds for the mirrored
+function G'(a, b) := G(b, a) (it has α, β swapped, and the constant α + β + λε is symmetric). For Z itself,
+Σ G = mG₁ + (m + 1)G₃.
+
+*Step 2 (the profile G\*).* For fixed b ≥ 0, a ↦ G(a, b) is strictly concave on [0, ∞) with φ'(0+) = +∞ and
+G → −∞ as a → ∞, so it has the unique maximiser a\*(b) = e^{−1−α−λb} > 0. Put
+G\*(b) = max_a G(a, b) = G(a\*(b), b) = e^{−1−α−λb} + φ(b) − βb (using φ(a\*) = a\*(1 + α + λb)). Then
+G\*'(b) = −λ e^{−1−α−λb} − log b − 1 − β and G\*''(b) = λ² e^{−1−α−λb} − 1/b. Since λ > 0, the sign of G\*'' is that of λ² e^{−1−α} b e^{−λb} − 1, and b e^{−λb} is unimodal, so G\*' is decreasing,
+then possibly increasing, then decreasing, with G\*'(0+) = +∞ and G\*'(∞) = −∞; hence G\*' has at most three zeros.
+The critical points of G in (0, ∞)² are exactly the points (a\*(b), b) with G\*'(b) = 0 (∂_a G = 0 forces
+a = a\*(b), and then ∂_b G(a\*(b), b) = G\*'(b) by the envelope identity).
+
+By (K), x_k = a\*(y_k) and G\*'(y_k) = ∂_b G(x_k, y_k) = 0 (k = 1, 3). Also y₁ ≠ y₃: since a\* is decreasing,
+y₁ ≥ y₃ would give x₁ ≤ x₃, and then (H1) gives x₁ > y₁ ≥ y₃ > x₃ ≥ x₁, a contradiction. In fact y₁ < y₃ (the
+same argument). By (H2), G\*''(y_k) = λ² x_k − 1/y_k < 0, so y₁ and y₃ are strict local maxima of G\*. Between
+two strict local maxima G\* has a local minimum, which is a third zero y₂ ∈ (y₁, y₃) of G\*'. So the zeros of G\*'
+are exactly y₁ < y₂ < y₃. (G\*' is strictly monotone on each of its at most three pieces, so each piece holds at most
+one zero; a zero at a junction of pieces would have G\*'' = 0, impossible at y₁, y₃ by (H2), and at y₂ it would leave
+fewer than three zeros. So G\*' changes sign at each zero, starting from G\*'(0+) = +∞.) Hence G\* increases on (0, y₁), decreases on (y₁, y₂), increases on (y₂, y₃) and decreases on
+(y₃, ∞). Consequences:
+
+- (a) G\* is continuous on [0, ∞) (so G\*(0) < G₁ as G\* increases on (0, y₁)), hence
+  sup_{a,b ≥ 0} G = max_{b ≥ 0} G\*(b) = max(G₁, G₃) = G₁ by (H3), and G(a, b) = G₁ only at (a, b) = T₁ (G\*(b) = G₁ only at b = y₁, then a = a\*(y₁) = x₁).
+- (b) every local maximum of G on (0, ∞)² is T₁ or T₃. (A local maximum (a₀, b₀) of G has a₀ = a\*(b₀) and is
+  a critical point; b₀ ∈ {y₁, y₂, y₃}; at b₀ = y₂ the values G\*(b) = G(a\*(b), b) are larger on both sides, so
+  (a\*(y₂), y₂) is not a local maximum.)
+
+*Step 3 (the half-plane bound).* Let D = {(a, b) : 0 ≤ a ≤ b}. Claim: G ≤ G₃ on D, with equality only at T₃.
+G is continuous on D and G(a, b) ≤ φ(a) − αa + φ(b) − βb → −∞ as a + b → ∞ (λab ≥ 0), so max_D G is attained, at
+(a₀, b₀) say. If a₀ = 0 < b₀, then ∂_a G(0+, b₀) = +∞ and (t, b₀) ∈ D for small t > 0, so (a₀, b₀) is not a
+maximiser; if a₀ = b₀ = 0, the same holds along (t, t), since d/dt G(t, t) = 2φ'(t) − α − β − 2λt → +∞. If
+0 < a₀ < b₀, (a₀, b₀) is an interior point of D, hence a local maximum of G, hence T₁ or T₃ by (b); T₁ ∉ D by (H1),
+so it is T₃ (and T₃ ∈ D by (H1)). If a₀ = b₀ > 0, then G(a₀, b₀) < G₃ by (H4), and T₃ ∈ D gives a larger value,
+so this case does not occur. Hence max_D G = G₃, attained only at T₃.
+
+By symmetry, G' ≤ G₃ on D' = {(a, b) : a ≥ b}, with equality only at (y₃, x₃), and G' ≤ G₁ everywhere, with
+equality only at (y₁, x₁).
+
+*Step 4 (counting).* Let (p, r) be feasible, k = #{i : p_i > r_i} and j = #{i : p_i < r_i}. Since k + j ≤ q = 2m + 1,
+min(k, j) ≤ m. If k ≤ m: the q − k coordinates with p_i ≤ r_i lie in D, so by Step 3 and (a),
+Σ_i G(p_i, r_i) ≤ kG₁ + (q − k)G₃ ≤ mG₁ + (m + 1)G₃ (using G₁ > G₃ and k ≤ m). If j ≤ m, the same bound holds for
+Σ_i G'(p_i, r_i), using D'. In both cases Step 1 gives F(p, r) ≤ α + β + λε + mG₁ + (m + 1)G₃ = F(Z).
+
+*Equality.* Suppose F(p, r) = F(Z) and k ≤ m. Then every inequality above is an equality: k = m (as G₁ > G₃), each of
+the m coordinates with p_i > r_i has G(p_i, r_i) = G₁, i.e. (p_i, r_i) = T₁ by (a), and each of the other m + 1
+coordinates lies in D with G = G₃, i.e. equals T₃ by Step 3. So (p, r) is Z up to a permutation. If j ≤ m, the same
+argument with G' gives the mirror Z'. Conversely Z and Z' are feasible with value F(Z). ∎
+
+**Remarks.**
+
+1. Theorem 3 uses integrality (coordinates are counted as integers) through the count min(k, j) ≤ m; the separable
+   certificate of Theorem 2 alone cannot (its measure relaxation is optimised by the unrealisable half/half split).
+   It also excludes, in one stroke, three-type layouts and unbalanced block sizes. It does not use the
+   structure results (at most three pair types, the middle one at most once).
+2. (H4) is necessary for this proof scheme (not for the conclusion): a diagonal point (s, s) is its own mirror, so a superlevel
+   set {G > G₃} containing it cannot be separated from its mirror.
+3. Normal form. At a critical point of G, λG = u + v + uv with (u, v) = λ·(a, b) (substitute
+   φ(a) = a(1 + α + λb), φ(b) = b(1 + β + λa)). For λ > 0 the diagonal function s ↦ G(s, s) is strictly concave, with
+   d/ds G(s, s) → +∞ as s → 0+, and its maximum is at the unique s > 0 with −log s = 1 + (α + β)/2 + λs, where λG(s, s) = 2w + w², w = λs; equivalently
+   w e^w = √(AB) with A = λe^{−1−α}, B = λe^{−1−β}. So (H4) reads (1 + w)² < (1 + u₃)(1 + v₃).
+
+### Where the hypotheses of Theorem 3 hold (numerics, v0.3.0)
+
+Z is taken to be the best balanced two-block layout (m copies of T₁, m + 1 of T₃), computed to 40 digits with
+mpmath; α, β, λ come from (K) (`code/odd_hypotheses.py`). These are high-precision evaluations at grid points,
+**not interval-certified**.
+
+- q = 7, 9, 11, 13, 15, 21, 31, 41, 61, 101: (H1)–(H4) hold at all 105 grid points
+  ε·q ∈ {0.001, 0.002, 0.005, 0.01, 0.02, …, 0.99, 1 − 10⁻³, 1 − 10⁻⁴, 1 − 10⁻⁵}. The smallest ratio
+  [G₃ − max_s G(s,s)]/(G₁ − G₃) occurs as ε → 1/q: 0.026 (q = 7), 0.13 (q = 9), 0.24 (q = 11), 0.36 (q = 13),
+  0.48 (q = 15), 5.8 (q = 101), growing with q; max_k λ²x_k y_k → 1 only as ε → 1/q (the three roots merge there).
+- q = 3 and q = 5: (H4) FAILS (for q = 3 at every ε·q ≥ 0.015, with ratio → −1/9 as ε → 1/q; for q = 5 from
+  ε·q ≈ 0.1 on). Theorem 3 says nothing there, and by Remark 2 no argument of this form can work.
+
+Consequence (conditional on the numerics): for the listed q (7 ≤ q ≤ 101) and every grid ε, the maximum
+is the balanced two-block layout, attained only at Z and its mirror. A proof of (H4) for all ε and all m ≥ 3 would
+settle odd q ≥ 7; near ε = 1/q a normal-form expansion reduces (H4) to m² − 2m − 2 > 0 (Fable's brainstorm; not
+written up here).
+
+### Exhaustive layout scans (q = 3, 5, 7, 9)
+
+`code/odd_scan.c` (C; `cc -O3 odd_scan.c -lm`) works in p-space: for fixed p the best r is the Gibbs law
+r_i ∝ e^{−λp_i}, so V(ε) = max_p [H(p) + min_λ (log Σ_i e^{−λ p_i} + λε)] (exact, by convex duality). By the
+structure results p has at most three distinct values. (Sketch, not refereed: at a maximiser all p_i, r_i > 0, and
+Lagrange gives p_i = A e^{−λ r_i}, r_i = B e^{−λ p_i} with λ > 0 (Chebyshev's sum inequality), so the pairs are
+intersections of two decreasing exponential curves, at most three; the second-order condition on e_i − e_j for two
+equal pairs needs λ²p_i r_i ≤ 1, which fails at the middle intersection, so the middle pair occurs at most once.
+These results are used only for q ≥ 5.) The scan evaluates every two-type layout (k, q − k) (1-D grid of 4·10⁵ points
+plus golden-section refinement) and every three-type layout (n₁, 1, n₃) (2-D grid), at ε·q = j/12, j = 1, …, 11, for q = 3, 5, 7, 9
+(grid 1500²; 44 rows, Python prototype), and at ε·q = j/24 for q = 3, 5 (all 23) and q = 7 (16 of 23)
+(grid 2000²; 62 rows, OCaml port); the rows are in `code/odd_scan.out`. `code/odd_scan.c` is the C version of the
+same scan (it reproduces the q = 5 rows to all printed digits). Result in all 106 rows: the best layout is always two-block with block sizes
+(m, m + 1); unbalanced block sizes lose by clear margins (e.g. q = 5, ε·q = 1/12: 0.29 for sizes (1, 4)); no
+three-type layout exceeds the best two-block value (the three-type supremum is approached only as the middle type
+merges into an outer one). For q = 3 this is a scan of the whole 2-simplex of p, with no structure result needed.
+Grid resolution limits these checks (they are not proofs), and near ε = 1/q the q = 3 landscape is extremely flat:
+the gap to the best three-type layout is O((1/q − ε)³) there.
+
+**Status of odd q.** Conjecture: for odd q and 0 < ε < 1/q the maximisers are exactly the balanced two-block
+layouts (m coordinates (x₁, y₁), m + 1 coordinates (x₃, y₃)) and their mirrors. Proved conditionally (Theorem 3) and
+checked numerically as above; a proof for all ε is OPEN (q ≥ 7: prove (H4); q = 3, 5: needs another argument).
 
 ## Lean
 
