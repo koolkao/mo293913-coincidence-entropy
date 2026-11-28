@@ -3,11 +3,17 @@
    a-box by the mean-value form  M(box) in M(mid) + M'(box) * [a0-mid, a1-mid],  with M' from forward-mode
    differentiation in ball arithmetic (b'(a) = g_th'(a)/g_{1-th}'(b), w' = c' w/(w+1)), and also by the naive
    enclosure; a margin is accepted if either lower bound is > 0.  This is efficient near the cusp eps -> 1/q.
-   build: cc -O2 odd_certify.c -lflint -lmpfr -lgmp -lm      usage: ./odd_certify q epsq_hi epsq_lo  (e.g. 7 0.9999 1e-8) */
+   build: cc -O2 odd_certify.c -lflint -lmpfr -lgmp -lm
+   usage: ./odd_certify q epsq_hi epsq_lo claim_hi claim_lo
+     epsq_hi, epsq_lo (doubles): search targets used to choose the a-range (unverified double arithmetic);
+     claim_hi, claim_lo (exact rationals "n/d"): the claimed range. The program prints CERTIFIED and exits 0 only if
+     every box passes AND certified Arb comparisons give q*eps(a_lo) >= claim_hi and q*eps(a_hi) <= claim_lo.
+     e.g. ./odd_certify 7 0.9999 1e-8 9999/10000 100000004/10000000000000000 */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
 #include <flint/arb.h>
+#include <flint/fmpq.h>
 #define PREC 192
 typedef struct { arb_t v, d; } dual;
 static void di(dual *x){ arb_init(x->v); arb_init(x->d); }
@@ -37,7 +43,7 @@ static double broot(double a,int side){ arb_t A,ga,B,gb,h; arb_init(A); arb_init
   for(int it=0;it<200;it++){ double mid=0.5*(lo+hi); if(mid<=lo||mid>=hi) break;
     arb_set_d(B,mid); gfun(gb,NULL,OMb,THb,B); arb_sub(h,gb,ga,PREC);
     if(arb_is_negative(h)) lo=mid; else if(arb_is_positive(h)){ hi=mid; hiok=1; } else break; }
-  if(side>0 && !hiok) hi=NAN;   /* upper bound never certified: make the box fail */
+  if(side>0 && !hiok) hi=NAN;   /* upper bound never certified: callers test isfinite() and fail */
   arb_clear(A); arb_clear(ga); arb_clear(B); arb_clear(gb); arb_clear(h); return side<0?lo:hi; }
 static int wbounds(arb_t w, const arb_t c){ /* ball containing every root of w+log w = c, c in ball */
   arf_t cl,ch; arf_init(cl); arf_init(ch); arb_get_lbound_arf(cl,c,PREC); arb_get_ubound_arf(ch,c,PREC);
@@ -78,8 +84,10 @@ static int check(double a0,double a1){
   double mid=0.5*(a0+a1); int res=0;
   dual Mb[4],Mm[4]; for(int i=0;i<4;i++){ di(&Mb[i]); di(&Mm[i]); }
   arb_t A,B,Am,Bm,D,e; arb_init(A); arb_init(B); arb_init(Am); arb_init(Bm); arb_init(D); arb_init(e);
-  interval(A,a0,a1); interval(B,broot(a0,-1),broot(a1,+1));
-  arb_set_d(Am,mid); interval(Bm,broot(mid,-1),broot(mid,+1));
+  double bl=broot(a0,-1), bu=broot(a1,+1), bml=broot(mid,-1), bmu=broot(mid,+1);
+  if(!isfinite(bu)||!isfinite(bmu)||!(bl<=bu)||!(bml<=bmu)){ res=1; goto done; }
+  interval(A,a0,a1); interval(B,bl,bu);
+  arb_set_d(Am,mid); interval(Bm,bml,bmu);
   arb_t x0,x1; arb_init(x0); arb_init(x1); arb_set_d(x0,a0); arb_set_d(x1,a1); arb_sub(x0,x0,Am,PREC); arb_sub(x1,x1,Am,PREC);
   arb_union(D,x0,x1,PREC); arb_clear(x0); arb_clear(x1);
   if(!margins(Mb,A,B)||!margins(Mm,Am,Bm)){ res=1; goto done; }
@@ -93,13 +101,26 @@ static int check(double a0,double a1){
 static double gd(double t,double x){ return x*log((1+(1-t)*x)/(1-t*x)); }
 static double bd(double a){ double lo=0,hi=1/(1-TH); for(int i=0;i<200;i++){ double m=0.5*(lo+hi); if(gd(1-TH,m)<gd(TH,a)) lo=m; else hi=m;} return 0.5*(lo+hi);}
 static double a_for(double eq){ double lo=0,hi=1/TH; for(int i=0;i<200;i++){ double m=0.5*(lo+hi); if(1-TH*(1-TH)*m*bd(m)>eq) lo=m; else hi=m;} return 0.5*(lo+hi);}
+/* print a decimal bound of x rounded outward: dir<0 gives a number <= x, dir>0 a number >= x (x > 0) */
+static void print_dir(const arf_t x,int dir){
+  double xd=arf_get_d(x,ARF_RND_NEAR); int e=(int)floor(log10(xd)); int n=11-e; /* 12 significant digits */
+  fmpz_t p,z; fmpz_init(p); fmpz_init(z); fmpz_ui_pow_ui(p,10,n); arf_t y; arf_init(y);
+  arf_mul_fmpz(y,x,p,ARF_PREC_EXACT,ARF_RND_DOWN); arf_get_fmpz(z,y,dir<0?ARF_RND_FLOOR:ARF_RND_CEIL);
+  char *zs=fmpz_get_str(NULL,10,z); printf("%se-%d",zs,n); flint_free(zs); fmpz_clear(p); fmpz_clear(z); arf_clear(y); }
 int main(int argc,char**argv){
   setvbuf(stdout,NULL,_IOLBF,0);
-  if(argc!=4){ fprintf(stderr,"usage: %s q epsq_hi epsq_lo\n",argv[0]); return 2; }
-  Q=atoi(argv[1]); if(Q<7||Q%2==0){ fprintf(stderr,"q must be odd and >= 7\n"); return 2; } int m=(Q-1)/2; TH=(double)m/Q; double eh=atof(argv[2]), el=atof(argv[3]);
+  if(argc!=6){ fprintf(stderr,"usage: %s q epsq_hi epsq_lo claim_hi claim_lo   (claims as exact rationals n/d)\n",argv[0]); return 2; }
+  Q=atoi(argv[1]); if(Q<7||Q%2==0){ fprintf(stderr,"q must be odd and >= 7\n"); return 2; } int m=(Q-1)/2; TH=(double)m/Q;
+  char *end; double eh=strtod(argv[2],&end); if(*end){ fprintf(stderr,"bad epsq_hi\n"); return 2; }
+  double el=strtod(argv[3],&end); if(*end){ fprintf(stderr,"bad epsq_lo\n"); return 2; }
+  if(!(isfinite(eh)&&isfinite(el)&&0<el&&el<eh&&eh<1)){ fprintf(stderr,"need 0 < epsq_lo < epsq_hi < 1\n"); return 2; }
+  fmpq_t ch,cl; fmpq_init(ch); fmpq_init(cl);
+  if(fmpq_set_str(ch,argv[4],10)||fmpq_set_str(cl,argv[5],10)){ fprintf(stderr,"bad claim (use n/d)\n"); return 2; }
   arb_init(THb); arb_init(OMb); arb_set_ui(THb,m); arb_div_ui(THb,THb,Q,PREC); arb_set_ui(OMb,m+1); arb_div_ui(OMb,OMb,Q,PREC);
   double alo=a_for(eh), ahi=a_for(el);
+  if(!(isfinite(alo)&&isfinite(ahi)&&0<alo&&alo<ahi&&ahi<1/TH)){ fprintf(stderr,"bad a-range [%g,%g]\n",alo,ahi); return 2; }
   int cap=1<<22; double *s0=malloc(cap*sizeof(double)),*s1=malloc(cap*sizeof(double)); int *dp=malloc(cap*sizeof(int));
+  if(!s0||!s1||!dp){ fprintf(stderr,"out of memory\n"); return 2; }
   int top=0; s0[top]=alo; s1[top]=ahi; dp[top]=0; top++; long nbox=0; int maxd=0;
   while(top>0){ top--; double a0=s0[top],a1=s1[top]; int d=dp[top];
     int r=check(a0,a1);
@@ -107,12 +128,21 @@ int main(int argc,char**argv){
     nfail[r]++; double mid=0.5*(a0+a1);
     if(d>=60||mid<=a0||mid>=a1||top+2>=cap){ printf("q=%d FAILED box [%.17g,%.17g] reason %d\n",Q,a0,a1,r); return 1; }
     s0[top]=mid; s1[top]=a1; dp[top]=d+1; top++; s0[top]=a0; s1[top]=mid; dp[top]=d+1; top++; }
-  arb_t e1,e2,tb; arb_init(e1); arb_init(e2); arb_init(tb);
-  arb_set_d(e1,alo); arb_set_d(tb,broot(alo,+1)); arb_mul(e1,e1,tb,PREC); arb_mul(e1,e1,THb,PREC); arb_mul(e1,e1,OMb,PREC);
-  arb_set_d(e2,ahi); arb_set_d(tb,broot(ahi,-1)); arb_mul(e2,e2,tb,PREC); arb_mul(e2,e2,THb,PREC); arb_mul(e2,e2,OMb,PREC);
+  double bhi=broot(alo,+1), blo=broot(ahi,-1);
+  if(!isfinite(bhi)||!isfinite(blo)){ printf("q=%d FAILED: endpoint bracket for b not certified\n",Q); return 1; }
+  arb_t e1,e2,tb,c; arb_init(e1); arb_init(e2); arb_init(tb); arb_init(c);
+  /* b(alo) < bhi gives q*eps(alo) = 1 - th(1-th) alo b(alo) > 1 - th(1-th) alo bhi =: e1 ; similarly e2 >= q*eps(ahi) */
+  arb_set_d(e1,alo); arb_set_d(tb,bhi); arb_mul(e1,e1,tb,PREC); arb_mul(e1,e1,THb,PREC); arb_mul(e1,e1,OMb,PREC);
+  arb_set_d(e2,ahi); arb_set_d(tb,blo); arb_mul(e2,e2,tb,PREC); arb_mul(e2,e2,THb,PREC); arb_mul(e2,e2,OMb,PREC);
   arb_sub_ui(e1,e1,1,PREC); arb_neg(e1,e1); arb_sub_ui(e2,e2,1,PREC); arb_neg(e2,e2);
-  printf("q=%d CERTIFIED: %ld boxes (splits: dom %ld, H2 %ld, H3 %ld, H4 %ld; max depth %d); a in [%.17g, %.17g]\n",
+  arf_t lb,ub; arf_init(lb); arf_init(ub); arb_get_lbound_arf(lb,e1,PREC); arb_get_ubound_arf(ub,e2,PREC);
+  int okf=arb_is_finite(e1)&&arb_is_finite(e2);
+  arb_set_fmpq(c,ch,PREC); arb_sub(c,e1,c,PREC); int okh=okf&&arb_is_nonnegative(c);
+  arb_set_fmpq(c,cl,PREC); arb_sub(c,c,e2,PREC); int okl=okf&&arb_is_nonnegative(c);
+  printf("q=%d boxes: %ld (splits: dom %ld, H2 %ld, H3 %ld, H4 %ld; max depth %d); a in [%.17g, %.17g]\n",
          Q,nbox,nfail[1],nfail[2],nfail[3],nfail[4],maxd,alo,ahi);
-  printf("  eps*q at a_lo  >= %s   (upper end of the certified eps-range)\n", arb_get_str(e1,25,0));
-  printf("  eps*q at a_hi  <= %s   (lower end)\n", arb_get_str(e2,25,0));
+  printf("  q*eps(a_lo) >= "); if(okf) print_dir(lb,-1); else printf("(not finite)"); printf("   (outward-rounded; upper end)\n");
+  printf("  q*eps(a_hi) <= "); if(okf) print_dir(ub,+1); else printf("(not finite)"); printf("   (outward-rounded; lower end)\n");
+  if(!(okh&&okl)){ printf("q=%d NOT CERTIFIED: claim %s <= q eps <= %s not established (hi %s, lo %s)\n",Q,argv[5],argv[4],okh?"ok":"FAIL",okl?"ok":"FAIL"); return 1; }
+  printf("q=%d CERTIFIED: every eps with %s <= q*eps <= %s\n",Q,argv[5],argv[4]);
   return 0; }

@@ -1,5 +1,6 @@
-/* MO 293913 odd q: p-space scan (C port of scan.py / ml/scan.ml).
-   Psi(p) = H(p) + min_lam [log sum_i e^{-lam p_i} + lam eps]; two-type (k,q-k) 1-D grid + golden refine,
+/* MO 293913 odd q: p-space scan (C port of scan.py / ml/scan.ml). NUMERICAL GRID SCAN, NOT A PROOF: finite grids,
+   a finite bracket for log(lam), and the feasible boundary case min p = eps is skipped (treated as infeasible).
+   Psi(p) = H(p) + inf_lam [log sum_i e^{-lam p_i} + lam eps]; two-type (k,q-k) 1-D grid + golden refine,
    three-type (n1,1,n3) 2-D grid.  usage: scan q G N1 N2 */
 #include <stdio.h>
 #include <stdlib.h>

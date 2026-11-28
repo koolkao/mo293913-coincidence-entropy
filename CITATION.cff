@@ -20,13 +20,16 @@ abstract: >-
   certificate, checked in Lean 4 / Mathlib (Lean v4.33.1; bound and attainment; standard axioms only). Odd q with
   0 < eps < 1/q: Theorem 3 (v0.3.0) is a counting certificate: if the balanced two-block KKT layout satisfies four
   explicit inequalities, it and its mirror are the only maximisers; these hold numerically for ten odd q in 7..101 on an eps
-  grid (not interval-certified) and fail for q = 3, 5; exhaustive layout scans (q <= 13) support the conjecture that
-  balanced two-block layouts are optimal for all odd q. v0.4.0, Corollary 3.1: (H1)-(H4) certified in FLINT/Arb ball arithmetic, so the balanced layout is the unique
-  maximiser, for q in {7,9,11,13,15,21,31,41,61,101} and 1.00000004e-8 <= q eps <= 0.9999. Other odd q, the end
-  ranges and q = 3, 5 are open. Theorem 1 is a paper proof.
-  Three AI referees (Fable; Astra 6.2; Gemini 4 Neon) found both theorems correct. Text, code and Lean were
+  grid (not interval-certified), and (H4) is violated at the grid points checked for q = 3, 5; numerical layout scans (finite
+  grids, not a proof; q = 3, 5, 7, 9) support the conjecture that balanced two-block layouts are optimal for all odd q.
+  v0.4.0, Corollary 3.1 (computer-assisted): (H1)-(H4) certified in FLINT/Arb ball arithmetic, so the balanced layout is
+  the unique maximiser up to exchanging X and Y and a common permutation of the values, for q in
+  {7,9,11,13,15,21,31,41,61,101} and 1.00000004e-8 <= q eps <= 0.9999. Other odd q, the end ranges and q = 3, 5 are
+  open. Theorems 1-3 are paper proofs. Referees (all AI models, run separately): Fable (Anthropic) refereed Theorems
+  1-3 and Corollary 3.1 with its program; Astra 6.2 and Gemini 4 Neon reviewed Theorems 1-2 (v0.1.1) and Theorem 3 and
+  Corollary 3.1 (v0.4.0); all found them correct, and their fixes are applied. Text, code and Lean were
   written by Claude Code agents directed by the author, who is responsible for the work.
-version: 0.4.0
+version: 0.4.1
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/mo293913-coincidence-entropy"

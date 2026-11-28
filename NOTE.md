@@ -1,13 +1,20 @@
 # MathOverflow 293913: maximal H(X,Y) for independent X, Y with P(X = Y) = ε
 
 Ming-Chih Kao, 28 November 2026. Written with Claude Code agents (see README §5).
-Preliminary version 0.2.0 (v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
-from the Astra 6.2 and Gemini 4 Neon pre-publication reviews).
+Preliminary version 0.4.1 (v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
+from the Astra 6.2 and Gemini 4 Neon pre-publication reviews; v0.3.0: Theorem 3; v0.4.0: Corollary 3.1; v0.4.1:
+fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.4.0).
 
 **Scope.** Theorem 1 (ε ≥ 1/q, all q ≥ 2) and Theorem 2 (ε < 1/q, q even) are paper proofs. Three AI referees
-(Fable, an Anthropic model; Astra 6.2; Gemini 4 Neon), run separately, found both CORRECT (reviews/). Odd q with
-0 < ε < 1/q is OPEN (bounds only). Theorem 2 is checked in Lean 4 / Mathlib (Lean v4.33.1,
-Mathlib 0df444a; axioms propext, Classical.choice, Quot.sound only; see §Lean); Theorem 1 is not in Lean.
+(Fable, an Anthropic model; Astra 6.2; Gemini 4 Neon), run separately, found both CORRECT (reviews/). Theorem 3
+(odd q, 0 < ε < 1/q, conditional on four inequalities (H1)–(H4)) is a paper proof; Corollary 3.1 is
+computer-assisted (FLINT/Arb ball arithmetic): for q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and
+1.00000004·10⁻⁸ ≤ qε ≤ 0.9999 the maximisers are exactly the balanced two-block layout and its mirror, up to a common
+permutation. Fable refereed both (CORRECT WITH MINOR FIXES, applied); Astra 6.2 and Gemini 4 Neon reviewed the v0.4.0
+package and found both CORRECT (their fixes are applied in v0.4.1). OPEN: odd q outside this list, the two end
+ranges qε < 1.00000004·10⁻⁸ and qε > 0.9999 for the listed q, and q = 3, 5. Theorem 2 is checked in Lean 4 / Mathlib
+(Lean v4.33.1, Mathlib 0df444a; axioms propext, Classical.choice, Quot.sound only; see §Lean); Theorems 1 and 3 are
+not in Lean.
 
 Question (Nikita, MO 293913, 2018; CC BY-SA 3.0). X, Y independent with values in A = {0, …, q−1}, and
 P(X = Y) = ε. What is the maximal entropy H(X, Y), and where is it attained? Hypothesis: the optimum is
@@ -87,7 +94,7 @@ m a maximiser (Step 2), i.e. p = r = m = D_ε up to permutation (Step 3). Conver
   uniqueness of the maximiser); we claim no priority for it. Harremoës–Topsøe do not treat pairs of independent
   variables with a constraint on P(X = Y), so Steps 1–2, Theorem 1 as a statement about H(X,Y), and Theorem 2 are
   not in their paper.
-- ε < 1/q: see Theorem 2 (even q, complete) and the remarks after it (odd q).
+- ε < 1/q: see Theorem 2 (even q, complete), Theorem 3 and Corollary 3.1 (odd q, partial).
 - Numerical comparison for Theorem 1: code/search_eps_ge_1_over_q.py compares the formula with the best two-level
   laws (q = 2, …, 6, 8, 10) and with SLSQP over all (p, r) (60 starts; q = 2, …, 6), at interior ε, and asserts
   agreement to 1e-6 (finite numerical runs, not part of the proof).
@@ -150,7 +157,7 @@ all (p, r) (80 starts) agrees with −q(h log h + ℓ log ℓ) to 1e-6 (finite n
 ## Theorem 3 (ε < 1/q, q odd): a counting certificate
 
 Notation as before: φ(t) = −t log t (φ(0) = 0), F(p, r) = H(p) + H(r), feasible means p, r are laws on
-A = {1, …, q} with ⟨p, r⟩ = ε. Let q = 2m + 1 ≥ 3 and 0 < ε < 1/q.
+A = {0, …, q−1} with ⟨p, r⟩ = ε. Let q = 2m + 1 ≥ 3 and 0 < ε < 1/q.
 
 **Balanced layout.** A *balanced two-block layout* is a feasible pair Z = (p, r) in which m coordinates carry
 the pair T₁ = (x₁, y₁) and the other m + 1 coordinates carry T₃ = (x₃, y₃), all four numbers positive. It is a
@@ -208,7 +215,7 @@ maximiser; if a₀ = b₀ = 0, the same holds along (t, t), since d/dt G(t, t) =
 so it is T₃ (and T₃ ∈ D by (H1)). If a₀ = b₀ > 0, then G(a₀, b₀) < G₃ by (H4), and T₃ ∈ D gives a larger value,
 so this case does not occur. Hence max_D G = G₃, attained only at T₃.
 
-By symmetry, G' ≤ G₃ on D' = {(a, b) : a ≥ b}, with equality only at (y₃, x₃), and G' ≤ G₁ everywhere, with
+By symmetry, G' ≤ G₃ on D' = {(a, b) : 0 ≤ b ≤ a}, with equality only at (y₃, x₃), and G' ≤ G₁ everywhere, with
 equality only at (y₁, x₁).
 
 *Step 4 (counting).* Let (p, r) be feasible, k = #{i : p_i > r_i} and j = #{i : p_i < r_i}. Since k + j ≤ q = 2m + 1,
@@ -244,18 +251,27 @@ mpmath; α, β, λ come from (K) (`code/odd_hypotheses.py`). These are high-prec
   ε·q ∈ {0.001, 0.002, 0.005, 0.01, 0.02, …, 0.99, 1 − 10⁻³, 1 − 10⁻⁴, 1 − 10⁻⁵}. The smallest ratio
   [G₃ − max_s G(s,s)]/(G₁ − G₃) occurs as ε → 1/q: 0.026 (q = 7), 0.13 (q = 9), 0.24 (q = 11), 0.36 (q = 13),
   0.48 (q = 15), 5.8 (q = 101), growing with q; max_k λ²x_k y_k → 1 only as ε → 1/q (the three roots merge there).
-- q = 3 and q = 5: (H4) FAILS (for q = 3 at every ε·q ≥ 0.015, with ratio → −1/9 as ε → 1/q; for q = 5 from
-  ε·q ≈ 0.1 on). Theorem 3 says nothing there, and by Remark 2 no argument of this form can work.
+- q = 3 and q = 5 (`code/odd_hypotheses_q35.out`, same grid): (H1)–(H3) hold at every grid point, and (H4) is
+  violated at every grid point with ε·q ≥ 0.02 for q = 3 (101 of 105 points; the ratio is −0.1111 at
+  ε·q = 1 − 10⁻⁵, near the limit −1/9) and with ε·q ≥ 0.1 for q = 5 (93 of 105; ratio −0.064 at 1 − 10⁻⁵). These are
+  grid observations, not a proved failure range. Where (H4) fails, Theorem 3 says nothing, and by Remark 2 no
+  argument of this form can work.
 
-Consequence (conditional on the numerics; now proved in the range of Corollary 3.1 below): for the listed q (7 ≤ q ≤ 101) and every grid ε, the maximum
-is the balanced two-block layout, attained only at Z and its mirror. A proof of (H4) for all ε and all m ≥ 3 would
-settle odd q ≥ 7; near ε = 1/q a normal-form expansion reduces (H4) to m² − 2m − 2 > 0 (Fable's brainstorm; not
-written up here).
+Consequence (conditional on the numerics): for the listed q (7 ≤ q ≤ 101) and every grid ε, the maximum
+is the balanced two-block layout, attained only at Z and its mirror. Corollary 3.1 below proves this for every ε with
+1.00000004·10⁻⁸ ≤ qε ≤ 0.9999; the grid points qε = 1 − 10⁻⁵ and the end ranges lie outside that range and remain
+numerical only. To settle all odd q ≥ 7 one would have to prove (H2), (H3) and (H4) (Theorem 3 uses all of them;
+(H1) is automatic, see below) for all ε and all m ≥ 3; near ε = 1/q a normal-form expansion reduces (H4) to
+m² − 2m − 2 > 0 (Fable's brainstorm; not written up here).
 
 ### Exhaustive layout scans (q = 3, 5, 7, 9)
 
 `code/odd_scan.c` (C; `cc -O3 odd_scan.c -lm`) works in p-space: for fixed p the best r is the Gibbs law
-r_i ∝ e^{−λp_i}, so V(ε) = max_p [H(p) + min_λ (log Σ_i e^{−λ p_i} + λε)] (exact, by convex duality). By the
+r_i ∝ e^{−λp_i}, so V(ε) = max_p [H(p) + inf_λ (log Σ_i e^{−λ p_i} + λε)] (exact, by convex duality). If
+min_i p_i < ε < max_i p_i the infimum is attained at a finite λ (the Gibbs law). If min_i p_i = ε it is the limit
+λ → +∞, with r uniform on the coordinates attaining the minimum (H(r) = log #argmin p). The scan skips this boundary
+case (it treats min_i p_i ≥ ε as infeasible), and it also uses a finite bracket for log λ and finite grids; it is
+numerical evidence, not a proof. By the
 structure results p has at most three distinct values. (Sketch, not refereed: at a maximiser all p_i, r_i > 0, and
 Lagrange gives p_i = A e^{−λ r_i}, r_i = B e^{−λ p_i} with λ > 0 (Chebyshev's sum inequality), so the pairs are
 intersections of two decreasing exponential curves, at most three; the second-order condition on e_i − e_j for two
@@ -306,8 +322,10 @@ increasing. With L = log(P₁/P₃)/b (= λ/q), u_k = λx_k = LP_k and v_k = LR_
 - Boxes that fail are bisected.
 
 The map a ↦ qε(a) = 1 − θ(1 − θ)a b(a) is continuous and strictly decreasing. So by the intermediate value theorem, every ε between the certified end values
-(the program prints both as balls) is attained by some certified a. The choice of the end points a_lo, a_hi uses
-unverified double arithmetic, but only the printed certified end values are claimed. This gives:
+is attained by some certified a. The program prints the end values as outward-rounded decimals and accepts
+the run (exit 0, "CERTIFIED") only if certified Arb comparisons give qε(a_lo) ≥ 9999/10000 and
+qε(a_hi) ≤ 100000004/10¹⁶, the exact rational claim targets passed on the command line. The choice of the end points
+a_lo, a_hi uses unverified double arithmetic, but only these certified comparisons are claimed. This gives:
 
 **Corollary 3.1 (computer-assisted).** For q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and every ε with
 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999, H(X, Y) is maximised exactly at the balanced two-block layout Z(a) with qε(a) = qε and at its
@@ -317,27 +335,30 @@ mirror, up to permutation, and nowhere else. The maximum value is
 
 (The solution a is unique, since a ↦ a·b(a) is strictly increasing.)
 
-Run log (`code/odd_certify.out`; 14-core machine shared with other jobs, nice 15):
+Run log (`code/odd_certify.out`, regenerated for v0.4.1 with the committed source; 14-core machine shared with other
+jobs, nice 15). Each run is `./odd_certify q 0.9999 1e-8 9999/10000 100000004/10000000000000000` and exits 0 with
+"CERTIFIED", i.e. the certified comparisons qε(a_lo) ≥ 9999/10000 and qε(a_hi) ≤ 100000004·10⁻¹⁶ both succeeded.
+The printed end values are rounded outward (12 significant digits):
 
-| q | boxes | certified q·ε range | time (s) |
-|---|---|---|---|
-| 7 | 401156 | [9.99999981e-09, 0.9999] | 263 |
-| 9 | 205290 | [1e-08, 0.9999] | 174 |
-| 11 | 171879 | [9.9999999e-09, 0.9999] | 156 |
-| 13 | 154616 | [1.00000002e-08, 0.9999] | 75 |
-| 15 | 143790 | [1.00000001e-08, 0.9999] | 114 |
-| 21 | 126456 | [9.99999999e-09, 0.9999] | 65 |
-| 31 | 143252 | [9.99999998e-09, 0.9999] | 95 |
-| 41 | 165996 | [1.00000001e-08, 0.9999] | 84 |
-| 61 | 200535 | [9.99999973e-09, 0.9999] | 133 |
-| 101 | 253755 | [1.00000003e-08, 0.9999] | 142 |
+| q | boxes | certified: q·ε(a_hi) ≤ (outward-rounded) | q·ε(a_lo) ≥ | time (s) |
+|---|---|---|---|---|
+| 7 | 401156 | 9.99999981223e-9 | 0.9999 | 428 |
+| 9 | 205290 | 1.00000000373e-8 | 0.9999 | 181 |
+| 11 | 171879 | 9.99999989714e-9 | 0.9999 | 121 |
+| 13 | 154616 | 1.00000001922e-8 | 0.9999 | 232 |
+| 15 | 143790 | 1.00000001119e-8 | 0.9999 | 145 |
+| 21 | 126456 | 9.99999999236e-9 | 0.9999 | 179 |
+| 31 | 143252 | 9.99999998024e-9 | 0.9999 | 160 |
+| 41 | 165996 | 1.00000000606e-8 | 0.9999 | 254 |
+| 61 | 200535 | 9.99999973494e-9 | 0.9999 | 203 |
+| 101 | 253755 | 1.00000003242e-8 | 0.9999 | 156 |
 
-The largest lower end is 1.0000000325·10⁻⁸ (q = 101), and every upper end exceeds 0.9999. So every listed q
-is covered for 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999.
+The largest lower end is ≤ 1.00000003242·10⁻⁸ (q = 101). So every listed q is covered for
+1.00000004·10⁻⁸ ≤ qε ≤ 0.9999 (some q also slightly beyond, by the table).
 
 Not covered:
 
-- the two end ranges qε < 10⁻⁸ and qε > 0.9999. The (H4) margin tends to 0 as ε → 1/q, where the three roots
+- the two end ranges qε < 1.00000004·10⁻⁸ and qε > 0.9999 (relative to the common interval). The (H4) margin tends to 0 as ε → 1/q, where the three roots
   merge, and the box count grows about tenfold per decade of 1 − qε. Both ends need an asymptotic argument.
 - other odd q ≥ 7;
 - q = 3, 5, where (H4) is false.
