@@ -1,7 +1,7 @@
 # MathOverflow 293913: maximal H(X,Y) for independent X, Y with P(X = Y) = ε
 
 Ming-Chih Kao (Stanford University), 28 November 2026. Written with Claude Code agents (see README §5).
-Preliminary version 0.1.0.
+Preliminary version 0.1.1 (v0.1.1: Harremoës–Topsøe read and credited).
 
 **Scope.** Theorem 1 (ε ≥ 1/q, all q) and Theorem 2 (ε < 1/q, q even) are paper proofs; one independent referee
 (Fable) found both CORRECT (reviews/). Odd q with 0 < ε < 1/q is OPEN (bounds only). Nothing is in Lean yet.
@@ -74,10 +74,16 @@ m a maximiser (Step 2), i.e. p = r = m = D_ε up to permutation (Step 3). Conver
 ## Remarks
 
 - The value: max H(X,Y) = −2[α log α + (1−α) log((1−α)/(q−1))], α as above.
-- Step 3 (maximum entropy at fixed index of coincidence Σn²) may be a known result: our referee (Fable)
-  suggests it appears in P. Harremoës and F. Topsøe, Inequalities between entropy and index of coincidence derived
-  from information diagrams, IEEE Trans. Inform. Theory 47(7) (2001) 2944–2960, doi:10.1109/18.959272. We have not
-  yet checked this. We claim no priority for Step 3; our proof of it is self-contained.
+- Step 3 (maximum entropy at fixed index of coincidence Σn²) is a known result: it is the upper arc in
+  Theorem II.1 of P. Harremoës and F. Topsøe, Inequalities between entropy and index of coincidence derived from
+  information diagrams, IEEE Trans. Inform. Theory 47(7) (2001) 2944–2960, doi:10.1109/18.959272 (we read it). For
+  n ≥ 3 points, the boundary of the region {(IC(P), H(P))} consists of a lower cascade and an upper arc, and the
+  upper arc is traced by the mixtures (1−s)U_n + sU_1 of the uniform law and a point mass, which are exactly the
+  laws (α, β, …, β), α ≥ β. Their proof is topological (Section V), with an analytic route through a "lemma of
+  replacement" (Sections III–IV). Our Step 3 is a short self-contained proof of this upper-arc statement (with
+  uniqueness of the maximiser); we claim no priority for it. Harremoës–Topsøe do not treat pairs of independent
+  variables with a constraint on P(X = Y), so Steps 1–2, Theorem 1 as a statement about H(X,Y), and Theorem 2 are
+  not in their paper.
 - ε < 1/q: see Theorem 2 (even q, complete) and the remarks after it (odd q).
 - Numerical check of the Theorem: code/search_eps_ge_1_over_q.py (agrees for q ≤ 6).
 

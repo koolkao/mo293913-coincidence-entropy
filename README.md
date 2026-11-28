@@ -1,6 +1,6 @@
 # Maximal joint entropy of independent X, Y with given P(X = Y): an answer to MathOverflow 293913 (preliminary)
 
-Version 0.1.0 (preliminary, 28 November 2026).
+Version 0.1.1 (preliminary, 28 November 2026). v0.1.1: Harremoës–Topsøe (2001) read and credited.
 
 ## 1. The question and the results
 
@@ -31,9 +31,10 @@ NOTE.md has the full proofs.
 
 ## 3. What is standard and what is new
 
-- Step 3 of Theorem 1 (maximum entropy at fixed index of coincidence) may be known. Our referee suggests it
-  appears in Harremoës–Topsøe, IEEE Trans. Inform. Theory 47(7) (2001) 2944–2960, doi:10.1109/18.959272. **Not
-  yet checked.** We claim no priority for it, and our proof of it is self-contained.
+- Step 3 of Theorem 1 (maximum entropy at fixed index of coincidence) is known: it is the upper arc of
+  Theorem II.1 in Harremoës–Topsøe, IEEE Trans. Inform. Theory 47(7) (2001) 2944–2960, doi:10.1109/18.959272 (read;
+  see NOTE.md, Remarks). Our proof of it is self-contained, and we claim no priority for it. Their paper does not
+  treat independent pairs with a constraint on P(X = Y), so the rest of Theorem 1 and Theorem 2 are not in it.
 - In our search (MathOverflow, Zenodo, GitHub; 28 November 2026) we found no answer to MO 293913 and no statement
   of Theorem 2. A full literature search has not been done yet. This is a preliminary release.
 
