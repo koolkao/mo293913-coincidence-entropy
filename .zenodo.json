@@ -5,7 +5,7 @@
   "creators": [
     {
       "name": "Kao, Ming-Chih",
-      "affiliation": "Stanford University"
+      "orcid": "0000-0001-7274-9430"
     }
   ],
   "description": "Preliminary answer to MathOverflow 293913: for independent X, Y on q >= 2 points with P(X=Y) = eps, the maximal joint entropy H(X,Y) = H(p) + H(r), where p, r are the laws of X and Y (natural logarithms). Theorem 1 (1/q <= eps <= 1, every q >= 2): the asker's hypothesis is true; the maximum is 2H(alpha, beta, ..., beta) with alpha = (1+sqrt((q-1)(q eps-1)))/q, beta = (1-alpha)/(q-1), attained only when p = r = that law up to one common permutation of the values. Proof: concavity symmetrisation, reduction to fixed index of coincidence, and a self-contained proof that entropy at fixed index of coincidence is maximised by (alpha, beta, ..., beta); that step is the upper arc of Theorem II.1 of Harremoes-Topsoe (IEEE Trans. Inform. Theory 2001), credited; the reduction to it and Theorem 2 are not in that paper. Theorem 2 (0 <= eps < 1/q, q even): the maximum is -q(h log h + l log l), h, l = (1 +- sqrt(1-q eps))/q, attained only when p is h on one half of the values and l on the other and r is l on the first half and h on the second (up to a permutation); proof by a Lagrangian duality certificate, checked in Lean 4 / Mathlib (Lean v4.33.1; bound and attainment; standard axioms only). Odd q with 0 < eps < 1/q is open (eps = 0 exact; strict upper bound; numerical candidates). Theorem 1 is a paper proof. Three AI referees (Fable; Astra 6.2; Gemini 4 Neon) found both theorems correct. Text, code and Lean were written by Claude Code agents directed by the author, who is responsible for the work.",

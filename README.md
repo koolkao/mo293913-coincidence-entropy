@@ -75,7 +75,7 @@ The scripts need Python 3 with numpy, scipy and mpmath; `odd_scan.c` needs a C c
 
 ## 5. Authorship, AI disclosure, license
 
-- Ming-Chih Kao (Stanford University, GitHub @koolkao).
+- Ming-Chih Kao (GitHub @koolkao).
 - The proofs, code and text were written by Claude Code agents (Anthropic), directed by the owner. All referees are AI models: Fable (Anthropic) refereed Theorems 1–3 (Theorem 3: v0.3.0; Theorem 3 was found with brainstorming help from Fable and Gemini 4 Neon), and Astra 6.2 and Gemini 4 Neon reviewed
   the v0.1.1 package separately before v0.2.0; their fixes are applied. The owner directed the work and is
   responsible for it.

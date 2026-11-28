@@ -1,6 +1,6 @@
 # MathOverflow 293913: maximal H(X,Y) for independent X, Y with P(X = Y) = ε
 
-Ming-Chih Kao (Stanford University), 28 November 2026. Written with Claude Code agents (see README §5).
+Ming-Chih Kao, 28 November 2026. Written with Claude Code agents (see README §5).
 Preliminary version 0.2.0 (v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
 from the Astra 6.2 and Gemini 4 Neon pre-publication reviews).
 

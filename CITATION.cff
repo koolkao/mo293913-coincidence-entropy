@@ -4,7 +4,7 @@ title: "Maximal joint entropy of independent X, Y with given P(X = Y): an answer
 authors:
   - family-names: Kao
     given-names: Ming-Chih
-    affiliation: Stanford University
+    orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
 abstract: >-
   Preliminary answer to MathOverflow 293913: for independent X, Y on q >= 2 points with P(X=Y) = eps, the maximal
