@@ -1,7 +1,7 @@
 {
   "title": "Maximal joint entropy of independent X, Y with given P(X = Y): an answer to MathOverflow 293913 (preliminary)",
   "upload_type": "software",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "creators": [
     {
       "name": "Kao, Ming-Chih",

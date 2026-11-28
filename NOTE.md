@@ -247,7 +247,7 @@ mpmath; α, β, λ come from (K) (`code/odd_hypotheses.py`). These are high-prec
 - q = 3 and q = 5: (H4) FAILS (for q = 3 at every ε·q ≥ 0.015, with ratio → −1/9 as ε → 1/q; for q = 5 from
   ε·q ≈ 0.1 on). Theorem 3 says nothing there, and by Remark 2 no argument of this form can work.
 
-Consequence (conditional on the numerics): for the listed q (7 ≤ q ≤ 101) and every grid ε, the maximum
+Consequence (conditional on the numerics; now proved in the range of Corollary 3.1 below): for the listed q (7 ≤ q ≤ 101) and every grid ε, the maximum
 is the balanced two-block layout, attained only at Z and its mirror. A proof of (H4) for all ε and all m ≥ 3 would
 settle odd q ≥ 7; near ε = 1/q a normal-form expansion reduces (H4) to m² − 2m − 2 > 0 (Fable's brainstorm; not
 written up here).
@@ -271,9 +271,81 @@ merges into an outer one). For q = 3 this is a scan of the whole 2-simplex of p,
 Grid resolution limits these checks (they are not proofs), and near ε = 1/q the q = 3 landscape is extremely flat:
 the gap to the best three-type layout is O((1/q − ε)³) there.
 
+### Certified ranges (v0.4.0): Theorem 3 made unconditional for ten odd q
+
+**Parametrisation.** Put θ = m/q and use scaled values P = qx, R = qy. A balanced layout with T₁ on m
+coordinates and T₃ on m + 1 coordinates satisfies θP₁ + (1 − θ)P₃ = 1 = θR₁ + (1 − θ)R₃, so for a > 0, b > 0:
+
+  P₁ = 1 + (1 − θ)a,  P₃ = 1 − θa,  R₁ = 1 − (1 − θ)b,  R₃ = 1 + θb,  with 0 < a < 1/θ, 0 < b < 1/(1 − θ).
+
+Then q·⟨p, r⟩ = θP₁R₁ + (1 − θ)P₃R₃ = 1 − θ(1 − θ)ab, and x₁ > y₁, x₃ < y₃ hold automatically. Subtracting the
+two k-equations in (K) shows that (K) has a solution (α, β, λ) iff log(x₁/x₃)/(y₃ − y₁) = log(y₃/y₁)/(x₁ − x₃),
+i.e. iff
+
+  g_θ(a) = g_{1−θ}(b),  where g_t(x) = x log[(1 + (1 − t)x)/(1 − tx)].
+
+Then λ = q log(P₁/P₃)/b > 0, and α, β are fixed by the k = 1 equations. Both g's are strictly increasing from 0
+to ∞ on their domains. So for each a ∈ (0, 1/θ) there is exactly one b = b(a), and b(a) is continuous and
+increasing. With L = log(P₁/P₃)/b (= λ/q), u_k = λx_k = LP_k and v_k = LR_k, the hypotheses read:
+
+- (H1) holds automatically;
+- (H2) is u_k v_k < 1;
+- (H3) is (1 + u₁)(1 + v₁) > (1 + u₃)(1 + v₃), since λG = u + v + uv at the roots;
+- (H4) is (1 + w)² < (1 + u₃)(1 + v₃), where w + log w = (log(u₃v₃) + u₃ + v₃)/2 (Remark 3).
+
+**Certificate.** `code/odd_certify.c` (C with FLINT/Arb ball arithmetic at 192 bits; build with
+`cc -O2 odd_certify.c -lflint -lmpfr -lgmp -lm`) covers an a-range by boxes [a₀, a₁]:
+
+- On each box, b is enclosed in [b_l, b_u], with b_l < b(a₀) and b_u > b(a₁), each certified by the sign of
+  g_{1−θ}(b) − g_θ(a) evaluated in ball arithmetic.
+- θ = m/q and 1 − θ enter as rigorous 192-bit ball enclosures.
+- Each margin M(a) (1 − u_k v_k, the H3 difference, the H4 difference) is shown positive on the box, either by
+  direct enclosure or by the mean-value form M(mid) + M'(box)·[a₀ − mid, a₁ − mid]. M' comes from forward-mode
+  differentiation in ball arithmetic, using b'(a) = g_θ'(a)/g_{1−θ}'(b(a)) and w' = c'w/(w + 1).
+- The root w is enclosed by certified sign evaluations.
+- Boxes that fail are bisected.
+
+The map a ↦ qε(a) = 1 − θ(1 − θ)a b(a) is continuous and strictly decreasing. So by the intermediate value theorem, every ε between the certified end values
+(the program prints both as balls) is attained by some certified a. The choice of the end points a_lo, a_hi uses
+unverified double arithmetic, but only the printed certified end values are claimed. This gives:
+
+**Corollary 3.1 (computer-assisted).** For q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and every ε with
+1.00000004·10⁻⁸ ≤ qε ≤ 0.9999, H(X, Y) is maximised exactly at the balanced two-block layout Z(a) with qε(a) = qε and at its
+mirror, up to permutation, and nowhere else. The maximum value is
+
+  2 log q − (1/q)[m(P₁ log P₁ + R₁ log R₁) + (m + 1)(P₃ log P₃ + R₃ log R₃)].
+
+(The solution a is unique, since a ↦ a·b(a) is strictly increasing.)
+
+Run log (`code/odd_certify.out`; 14-core machine shared with other jobs, nice 15):
+
+| q | boxes | certified q·ε range | time (s) |
+|---|---|---|---|
+| 7 | 401156 | [9.99999981e-09, 0.9999] | 263 |
+| 9 | 205290 | [1e-08, 0.9999] | 174 |
+| 11 | 171879 | [9.9999999e-09, 0.9999] | 156 |
+| 13 | 154616 | [1.00000002e-08, 0.9999] | 75 |
+| 15 | 143790 | [1.00000001e-08, 0.9999] | 114 |
+| 21 | 126456 | [9.99999999e-09, 0.9999] | 65 |
+| 31 | 143252 | [9.99999998e-09, 0.9999] | 95 |
+| 41 | 165996 | [1.00000001e-08, 0.9999] | 84 |
+| 61 | 200535 | [9.99999973e-09, 0.9999] | 133 |
+| 101 | 253755 | [1.00000003e-08, 0.9999] | 142 |
+
+The largest lower end is 1.0000000325·10⁻⁸ (q = 101), and every upper end exceeds 0.9999. So every listed q
+is covered for 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999.
+
+Not covered:
+
+- the two end ranges qε < 10⁻⁸ and qε > 0.9999. The (H4) margin tends to 0 as ε → 1/q, where the three roots
+  merge, and the box count grows about tenfold per decade of 1 − qε. Both ends need an asymptotic argument.
+- other odd q ≥ 7;
+- q = 3, 5, where (H4) is false.
+
 **Status of odd q.** Conjecture: for odd q and 0 < ε < 1/q the maximisers are exactly the balanced two-block
-layouts (m coordinates (x₁, y₁), m + 1 coordinates (x₃, y₃)) and their mirrors. Proved conditionally (Theorem 3) and
-checked numerically as above; a proof for all ε is OPEN (q ≥ 7: prove (H4); q = 3, 5: needs another argument).
+layouts (m coordinates (x₁, y₁), m + 1 coordinates (x₃, y₃)) and their mirrors. PROVED (computer-assisted, Corollary
+3.1) for q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999. Still OPEN: the two end
+ranges for those q, all other odd q ≥ 7 (prove (H4) in general), and q = 3, 5 (another argument needed).
 
 ## Lean
 

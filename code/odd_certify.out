@@ -1,0 +1,41 @@
+q=7 CERTIFIED: 401156 boxes (splits: dom 38, H2 478, H3 66409, H4 334230; max depth 26); a in [0.020221848513893553, 2.3333333100283804]
+  eps*q at a_lo  >= [0.9999000000000000665848794 +/- 3.68e-26]   (upper end of the certified eps-range)
+  eps*q at a_hi  <= [9.999999812221178420438182e-9 +/- 2.32e-34]   (lower end)
+real 262.93
+q=15 CERTIFIED: 143790 boxes (splits: dom 39, H2 404, H3 98105, H4 45241; max depth 25); a in [0.020051290914854178, 2.1428571225656672]
+  eps*q at a_lo  >= [0.9999000000000000661230580 +/- 1.76e-26]   (upper end of the certified eps-range)
+  eps*q at a_hi  <= [1.000000011183611005313328e-8 +/- 2.91e-33]   (lower end)
+real 113.60
+q=41 CERTIFIED: 165996 boxes (splits: dom 40, H2 378, H3 165577, H4 0; max depth 27); a in [0.020008392201894439, 2.0499999849286796]
+  eps*q at a_lo  >= [0.9999000000000000667064625 +/- 1.27e-26]   (upper end of the certified eps-range)
+  eps*q at a_hi  <= [1.000000006056532592615821e-8 +/- 4.94e-33]   (lower end)
+real 83.83
+q=9 CERTIFIED: 205290 boxes (splits: dom 39, H2 436, H3 76324, H4 128490; max depth 25); a in [0.02013586532188201, 2.2499999776457802]
+  eps*q at a_lo  >= [0.9999000000000000666704113 +/- 4.52e-27]   (upper end of the certified eps-range)
+  eps*q at a_hi  <= [1.000000003726806692906836e-8 +/- 4.51e-33]   (lower end)
+real 173.68
+q=13 CERTIFIED: 154616 boxes (splits: dom 39, H2 411, H3 91769, H4 62396; max depth 25); a in [0.0200671753424067, 2.1666666457281583]
+  eps*q at a_lo  >= [0.9999000000000000665031054 +/- 4.95e-26]   (upper end of the certified eps-range)
+  eps*q at a_hi  <= [1.000000019218281644502625e-8 +/- 9.54e-34]   (lower end)
+real 75.40
+q=31 CERTIFIED: 143252 boxes (splits: dom 40, H2 381, H3 142830, H4 0; max depth 26); a in [0.020013643490391385, 2.0666666502335387]
+  eps*q at a_lo  >= [0.9999000000000000668057471 +/- 7.62e-27]   (upper end of the certified eps-range)
+  eps*q at a_hi  <= [9.999999980238556028928421e-9 +/- 4.85e-34]   (lower end)
+real 94.89
+q=101 CERTIFIED: 253755 boxes (splits: dom 40, H2 372, H3 253342, H4 0; max depth 29); a in [0.020001970621724784, 2.019999987846214]
+  eps*q at a_lo  >= [0.9999000000000000664010895 +/- 3.49e-26]   (upper end of the certified eps-range)
+  eps*q at a_hi  <= [1.000000032417284628297615e-8 +/- 4.75e-33]   (lower end)
+real 142.08
+q=11 CERTIFIED: 171879 boxes (splits: dom 39, H2 418, H3 84612, H4 86809; max depth 25); a in [0.020092329508770955, 2.1999999783850832]
+  eps*q at a_lo  >= [0.9999000000000000659954028 +/- 4.35e-26]   (upper end of the certified eps-range)
+  eps*q at a_hi  <= [9.999999897133804945585353e-9 +/- 1.47e-34]   (lower end)
+real 156.41
+q=21 CERTIFIED: 126456 boxes (splits: dom 39, H2 391, H3 113718, H4 12307; max depth 25); a in [0.020027487829749654, 2.0999999814508659]
+  eps*q at a_lo  >= [0.9999000000000000661860567 +/- 4.88e-26]   (upper end of the certified eps-range)
+  eps*q at a_hi  <= [9.999999992357889497578215e-9 +/- 2.91e-34]   (lower end)
+real 64.57
+q=61 CERTIFIED: 200535 boxes (splits: dom 40, H2 374, H3 200120, H4 0; max depth 28); a in [0.020004327898245057, 2.0333333198187882]
+  eps*q at a_lo  >= [0.9999000000000000666538118 +/- 1.16e-26]   (upper end of the certified eps-range)
+  eps*q at a_hi  <= [9.999999734932471782485436e-9 +/- 4.01e-34]   (lower end)
+real 133.18
+(Logged runs used the build before the argument check was added; the certification code is unchanged.)
