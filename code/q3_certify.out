@@ -1,0 +1,15 @@
+### ./q3_certify 3.2 3.25 1e-3   (nice 15, shared 14-core machine)
+q*eps(lam_lo) in [0.841604122140540 +/- 5.34e-16] (certified)
+q*eps(lam_hi) in [0.807376502829526 +/- 4.74e-16] (certified)
+CERTIFIED lambda in [3.2000000000000002, 3.25]: slabs 21, boxes 7840598, failed slab attempts 5, min h 0.001, 214 s
+EXIT 0
+### ./q3_certify 3.25 3.3 1e-3   (nice 15, shared 14-core machine)
+q*eps(lam_lo) in [0.807376502829526 +/- 4.74e-16] (certified)
+q*eps(lam_hi) in [0.775007684311606 +/- 3.61e-16] (certified)
+CERTIFIED lambda in [3.25, 3.2999999999999998]: slabs 13, boxes 3176692, failed slab attempts 1, min h 0.001, 86 s
+EXIT 0
+### ./q3_certify 3.3 30 1e-3   (nice 15, shared 14-core machine)
+q*eps(lam_lo) in [0.775007684311606 +/- 3.61e-16] (certified)
+q*eps(lam_hi) in [9.177065404184551e-7 +/- 9.00e-23] (certified)
+CERTIFIED lambda in [3.2999999999999998, 30]: slabs 24594, boxes 37817234, failed slab attempts 9311, min h 0.000112, 423 s
+EXIT 0

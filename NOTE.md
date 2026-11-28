@@ -1,7 +1,7 @@
 # MathOverflow 293913: maximal H(X,Y) for independent X, Y with P(X = Y) = ε
 
 Ming-Chih Kao, 28 November 2026. Written with Claude Code agents (see README §5).
-Preliminary version 0.4.1 (v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
+Preliminary version 0.5.0 (v0.5.0: Theorem 4 and Corollary 4.1, q = 3 computer-assisted; v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
 from the Astra 6.2 and Gemini 4 Neon pre-publication reviews; v0.3.0: Theorem 3; v0.4.0: Corollary 3.1; v0.4.1:
 fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.4.0).
 
@@ -11,8 +11,10 @@ fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.4.0).
 computer-assisted (FLINT/Arb ball arithmetic): for q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and
 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999 the maximisers are exactly the balanced two-block layout and its mirror, up to a common
 permutation. Fable refereed both (CORRECT WITH MINOR FIXES, applied); Astra 6.2 and Gemini 4 Neon reviewed the v0.4.0
-package and found both CORRECT (their fixes are applied in v0.4.1). OPEN: odd q outside this list, the two end
-ranges qε < 1.00000004·10⁻⁸ and qε > 0.9999 for the listed q, and q = 3, 5. Theorem 2 is checked in Lean 4 / Mathlib
+package and found both CORRECT (their fixes are applied in v0.4.1). Theorem 4 (q = 3) reduces the problem to a
+priced problem and a certified statement (C); Corollary 4.1 (computer-assisted, FLINT/Arb) settles q = 3 for
+9.18·10⁻⁷ ≤ 3ε ≤ 0.8416 (Fable: CORRECT WITH MINOR FIXES, applied). OPEN: odd q ≥ 7 outside the list, the end
+ranges, and q = 5. Theorem 2 is checked in Lean 4 / Mathlib
 (Lean v4.33.1, Mathlib 0df444a; axioms propext, Classical.choice, Quot.sound only; see §Lean); Theorems 1 and 3 are
 not in Lean.
 
@@ -363,10 +365,106 @@ Not covered:
 - other odd q ≥ 7;
 - q = 3, 5, where (H4) is false.
 
+## Theorem 4 (q = 3, computer-assisted): the priced problem
+
+Notation as before; q = 3, A = {0, 1, 2}, φ(t) = −t log t, F(p, r) = H(p) + H(r). For λ ∈ ℝ and a law p put
+
+  Φ_λ(p) = H(p) + log Σ_i e^{−λ p_i},  Ψ(λ) = max_p Φ_λ(p),  G_λ(p) = (e^{−λ p_i}/Σ_j e^{−λ p_j})_i (the Gibbs law).
+
+**Lemma 4.1 (Gibbs variational principle).** For every law p, max_r [H(r) − λ⟨p, r⟩] = log Σ_i e^{−λ p_i}, attained
+only at r = G_λ(p). Hence Ψ(λ) = max_{p,r} J_λ(p, r) with J_λ(p, r) = H(p) + H(r) − λ⟨p, r⟩, and (p, r) maximises J_λ iff
+p maximises Φ_λ and r = G_λ(p). (Standard: H(r) − λ⟨p,r⟩ − log Z = −KL(r ‖ G_λ(p)).)
+
+**Lemma 4.2 (weak duality).** If ⟨p, r⟩ = ε then F(p, r) = J_λ(p, r) + λε ≤ Ψ(λ) + λε, for every λ.
+
+**Lemma 4.3 (Gibbs closure).** If p maximises Φ_λ, so does G_λ(p), and G_λ(G_λ(p)) = p. (By Lemma 4.1, (p, G_λ(p))
+maximises J_λ; J_λ is symmetric, so (G_λ(p), p) maximises it too, hence G_λ(p) maximises Φ_λ and p = G_λ(G_λ(p)).)
+
+**Certified statement (C).** Let Λ = [λ_lo, λ_hi] with 3 < λ_lo. For every λ ∈ Λ there are closed intervals I_A(λ) and I_B(λ) (constant on each slab of the certificate) such that: every maximiser of Φ_λ is, up to permutation,
+p_A(t) = (1 − 2t, t, t) with t ∈ I_A(λ) ⊂ [0, 1/3) or with t ∈ I_B(λ) ⊂ (1/3, 1/2], where the function
+ψ_λ(t) = Φ_λ(p_A(t)) is strictly concave on I_A(λ) and on I_B(λ).
+
+**Theorem 4.** Assume (C) on Λ. For λ ∈ Λ let t_A(λ) be the maximiser of ψ_λ on I_A(λ) (it exists and is unique by step (i)
+of the proof), p* = p_A(t_A(λ)), r* = G_λ(p*), and ε(λ) = ⟨p*, r*⟩. Then ε is continuous and non-increasing on Λ, and for every ε with
+ε(λ_hi) ≤ ε ≤ ε(λ_lo) there is λ ∈ Λ with ε(λ) = ε; for each such λ the maximum of H(X, Y) over independent X, Y
+with P(X = Y) = ε equals F(p*, r*) = Ψ(λ) + λε, and it is attained exactly at (p, r) = (p*, r*) and (r*, p*), up to one
+common permutation of A. Here p* = (x₁, x₃, x₃), r* = (y₁, y₃, y₃) with x₁ > y₁, x₃ < y₃: the balanced two-block layout
+(m = 1) and its mirror.
+
+*Proof.* (i) The maximiser set. Fix λ ∈ Λ. Φ_λ is continuous on the simplex, so Ψ(λ) is attained. By (C) every maximiser is
+a permutation of p_A(t) with t ∈ I_A ∪ I_B, and it maximises ψ_λ over [0, 1/2] (the line points are feasible). By strict
+concavity, ψ_λ has at most one maximiser in I_A and at most one in I_B. A maximiser exists; if it lies in I_A, call it
+p*; by Lemma 4.3, G_λ(p*) is a maximiser, and G_λ(p*) = (w₁, w₂, w₂) with w₁ < w₂ (as p*₁ > p*₂, since t < 1/3, and λ > 0), which is
+the permutation of p_A(w₂) with w₂ ∈ (1/3, 1/2), so w₂ ∈ I_B. If the maximiser lies in I_B, the same argument gives one in
+I_A. So, up to permutation, the maximisers of Φ_λ are exactly p* and G_λ(p*), and t_A(λ) is well defined.
+
+(ii) Differentiability. Ψ(λ) = max over the compact set of laws (p, r) of the affine functions λ ↦ H(p) + H(r) − λ⟨p,r⟩.
+By Danskin's theorem Ψ is convex with one-sided derivatives Ψ'_±(λ) = max/min of −⟨p, r⟩ over maximisers (p, r) of J_λ.
+By (i) and Lemma 4.1 these are (σp*, σr*) and (σr*, σp*) (σ a permutation), all with ⟨p, r⟩ = ε(λ). So Ψ is
+differentiable on Λ with Ψ' = −ε. A convex function's derivative is non-decreasing and has no jumps where it exists,
+so ε is non-increasing and continuous on Λ, and the intermediate value theorem gives the covering claim.
+
+(iii) Value and maximisers. Let ε(λ) = ε. (p*, r*) is feasible and F(p*, r*) = J_λ(p*, r*) + λε = Ψ(λ) + λε, which is
+an upper bound for every feasible pair (Lemma 4.2). If (p, r) is feasible with F(p, r) = Ψ(λ) + λε, then J_λ(p, r) = Ψ(λ),
+so p maximises Φ_λ and r = G_λ(p) (Lemma 4.1): p = σp* or σG_λ(p*) = σr*, and r = σr* or σG_λ(r*) = σp* (Lemma 4.3).
+
+(iv) The layout. p* = (1 − 2t, t, t) with t < 1/3 gives x₁ = 1 − 2t > 1/3 > x₃ = t, and r* = (w₁, w₂, w₂) with
+w₁ < w₂ gives y₁ = w₁ < 1/3 < y₃ = w₂. So x₁ > y₁ and x₃ < y₃: (p*, r*) is the balanced two-block layout with m = 1
+(one coordinate (x₁, y₁), two coordinates (x₃, y₃)), and (r*, p*) is its mirror. ∎
+
+### The certificate for (C) (`code/q3_certify.c`, FLINT/Arb, 128-bit balls)
+
+Chamber p₁ ≥ p₂ ≥ p₃ (every law is a permutation of one in it). A-chart: p = (1 − 2t, t + s, t − s) with
+0 ≤ s ≤ min(t, 1 − 3t); s = 0 is the line p_A(t), t ≤ 1/3 (one large coordinate). B-chart: p = (τ + σ, τ − σ, 1 − 2τ),
+σ ≥ 0, with σ = 0 the line of permutations of p_A(τ), τ ≥ 1/3 (one small coordinate); τ = (1 − t + s)/2, σ = (1 − 3t − s)/2.
+
+Fiber identity. At fixed t (fixed p₁),
+  Φ_λ(t, s) − Φ_λ(t, 0) = −t K(s/t) + log(1 + ω(cosh λs − 1)),  K(u) = (1+u)log(1+u) + (1−u)log(1−u) = Σ_{k≥1} u^{2k}/(k(2k−1)),
+  ω = 2/(2 + e^{−λ(1−3t)}),
+(from φ(t+s) + φ(t−s) − 2φ(t) = −tK(s/t) and Σ e^{−λp_i} = e^{−λ(1−2t)} + 2e^{−λt}cosh λs). With log(1 + x) ≤ x:
+  Φ_λ(t, s) − Φ_λ(t, 0) ≤ −Σ_k C_k s^{2k},  C_k = t^{1−2k}/(k(2k−1)) − ωλ^{2k}/(2k)!   (0 < s ≤ t).
+C₁ > 0 ⇔ λ² t ω/2 < 1 (the (H2) quantity). The same identity holds in the B-chart with (t, s) → (τ, σ).
+
+For each λ-slab Λ' = [l₀, l₁] ⊂ Λ (and sub-slabs chosen adaptively), with a reference point p_ref on the line and
+I_A, I_B as above:
+1. (line) ψ_λ'' < 0 on I_A and I_B (ball evaluation of ψ'' = −4/p₁ − 2/t + λ²(4w₁ + 2w₂ − 4(w₂ − w₁)²), using −4/p₁ − 2/t ≤
+   −4/sup p₁ − 2/sup t so that I_A may start at 0 and I_B may end at 1/2), and ψ_λ(t) < ψ_λ(t_ref) for t ∈ [0, 1/2] ∖ (I_A ∪ I_B).
+2. (2-D) every box of the chamber passes one of:
+   FAR: Φ_λ < Φ_λ(p_ref) on box × Λ' (naive ball enclosure, or the mean-value form in (λ, t, s));
+   FIBER (A or B): G₁ > 0 and G₁ + G₂ s₁² > 0 with G₁ = C₁, G₂ = C₂ − Σ_{3≤k≤8} max(0, −C_k) s₁^{2k−4} − T(s₁)/s₁⁴ (T a geometric
+   bound of the dropped cosh terms), so that each box point off the line is strictly below its line point;
+   STRIP: Φ_λ ≤ ψ_λ(t) + B with B = sup(−G₁x − G₂x²) over x = s² ∈ [s₀², s₁²], and ψ_λ(t) + B < Φ_λ(p_ref);
+   STRIPC: the same B, but compared with the line maximum: ψ_λ(t_A) − ψ_λ(t) ≥ (κ/2) dist(t, [τ₀, τ₁])², where κ ≤ |ψ''| on I_A
+   and t_A(λ) ∈ (τ₀, τ₁) for all λ ∈ Λ' (certified signs of ψ_λ' at τ₀, τ₁; ψ_λ' is decreasing on I_A, so its unique zero
+   t_A lies between). Proof: ψ_λ'(t_A) = 0 and ψ_λ'' ≤ −κ on I_A give, by Taylor's theorem with integral remainder,
+   ψ_λ(t_A) − ψ_λ(t) ≥ (κ/2)(t − t_A)² for t ∈ I_A (at an end point t = 0 or 1/2 by continuity). The same on I_B with its own κ, τ₀, τ₁.
+A point that is not on a line is then either below Φ_λ(p_ref) ≤ Ψ(λ) or strictly below a line point, so it is not a
+maximiser; and the line maximisers lie in I_A ∪ I_B by 1. This is (C).
+
+### The runs (v0.5.0)
+
+`code/q3_certify.out` holds three runs of the committed source (`cc -O2 q3_certify.c -lflint -lmpfr -lgmp -lm`;
+`./q3_certify lam_lo lam_hi 1e-3`), on λ ∈ [3.2, 3.25], [3.25, 3.3] and [3.3, 30] (the end points are the same
+decimal strings, so the pieces cover [3.2, 30]). Each run printed CERTIFIED and exited 0. Each run also certifies
+q·ε at its two ends: q·ε(30) ∈ [9.177065404184551·10⁻⁷ ± 9.0·10⁻²³] and q·ε(3.2) ∈ [0.841604122140540 ± 5.4·10⁻¹⁶]. The per-slab intervals I_A, I_B, κ and the t_A brackets are
+logged in `code/q3_slabs.log.xz`.
+
+**Corollary 4.1 (computer-assisted).** For q = 3 and every ε with 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416, H(X, Y) is maximised exactly
+at the balanced two-block layout (one coordinate (x₁, y₁), two coordinates (x₃, y₃), x₁ > y₁, x₃ < y₃) and at its
+mirror, up to one common permutation of the values, and nowhere else.
+
+Remarks. (1) This proof does not use Theorem 3. That matters, because (H4) fails for q = 3, so no argument of the
+Theorem 3 form can work there (Remark 2). The priced problem is a 2-D problem for each λ. The counting step is replaced by
+the symmetry of Φ_λ and the Gibbs closure (Lemma 4.3). (2) Not covered: 3ε > 0.8416 (λ < 3.2) and 3ε < 9.18·10⁻⁷ (λ > 30).
+As λ ↓ 3 the landscape of Φ_λ becomes very flat. A ridge leaves p* with Φ_λ − Ψ(λ) ≈ −7.6·10⁻⁸ at distance 10⁻³
+(λ = 3.1), so the λ-slabs must shrink. For λ ≳ 32, (1 − 2t) at the B-point drops below double resolution. Both end
+ranges need an asymptotic argument. (3) q = 5 is open. The same reduction applies, but the chamber is 4-dimensional.
+
 **Status of odd q.** Conjecture: for odd q and 0 < ε < 1/q the maximisers are exactly the balanced two-block
 layouts (m coordinates (x₁, y₁), m + 1 coordinates (x₃, y₃)) and their mirrors. PROVED (computer-assisted, Corollary
-3.1) for q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999. Still OPEN: the two end
-ranges for those q, all other odd q ≥ 7 (prove (H4) in general), and q = 3, 5 (another argument needed).
+3.1) for q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999, and (Corollary 4.1) for
+q = 3 and 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416. Still OPEN: the end ranges for those q, all other odd q ≥ 7 (prove (H2)–(H4) in
+general), and q = 5.
 
 ## Lean
 

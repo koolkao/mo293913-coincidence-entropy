@@ -24,12 +24,14 @@ abstract: >-
   grids, not a proof; q = 3, 5, 7, 9) support the conjecture that balanced two-block layouts are optimal for all odd q.
   v0.4.0, Corollary 3.1 (computer-assisted): (H1)-(H4) certified in FLINT/Arb ball arithmetic, so the balanced layout is
   the unique maximiser up to exchanging X and Y and a common permutation of the values, for q in
-  {7,9,11,13,15,21,31,41,61,101} and 1.00000004e-8 <= q eps <= 0.9999. Other odd q, the end ranges and q = 3, 5 are
+  {7,9,11,13,15,21,31,41,61,101} and 1.00000004e-8 <= q eps <= 0.9999. v0.5.0, Theorem 4 / Corollary 4.1 (computer-assisted, q = 3): via the priced problem
+  max_p H(p) + log sum exp(-lam p_i) and a FLINT/Arb certificate, the balanced two-block layout and its mirror are the
+  only maximisers for 9.18e-7 <= 3 eps <= 0.8416. Other odd q, the end ranges and q = 5 are
   open. Theorems 1-3 are paper proofs. Referees (all AI models, run separately): Fable (Anthropic) refereed Theorems
-  1-3 and Corollary 3.1 with its program; Astra 6.2 and Gemini 4 Neon reviewed Theorems 1-2 (v0.1.1) and Theorem 3 and
+  1-3, Corollary 3.1 with its program, and Theorem 4 with its program (q3_certify.c); Astra 6.2 and Gemini 4 Neon reviewed Theorems 1-2 (v0.1.1) and Theorem 3 and
   Corollary 3.1 (v0.4.0); all found them correct, and their fixes are applied. Text, code and Lean were
   written by Claude Code agents directed by the author, who is responsible for the work.
-version: 0.4.1
+version: 0.5.0
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/mo293913-coincidence-entropy"
