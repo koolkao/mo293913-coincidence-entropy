@@ -1,0 +1,9 @@
+ok   P3 bound 0.00377
+ok   R1 bound 0.00111
+ok   D > 0.9951
+ok   (H2): u_k v_k < 0.0918 < 1
+ok   s0 slack c < 0.01396
+ok   (H4): f(W*) - log(y/2) > c
+ok   (H3): bound 0.00825 < 1/121
+ok   link: q eps <= 1.00000004e-8 implies y >= 2(1-c)log(1/c) > 36 >= 15
+CERTIFIED

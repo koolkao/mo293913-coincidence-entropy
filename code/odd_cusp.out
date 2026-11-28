@@ -1,0 +1,179 @@
+$ ./odd_cusp 7 0.0207 10 9999/10000
+q=7 H2(k=1): 1-u1v1: exact c_2 = 5/42 (1.190476e-01), c_3 = -8.503401e-03
+q=7 H2(k=3): 1-u3v3: exact c_2 = 1/21 (4.761905e-02), c_3 = -3.401361e-03
+q=7 H3: exact c_4 = 1/168 (5.952381e-03), c_5 = -8.503401e-04
+q=7 H4: exact c_4 = 3/19208 (1.561849e-04), c_5 = -2.231213e-05
+q=7 H2(k=1): 1-u1v1: remainder coefficient R_10 in 7.2542262e-5 +/- 0.0058159
+q=7 H2(k=1): 1-u1v1: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=7 H2(k=3): 1-u3v3: remainder coefficient R_10 in 6.4214511e-5 +/- 0.0044363
+q=7 H2(k=3): 1-u3v3: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=7 H3: remainder coefficient R_10 in 0.00012133209 +/- 0.015575
+q=7 H3: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=7 H4: remainder coefficient R_10 in 6.7813703e-6 +/- 0.016047
+q=7 H4: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=7 q*eps(a1) in 0.999895218605769 +/- 8.3882e-19; <= 9999/10000: yes
+q=7 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_cusp 9 0.0207 10 9999/10000
+q=9 H2(k=1): 1-u1v1: exact c_2 = 1/9 (1.111111e-01), c_3 = -6.172840e-03
+q=9 H2(k=3): 1-u3v3: exact c_2 = 1/18 (5.555556e-02), c_3 = -3.086420e-03
+q=9 H3: exact c_4 = 1/216 (4.629630e-03), c_5 = -5.144033e-04
+q=9 H4: exact c_4 = 4/6561 (6.096632e-04), c_5 = -6.774035e-05
+q=9 H2(k=1): 1-u1v1: remainder coefficient R_10 in 5.8979563e-5 +/- 0.0032413
+q=9 H2(k=1): 1-u1v1: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=9 H2(k=3): 1-u3v3: remainder coefficient R_10 in 5.7096556e-5 +/- 0.0026039
+q=9 H2(k=3): 1-u3v3: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=9 H3: remainder coefficient R_10 in 8.4157144e-5 +/- 0.0087688
+q=9 H3: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=9 H4: remainder coefficient R_10 in 1.4816323e-5 +/- 0.0094368
+q=9 H4: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=9 q*eps(a1) in 0.999894321534570 +/- 8.4572e-19; <= 9999/10000: yes
+q=9 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_cusp 11 0.0207 10 9999/10000
+q=11 H2(k=1): 1-u1v1: exact c_2 = 7/66 (1.060606e-01), c_3 = -4.820937e-03
+q=11 H2(k=3): 1-u3v3: exact c_2 = 2/33 (6.060606e-02), c_3 = -2.754821e-03
+q=11 H3: exact c_4 = 1/264 (3.787879e-03), c_5 = -3.443526e-04
+q=11 H4: exact c_4 = 325/351384 (9.249141e-04), c_5 = -8.408310e-05
+q=11 H2(k=1): 1-u1v1: remainder coefficient R_10 in 5.2734690e-5 +/- 0.0022226
+q=11 H2(k=1): 1-u1v1: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=11 H2(k=3): 1-u3v3: remainder coefficient R_10 in 5.2992830e-5 +/- 0.0018495
+q=11 H2(k=3): 1-u3v3: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=11 H3: remainder coefficient R_10 in 6.4788465e-5 +/- 0.0060562
+q=11 H3: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=11 H4: remainder coefficient R_10 in 1.9621959e-5 +/- 0.0067241
+q=11 H4: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=11 q*eps(a1) in 0.999893862679050 +/- 2.1230e-19; <= 9999/10000: yes
+q=11 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_cusp 13 0.0207 10 9999/10000
+q=13 H2(k=1): 1-u1v1: exact c_2 = 4/39 (1.025641e-01), c_3 = -3.944773e-03
+q=13 H2(k=3): 1-u3v3: exact c_2 = 5/78 (6.410256e-02), c_3 = -2.465483e-03
+q=13 H3: exact c_4 = 1/312 (3.205128e-03), c_5 = -2.465483e-04
+q=13 H4: exact c_4 = 33/28561 (1.155422e-03), c_5 = -8.887859e-05
+q=13 H2(k=1): 1-u1v1: remainder coefficient R_10 in 4.9397302e-5 +/- 0.0017083
+q=13 H2(k=1): 1-u1v1: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=13 H2(k=3): 1-u3v3: remainder coefficient R_10 in 5.0463932e-5 +/- 0.0014581
+q=13 H2(k=3): 1-u3v3: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=13 H3: remainder coefficient R_10 in 5.2904071e-5 +/- 0.0046799
+q=13 H3: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=13 H4: remainder coefficient R_10 in 2.2914358e-5 +/- 0.0053189
+q=13 H4: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=13 q*eps(a1) in 0.999893596077861 +/- 1.0640e-19; <= 9999/10000: yes
+q=13 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_cusp 15 0.0207 10 9999/10000
+q=15 H2(k=1): 1-u1v1: exact c_2 = 1/10 (1.000000e-01), c_3 = -3.333333e-03
+q=15 H2(k=3): 1-u3v3: exact c_2 = 1/15 (6.666667e-02), c_3 = -2.222222e-03
+q=15 H3: exact c_4 = 1/360 (2.777778e-03), c_5 = -1.851852e-04
+q=15 H4: exact c_4 = 539/405000 (1.330864e-03), c_5 = -8.872428e-05
+q=15 H2(k=1): 1-u1v1: remainder coefficient R_10 in 4.7431340e-5 +/- 0.0014073
+q=15 H2(k=1): 1-u1v1: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=15 H2(k=3): 1-u3v3: remainder coefficient R_10 in 4.8807770e-5 +/- 0.0012244
+q=15 H2(k=3): 1-u3v3: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=15 H3: remainder coefficient R_10 in 4.4837922e-5 +/- 0.0038714
+q=15 H3: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=15 H4: remainder coefficient R_10 in 2.5352421e-5 +/- 0.0044806
+q=15 H4: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=15 q*eps(a1) in 0.999893427137899 +/- 1.0656e-19; <= 9999/10000: yes
+q=15 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_cusp 21 0.0207 10 9999/10000
+q=21 H2(k=1): 1-u1v1: exact c_2 = 2/21 (9.523810e-02), c_3 = -2.267574e-03
+q=21 H2(k=3): 1-u3v3: exact c_2 = 1/14 (7.142857e-02), c_3 = -1.700680e-03
+q=21 H3: exact c_4 = 1/504 (1.984127e-03), c_5 = -9.448224e-05
+q=21 H4: exact c_4 = 325/194481 (1.671114e-03), c_5 = -7.957688e-05
+q=21 H2(k=1): 1-u1v1: remainder coefficient R_10 in 4.4799020e-5 +/- 0.00098062
+q=21 H2(k=1): 1-u1v1: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=21 H2(k=3): 1-u3v3: remainder coefficient R_10 in 4.6248932e-5 +/- 0.00088523
+q=21 H2(k=3): 1-u3v3: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=21 H3: remainder coefficient R_10 in 3.1009926e-5 +/- 0.0027205
+q=21 H3: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=21 H4: remainder coefficient R_10 in 3.0033197e-5 +/- 0.0032644
+q=21 H4: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=21 q*eps(a1) in 0.999893173060463 +/- 2.1359e-19; <= 9999/10000: yes
+q=21 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_cusp 31 0.0207 10 9999/10000
+q=31 H2(k=1): 1-u1v1: exact c_2 = 17/186 (9.139785e-02), c_3 = -1.474159e-03
+q=31 H2(k=3): 1-u3v3: exact c_2 = 7/93 (7.526882e-02), c_3 = -1.214013e-03
+q=31 H3: exact c_4 = 1/744 (1.344086e-03), c_5 = -4.335761e-05
+q=31 H4: exact c_4 = 14475/7388168 (1.959214e-03), c_5 = -6.320044e-05
+q=31 H2(k=1): 1-u1v1: remainder coefficient R_10 in 4.3584272e-5 +/- 0.00073230
+q=31 H2(k=1): 1-u1v1: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=31 H2(k=3): 1-u3v3: remainder coefficient R_10 in 4.4739294e-5 +/- 0.00068181
+q=31 H2(k=3): 1-u3v3: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=31 H3: remainder coefficient R_10 in 2.0657055e-5 +/- 0.0020471
+q=31 H3: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=31 H4: remainder coefficient R_10 in 3.4060303e-5 +/- 0.0025351
+q=31 H4: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=31 q*eps(a1) in 0.999893024687049 +/- 2.1385e-19; <= 9999/10000: yes
+q=31 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_cusp 41 0.0207 10 9999/10000
+q=41 H2(k=1): 1-u1v1: exact c_2 = 11/123 (8.943089e-02), c_3 = -1.090621e-03
+q=41 H2(k=3): 1-u3v3: exact c_2 = 19/246 (7.723577e-02), c_3 = -9.418997e-04
+q=41 H3: exact c_4 = 1/984 (1.016260e-03), c_5 = -2.478683e-05
+q=41 H4: exact c_4 = 17900/8477283 (2.111526e-03), c_5 = -5.150062e-05
+q=41 H2(k=1): 1-u1v1: remainder coefficient R_10 in 4.3258578e-5 +/- 0.00063058
+q=41 H2(k=1): 1-u1v1: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=41 H2(k=3): 1-u3v3: remainder coefficient R_10 in 4.4177663e-5 +/- 0.00059672
+q=41 H2(k=3): 1-u3v3: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=41 H3: remainder coefficient R_10 in 1.5536283e-5 +/- 0.0017702
+q=41 H3: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=41 H4: remainder coefficient R_10 in 3.6248978e-5 +/- 0.0022300
+q=41 H4: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=41 q*eps(a1) in 0.999892968245417 +/- 1.0697e-19; <= 9999/10000: yes
+q=41 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_cusp 61 0.0207 10 9999/10000
+q=61 H2(k=1): 1-u1v1: exact c_2 = 16/183 (8.743169e-02), c_3 = -7.166532e-04
+q=61 H2(k=3): 1-u3v3: exact c_2 = 29/366 (7.923497e-02), c_3 = -6.494670e-04
+q=61 H3: exact c_4 = 1/1464 (6.830601e-04), c_5 = -1.119771e-05
+q=61 H4: exact c_4 = 31425/13845841 (2.269635e-03), c_5 = -3.720712e-05
+q=61 H2(k=1): 1-u1v1: remainder coefficient R_10 in 4.3124470e-5 +/- 0.00054192
+q=61 H2(k=1): 1-u1v1: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=61 H2(k=3): 1-u3v3: remainder coefficient R_10 in 4.3763921e-5 +/- 0.00052152
+q=61 H2(k=3): 1-u3v3: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=61 H3: remainder coefficient R_10 in 1.0411155e-5 +/- 0.0015284
+q=61 H3: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=61 H4: remainder coefficient R_10 in 3.8580689e-5 +/- 0.0019602
+q=61 H4: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=61 q*eps(a1) in 0.999892924457016 +/- 1.0701e-19; <= 9999/10000: yes
+q=61 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_cusp 101 0.0207 10 9999/10000
+q=101 H2(k=1): 1-u1v1: exact c_2 = 26/303 (8.580858e-02), c_3 = -4.247950e-04
+q=101 H2(k=3): 1-u3v3: exact c_2 = 49/606 (8.085809e-02), c_3 = -4.002876e-04
+q=101 H3: exact c_4 = 1/2424 (4.125413e-04), c_5 = -4.084567e-06
+q=101 H4: exact c_4 = 749375/312181203 (2.400449e-03), c_5 = -2.376682e-05
+q=101 H2(k=1): 1-u1v1: remainder coefficient R_10 in 4.3157156e-5 +/- 0.00047956
+q=101 H2(k=1): 1-u1v1: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=101 H2(k=3): 1-u3v3: remainder coefficient R_10 in 4.3549629e-5 +/- 0.00046796
+q=101 H2(k=3): 1-u3v3: M/a^2 > 0 on [0, 0.0207]: yes (1 boxes)
+q=101 H3: remainder coefficient R_10 in 6.2836345e-6 +/- 0.0013579
+q=101 H3: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=101 H4: remainder coefficient R_10 in 4.0564879e-5 +/- 0.0017693
+q=101 H4: M/a^4 > 0 on [0, 0.0207]: yes (1 boxes)
+q=101 q*eps(a1) in 0.999892898976772 +/- 4.2811e-19; <= 9999/10000: yes
+q=101 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_cusp 5 0.0207 10 9999/10000   (negative test)
+q=5 H2(k=1): 1-u1v1: exact c_2 = 2/15 (1.333333e-01), c_3 = -1.333333e-02
+q=5 H2(k=3): 1-u3v3: exact c_2 = 1/30 (3.333333e-02), c_3 = -3.333333e-03
+q=5 H3: exact c_4 = 1/120 (8.333333e-03), c_5 = -1.666667e-03
+q=5 H4: leading coefficient not > 0
+q=5 H4: exact c_4 = -1/1875 (-5.333333e-04), c_5 = 1.066667e-04
+q=5 q*eps(a1) in 0.999897374841648 +/- 2.0551e-19; <= 9999/10000: yes
+q=5 NOT CERTIFIED
+exit 1

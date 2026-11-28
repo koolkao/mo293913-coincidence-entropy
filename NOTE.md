@@ -1,7 +1,7 @@
 # MathOverflow 293913: maximal H(X,Y) for independent X, Y with P(X = Y) = ε
 
 Ming-Chih Kao, 28 November 2026. Written with Claude Code agents (see README §5).
-Preliminary version 0.5.0 (v0.5.0: Theorem 4 and Corollary 4.1, q = 3 computer-assisted; v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
+Preliminary version 0.6.0 (v0.6.0: the end ranges, Corollary 3.1 for every 0 < ε < 1/q; v0.5.0: Theorem 4 and Corollary 4.1, q = 3 computer-assisted; v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
 from the Astra 6.2 and Gemini 4 Neon pre-publication reviews; v0.3.0: Theorem 3; v0.4.0: Corollary 3.1; v0.4.1:
 fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.4.0).
 
@@ -9,12 +9,12 @@ fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.4.0).
 (Fable, an Anthropic model; Astra 6.2; Gemini 4 Neon), run separately, found both CORRECT (reviews/). Theorem 3
 (odd q, 0 < ε < 1/q, conditional on four inequalities (H1)–(H4)) is a paper proof; Corollary 3.1 is
 computer-assisted (FLINT/Arb ball arithmetic): for q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and
-1.00000004·10⁻⁸ ≤ qε ≤ 0.9999 the maximisers are exactly the balanced two-block layout and its mirror, up to a common
-permutation. Fable refereed both (CORRECT WITH MINOR FIXES, applied); Astra 6.2 and Gemini 4 Neon reviewed the v0.4.0
+every 0 < ε < 1/q (v0.6.0; v0.4.0 had 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999) the maximisers are exactly the balanced two-block
+layout and its mirror, up to a common permutation. So for these ten q MO 293913 is answered for every ε (end ranges, v0.6.0: Lemma C computer-assisted, Lemma T a paper proof; Fable: CORRECT WITH MINOR FIXES, applied, reviews/fable-end-ranges.md). Fable refereed both (CORRECT WITH MINOR FIXES, applied); Astra 6.2 and Gemini 4 Neon reviewed the v0.4.0
 package and found both CORRECT (their fixes are applied in v0.4.1). Theorem 4 (q = 3) reduces the problem to a
 priced problem and a certified statement (C); Corollary 4.1 (computer-assisted, FLINT/Arb) settles q = 3 for
-9.18·10⁻⁷ ≤ 3ε ≤ 0.8416 (Fable: CORRECT WITH MINOR FIXES, applied). OPEN: odd q ≥ 7 outside the list, the end
-ranges, and q = 5. Theorem 2 is checked in Lean 4 / Mathlib
+9.18·10⁻⁷ ≤ 3ε ≤ 0.8416 (Fable: CORRECT WITH MINOR FIXES, applied). OPEN: odd q ≥ 7 outside the list, the q = 3
+end ranges, and q = 5. Theorem 2 is checked in Lean 4 / Mathlib
 (Lean v4.33.1, Mathlib 0df444a; axioms propext, Classical.choice, Quot.sound only; see §Lean); Theorems 1 and 3 are
 not in Lean.
 
@@ -261,10 +261,9 @@ mpmath; α, β, λ come from (K) (`code/odd_hypotheses.py`). These are high-prec
 
 Consequence (conditional on the numerics): for the listed q (7 ≤ q ≤ 101) and every grid ε, the maximum
 is the balanced two-block layout, attained only at Z and its mirror. Corollary 3.1 below proves this for every ε with
-1.00000004·10⁻⁸ ≤ qε ≤ 0.9999; the grid points qε = 1 − 10⁻⁵ and the end ranges lie outside that range and remain
-numerical only. To settle all odd q ≥ 7 one would have to prove (H2), (H3) and (H4) (Theorem 3 uses all of them;
+1.00000004·10⁻⁸ ≤ qε ≤ 0.9999, and (v0.6.0, Lemmas C and T) for the end ranges too, so for every 0 < ε < 1/q. To settle all odd q ≥ 7 one would have to prove (H2), (H3) and (H4) (Theorem 3 uses all of them;
 (H1) is automatic, see below) for all ε and all m ≥ 3; near ε = 1/q a normal-form expansion reduces (H4) to
-m² − 2m − 2 > 0 (Fable's brainstorm; not written up here).
+m² − 2m − 2 > 0 (Fable's and Gemini 4 Neon's brainstorms; confirmed by the exact coefficients in Lemma C below).
 
 ### Exhaustive layout scans (q = 3, 5, 7, 9)
 
@@ -361,9 +360,110 @@ The largest lower end is ≤ 1.00000003242·10⁻⁸ (q = 101). So every listed 
 Not covered:
 
 - the two end ranges qε < 1.00000004·10⁻⁸ and qε > 0.9999 (relative to the common interval). The (H4) margin tends to 0 as ε → 1/q, where the three roots
-  merge, and the box count grows about tenfold per decade of 1 − qε. Both ends need an asymptotic argument.
+  merge, and the box count grows about tenfold per decade of 1 − qε. (v0.6.0: both end ranges are now covered by
+  Lemmas C and T below.)
 - other odd q ≥ 7;
 - q = 3, 5, where (H4) is false.
+
+### The end ranges (v0.6.0): Corollary 3.1 for every 0 < ε < 1/q
+
+Notation of the previous subsection (θ = m/q, δ = 1 − 2θ = 1/q, P_k, R_k, g_t, b(a), L, u_k, v_k). Write the four
+margins as M₀ = 1 − u₁v₁, M₁ = 1 − u₃v₃ ((H2)), M₂ = (1 + u₁)(1 + v₁) − (1 + u₃)(1 + v₃) ((H3)) and
+M₃ = (1 + u₃)(1 + v₃) − (1 + w)² ((H4)), with w + log w = (u₃ + v₃ + log(u₃v₃))/2. Also y := g_θ(a) = g_{1−θ}(b).
+qε(a) = 1 − θ(1 − θ)a b(a) is continuous and strictly decreasing on (0, 1/θ), with limits 1 as a → 0 and 0 as
+a → 1/θ (then y → ∞, so b → 1/(1 − θ) and P₃, R₁ → 0, and qε = P₃ + R₁ − P₃R₁).
+
+**The cusp ε → 1/q (a → 0).** All four margins tend to 0 there (the three roots of G\*' merge), which is why the
+box count of `odd_certify.c` grows tenfold per decade of 1 − qε. Remove the removable singularities first. Put
+λ_θ(x) = log((1 + (1 − θ)x)/(1 − θx)) = x κ(x), κ(x) = Σ_{n≥0} ℓ_{n+1} xⁿ, ℓ_n = (θⁿ − (θ − 1)ⁿ)/n (radius 1/(1 − θ)).
+Since g_{1−θ}(x) = g_θ(−x), b = aB with B = B(a) the positive root of B² κ(−aB) = κ(a) (B(0) = 1; the left side is
+increasing in B), and L = κ(a)/B. In these variables every margin is a real-analytic function of a on a
+neighbourhood of [0, a₁], with no division by a.
+
+**Lemma C (computer-assisted).** For each q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101}, the four margins are
+positive for every 0 < a ≤ a₁, and qε(a₁) ≤ 0.9999. Here a₁ is the IEEE double nearest 0.0207
+(a₁ = 0.020699999999999999650…, printed exactly by the program).
+
+*Certificate* (`code/odd_cusp.c`, FLINT 3 + Arb, 256 bits; `./odd_cusp q 0.0207 10 9999/10000`):
+1. The Taylor coefficients c₀, …, c₉ of each margin at a = 0 are computed exactly in ℚ (fmpq_poly power-series
+   Newton iterations for B and w; inside them κ is truncated at degree 10, which is exact modulo a¹¹ because its
+   argument has no constant term, and κ(a) itself is needed only modulo a¹⁰). The program checks c_k = 0 exactly
+   for k < v, where v = 2 for M₀, M₁ and v = 4 for M₂, M₃, and checks c_v > 0. The exact values are
+   c₂(M₀) = (m + 2)/(6q), c₂(M₁) = (m − 1)/(6q), c₄(M₂) = 1/(24q) and c₄(M₃) = m²(m² − 2m − 2)/(24q⁴) for all ten q
+   (and for q = 5). These are the leading terms predicted by the normal-form expansions of the Fable and Gemini 4
+   Neon brainstorms; for general m they are not proved here (the referee checked c₂(M₀) by hand) and are not used; for M₃ the sign is that of m² − 2m − 2, positive for
+   m ≥ 3 and negative for m = 2 (q = 5: c₄ = −1/1875, so the program reports NOT CERTIFIED, as it should).
+2. Taylor's theorem: M(a) = Σ_{k<10} c_k a^k + (M⁽¹⁰⁾(ξ)/10!) a¹⁰ with ξ ∈ (0, a). An enclosure R of M⁽¹⁰⁾(ξ)/10! for
+   all ξ ∈ [0, a₁] is the 10th Taylor coefficient computed in ball arithmetic at the ball point A = [0, a₁]. Every
+   operation is a ball power-series operation (mullow, div_series, log_series). κ is evaluated by Horner on its
+   first 161 coefficients, plus a per-coefficient tail bound from the majorant
+   Σ_{k>160} 2ρ^{k+1}x^k (ρ = 1 − θ ≥ |ℓ_{k+1}|^{1/(k+1)}): coefficient j of the tail composed with a series X is at most
+   T̂(X̂(1/2))·2^j, where X̂ is the majorant of X. The value enclosures of B (sign checks of B²κ(−aB) − κ(a) on A) and of
+   w (sign checks of w + log w − s) are certified. Their higher Taylor coefficients come from the exact linear
+   recursion: coefficient k of the defining equation is F_B(ξ, B₀)·B_k + r_k, with r_k depending only on B₀, …,
+   B_{k−1}; the program checks that the ball for F_B excludes 0.
+   This avoids the width doubling of ball Newton steps.
+3. p(a) = Σ_{k=v}^{9} c_k a^{k−v} + R a^{10−v} is positive on [0, a₁] by ball evaluation, so M(a) = a^v p(a) > 0 for
+   0 < a ≤ a₁.
+4. qε(a₁) = 1 − θ(1 − θ)a₁²B(a₁) ≤ 9999/10000 by a certified comparison. (That every ε with 0.9999 ≤ qε < 1 then
+   comes from some a ∈ (0, a₁] uses the monotonicity and the limit of qε(a) stated above; the program does not
+   check them.)
+
+The program prints CERTIFIED and exits 0 only if 1–4 all succeed. Run log `code/odd_cusp.out`: all ten q are
+CERTIFIED, with a single box for each margin, |R| < 0.02 for every margin and q, and qε(a₁) ≈ 0.99989 < 0.9999.
+`code/odd_cusp_direct.py` (mpmath, not part of the proof) cross-checks the ball formulas against the direct
+formulas at sample points (test mode `CUSP_EVAL=a`).
+
+**Lemma T (ε → 0; paper proof).** Let m ≥ 3, q = 2m + 1, θ = m/q, and let a ∈ (0, 1/θ) satisfy y = g_θ(a) ≥ 15. Then
+(H2) and (H4) hold at Z(a). If moreover q ≤ 121, (H3) holds too.
+
+*Proof.* Throughout, θ ∈ [3/7, 1/2). The numerical constants are certified in ball arithmetic by `code/tail_check.py`
+(python-flint), which evaluates each bound at y = 15. Each bound is decreasing in y on [15, ∞), as noted where it is
+used.
+- (a) From a < 1/θ and P₁ < 1/θ, y = a log(P₁/P₃) < (1/θ) log(1/(θP₃)), so P₃ < e^{−θy}/θ ≤ (7/3)e^{−3y/7} < 0.00377.
+  The same argument with b < 1/(1 − θ) and R₃ < 1/(1 − θ) gives R₁ < e^{−(1−θ)y}/(1 − θ) < 2e^{−y/2} < 0.00111. Put
+  D = (1 − P₃)(1 − R₁) > 0.9951. From a = (1 − P₃)/θ and b = (1 − R₁)/(1 − θ), L = y/(ab) = θ(1 − θ)y/D.
+- (H2): u₁v₁ = L²P₁R₁ < θ(1 − θ)y²e^{−(1−θ)y}/D² and u₃v₃ = L²P₃R₃ < θ(1 − θ)y²e^{−θy}/D². Both are at most
+  y²e^{−3y/7}/(4D²) < 0.0918 < 1, since y²e^{−3y/7} decreases for y > 14/3.
+- (H4): v₃ − v₁ = Lb = log(P₁/P₃) = log(u₁/u₃) gives s₀ := w + log w = (u₃ + v₁ + log(u₁v₃))/2. Here
+  u₁ < (1 − θ)y/D, v₃ = θy(1 − θR₁)/D < θy/D, u₃ = LP₃ < (1 − θ)ye^{−θy}/D ≤ (4/7)ye^{−3y/7}/D and
+  v₁ = LR₁ < θye^{−(1−θ)y}/D ≤ (1/2)ye^{−y/2}/D. So s₀ < log(y/2) + c with c = −log D + (u₃ + v₁)/2 < 0.01396.
+  Also v₃ > θy (as 1 − θR₁ > 1 − R₁ ≥ D), so (1 + u₃)(1 + v₃) > 1 + θy. Put W\* = √(1 + θy) − 1. Since w ↦ w + log w is
+  increasing, (H4) ⇐ w < W\* ⇐ s₀ < W\* + log W\*. W\* is increasing in θ, so take θ = 3/7. The function
+  y ↦ W\* + log W\* − log(y/2) has derivative 3/(14W\*) − 1/y > 0, since 3y/14 + 1 > √(1 + 3y/7). At y = 15 it equals
+  0.256… > c.
+- (H3): M₂ = L[(1 + L)(a − b) − δy] (from P₁ − P₃ = a, R₁ − R₃ = −b, P₁R₁ − P₃R₃ = (a − b) − δab and Lab = y). With
+  θ(1 − θ)(a − b) = δ − (1 − θ)P₃ + θR₁ and θ(1 − θ)[(a − b) − δab] = −θP₃ + (1 − θ)R₁ − δP₃R₁, this gives
+  θ(1 − θ)M₂/L = δ − (1 − θ)P₃ + θR₁ + L(−θP₃ + (1 − θ)R₁ − δP₃R₁). Drop the two positive R₁ terms. Then
+  (1 − θ)P₃ < (4/3)e^{−3y/7}, LθP₃ < θ(1 − θ)ye^{−θy}/D ≤ ye^{−3y/7}/(4D) and LδP₃R₁ ≤ (1/3)·LθP₃·0.00111 (δ/θ = 1/m).
+  So M₂ > 0 as soon as δ > (4/3)e^{−3y/7} + (1 + 0.00037)ye^{−3y/7}/(4D). The right side is < 0.00825 < 1/121 at
+  y = 15, and it decreases in y. ∎
+
+(For larger q, (H3) at y ≥ 15 needs the cancellation between −θP₃ and (1 − θ)R₁, which this bound gives away. That
+cancellation is not needed here.)
+
+*Link to the certified range.* If qε(a) ≤ c := 1.00000004·10⁻⁸, then P₃ ≤ qε ≤ c (qε = P₃ + R₁(1 − P₃)), so
+a = (1 − P₃)/θ > 2(1 − c) and P₁/P₃ ≥ 1/c. Hence y ≥ 2(1 − c) log(1/c) > 36 ≥ 15 (the comparison with 36 is certified in `tail_check.py`).
+
+**Corollary 3.1 (v0.6.0, full range).** For q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and every ε with
+0 < ε < 1/q, H(X, Y) is maximised exactly at the balanced two-block layout Z(a) with qε(a) = qε and at its mirror,
+up to one common permutation of the values, and nowhere else. The maximum value is given by the formula in
+Corollary 3.1 above.
+
+*Proof.* qε(a) is a continuous decreasing bijection (0, 1/θ) → (0, 1), so ε determines a unique a. If qε ≥ 0.9999,
+then a ≤ a₁ (since qε(a₁) ≤ 0.9999 and qε is decreasing), and Lemma C applies. If 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999,
+the v0.4.0 run applies. If qε < 1.00000004·10⁻⁸, then y ≥ 15 by the link above, and Lemma T applies (q ≤ 101 ≤ 121).
+In each case (H1)–(H4) hold ((H1) automatically), and Theorem 3 gives the claim. ∎
+
+Together with Theorem 1 (ε ≥ 1/q) and ε = 0 (disjoint supports of sizes m and m + 1), this answers MO 293913 for these
+ten values of q and every ε. The (H2) and (H4) parts of Lemma T hold for every m ≥ 3. The closed forms of the cusp leading
+coefficients in step 1 are observed for the ten q (and q = 5), not proved for general m, and Lemma C itself is a
+per-q computation.
+
+*Remark on `q3_certify.c` (v0.5.0), from Astra's review of the one change in v0.5.0 that Fable had not refereed.* A box
+whose certified upper bound on σ is ≤ 0 is accepted, because all its chamber points lie on the B-line. Astra found
+this SOUND, and the published runs are unaffected. Such accepts are counted in the `fibB` counter (cnt[4]) together
+with genuine B-fiber accepts, so the per-test counts printed in `q3_certify.out` merge the two kinds.
 
 ## Theorem 4 (q = 3, computer-assisted): the priced problem
 
@@ -462,8 +562,8 @@ ranges need an asymptotic argument. (3) q = 5 is open. The same reduction applie
 
 **Status of odd q.** Conjecture: for odd q and 0 < ε < 1/q the maximisers are exactly the balanced two-block
 layouts (m coordinates (x₁, y₁), m + 1 coordinates (x₃, y₃)) and their mirrors. PROVED (computer-assisted, Corollary
-3.1) for q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999, and (Corollary 4.1) for
-q = 3 and 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416. Still OPEN: the end ranges for those q, all other odd q ≥ 7 (prove (H2)–(H4) in
+3.1, full range since v0.6.0) for q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and every 0 < ε < 1/q, and (Corollary 4.1) for
+q = 3 and 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416. Still OPEN: the q = 3 end ranges, all other odd q ≥ 7 (prove (H2)–(H4) in
 general), and q = 5.
 
 ## Lean
