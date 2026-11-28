@@ -7,22 +7,25 @@ authors:
     affiliation: Stanford University
 type: software
 abstract: >-
-  Preliminary answer to MathOverflow 293913: for independent X, Y on q points with P(X=Y) = eps, the maximal joint
-  entropy H(X,Y). Theorem 1 (eps >= 1/q, every q): the asker's hypothesis is true; the maximum is 2H(alpha, beta,
-  ..., beta) with alpha = (1+sqrt((q-1)(q eps-1)))/q, beta = (1-alpha)/(q-1), attained only at p = r = that law.
-  Proof: concavity symmetrisation, reduction to fixed index of coincidence, and a self-contained proof that
-  entropy at fixed index of coincidence is maximised by (alpha, beta, ..., beta). That step is the upper arc of
-  Theorem II.1 of Harremoes-Topsoe (IEEE Trans. Inform. Theory 2001), credited; the reduction to it and Theorem 2
-  are not in that paper. Theorem 2 (eps < 1/q, q even): the maximum is -q(h log h + l log l), h, l = (1 +-
-  sqrt(1-q eps))/q, attained only when p is h on one half and l on the other and r is p with the halves swapped;
-  proof by a Lagrangian duality certificate. Odd q with 0 < eps < 1/q is open (eps = 0 exact; strict upper bound;
-  numerics). Paper proofs only, no Lean yet; one referee (Fable) found both theorems correct. Text and code
+  Preliminary answer to MathOverflow 293913: for independent X, Y on q >= 2 points with P(X=Y) = eps, the maximal
+  joint entropy H(X,Y) = H(p) + H(r), where p, r are the laws of X and Y (natural logarithms). Theorem 1 (1/q <=
+  eps <= 1, every q >= 2): the asker's hypothesis is true; the maximum is 2H(alpha, beta, ..., beta) with alpha =
+  (1+sqrt((q-1)(q eps-1)))/q, beta = (1-alpha)/(q-1), attained only when p = r = that law up to one common
+  permutation of the values. Proof: concavity symmetrisation, reduction to fixed index of coincidence, and a
+  self-contained proof that entropy at fixed index of coincidence is maximised by (alpha, beta, ..., beta); that
+  step is the upper arc of Theorem II.1 of Harremoes-Topsoe (IEEE Trans. Inform. Theory 2001), credited; the
+  reduction to it and Theorem 2 are not in that paper. Theorem 2 (0 <= eps < 1/q, q even): the maximum is -q(h log
+  h + l log l), h, l = (1 +- sqrt(1-q eps))/q, attained only when p is h on one half of the values and l on the
+  other and r is l on the first half and h on the second (up to a permutation); proof by a Lagrangian duality
+  certificate, checked in Lean 4 / Mathlib (Lean v4.33.1; bound and attainment; standard axioms only). Odd q with
+  0 < eps < 1/q is open (eps = 0 exact; strict upper bound; numerical candidates). Theorem 1 is a paper proof.
+  Three AI referees (Fable; Astra 6.2; Gemini 4 Neon) found both theorems correct. Text, code and Lean were
   written by Claude Code agents directed by the author, who is responsible for the work.
-version: 0.1.1
+version: 0.2.0
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/mo293913-coincidence-entropy"
-keywords: [entropy, index of coincidence, collision probability, maximum entropy, independent random variables, MathOverflow]
+keywords: [Lean 4, entropy, index of coincidence, collision probability, maximum entropy, independent random variables, MathOverflow]
 references:
   - type: generic
     title: "Maximazing the joint entropy given the probability of equality (MathOverflow question 293913)"

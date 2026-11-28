@@ -1,10 +1,13 @@
 # MathOverflow 293913: maximal H(X,Y) for independent X, Y with P(X = Y) = ε
 
 Ming-Chih Kao (Stanford University), 28 November 2026. Written with Claude Code agents (see README §5).
-Preliminary version 0.1.1 (v0.1.1: Harremoës–Topsøe read and credited).
+Preliminary version 0.2.0 (v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
+from the Astra 6.2 and Gemini 4 Neon pre-publication reviews).
 
-**Scope.** Theorem 1 (ε ≥ 1/q, all q) and Theorem 2 (ε < 1/q, q even) are paper proofs; one independent referee
-(Fable) found both CORRECT (reviews/). Odd q with 0 < ε < 1/q is OPEN (bounds only). Nothing is in Lean yet.
+**Scope.** Theorem 1 (ε ≥ 1/q, all q ≥ 2) and Theorem 2 (ε < 1/q, q even) are paper proofs. Three AI referees
+(Fable, an Anthropic model; Astra 6.2; Gemini 4 Neon), run separately, found both CORRECT (reviews/). Odd q with
+0 < ε < 1/q is OPEN (bounds only). Theorem 2 is checked in Lean 4 / Mathlib (Lean v4.33.1,
+Mathlib 0df444a; axioms propext, Classical.choice, Quot.sound only; see §Lean); Theorem 1 is not in Lean.
 
 Question (Nikita, MO 293913, 2018; CC BY-SA 3.0). X, Y independent with values in A = {0, …, q−1}, and
 P(X = Y) = ε. What is the maximal entropy H(X, Y), and where is it attained? Hypothesis: the optimum is
@@ -12,9 +15,9 @@ P(X=0) = P(Y=0) = α, P(X=k) = P(Y=k) = (1−α)/(q−1) (k ≥ 1), with α² + 
 A comment notes the hypothesis cannot apply for ε < 1/q (identically distributed X, Y have P(X=Y) ≥ 1/q).
 
 Notation: p = law of X, r = law of Y, ⟨p,r⟩ = Σ p_i r_i = P(X=Y), φ(t) = −t log t, H(p) = Σ φ(p_i).
-By independence H(X,Y) = H(p) + H(r). q ≥ 2.
+By independence H(X,Y) = H(p) + H(r). q ≥ 2. Logarithms are natural, and 0 log 0 = 0.
 
-## Theorem
+## Theorem 1 (ε ≥ 1/q)
 
 Let 1/q ≤ ε ≤ 1 and set
 
@@ -24,9 +27,8 @@ Then α ≥ β, α² + (q−1)β² = ε, and for all laws p, r on A with ⟨p,r�
 
   H(p) + H(r) ≤ 2 H(D_ε) = 2[−α log α − (1−α) log β],
 
-with equality iff p = r = D_ε up to one and the same permutation of A (convention 0 log 0 = 0, needed at ε = 1).
-So the asker's hypothesis is TRUE for every ε ≥ 1/q, with α the root α ≥ 1/q of the asker's equation (the other
-root, admissible when ε ≤ 1/(q−1), gives a critical point that is not the maximum for q ≥ 3).
+with equality iff p = r = D_ε up to one and the same permutation of A.
+So the asker's hypothesis is TRUE for every ε ≥ 1/q, with α the larger root (α ≥ 1/q) of the asker's equation.
 
 ## Proof
 
@@ -36,8 +38,9 @@ root, admissible when ε ≤ 1/(q−1), gives a critical point that is not the m
 **Step 2 (it suffices to treat Σ m² = ε exactly).** Let u be the uniform law (Σu² = 1/q ≤ ε) and
 m_t = (1−t) m + t u. By concavity H(m_t) ≥ (1−t)H(m) + tH(u) ≥ H(m), and t ↦ Σ (m_t)_i² is continuous from
 Σm² ≥ ε to 1/q ≤ ε, so some t has Σ(m_t)² = ε. Hence H(m) ≤ f(ε) := max{H(n) : n a law on A, Σ n_i² = ε}.
-(The maximum exists: compact set, continuous H.) If Σm² > ε then t > 0, and H(m_t) > H(m) unless m = u,
-which is impossible as Σu² = 1/q < Σ m² ; so equality H(m) = f(ε) forces Σ m² = ε.
+(The maximum exists: compact set, continuous H.) If Σm² > ε then t > 0 and m ≠ u, so H(u) > H(m) and
+(1−t)H(m) + tH(u) > H(m) for every t ∈ (0, 1] (including t = 1, needed when ε = 1/q); hence H(m_t) > H(m), and
+equality H(m) = f(ε) forces Σ m² = ε.
 
 **Step 3 (the maximisers of f(c), 1/q < c < 1).** (c = 1/q: only u; c = 1: only point masses; both are D_c.)
 Let n be a maximiser.
@@ -85,7 +88,9 @@ m a maximiser (Step 2), i.e. p = r = m = D_ε up to permutation (Step 3). Conver
   variables with a constraint on P(X = Y), so Steps 1–2, Theorem 1 as a statement about H(X,Y), and Theorem 2 are
   not in their paper.
 - ε < 1/q: see Theorem 2 (even q, complete) and the remarks after it (odd q).
-- Numerical check of the Theorem: code/search_eps_ge_1_over_q.py (agrees for q ≤ 6).
+- Numerical comparison for Theorem 1: code/search_eps_ge_1_over_q.py compares the formula with the best two-level
+  laws (q = 2, …, 6, 8, 10) and with SLSQP over all (p, r) (60 starts; q = 2, …, 6), at interior ε, and asserts
+  agreement to 1e-6 (finite numerical runs, not part of the proof).
 
 ## Theorem 2 (ε < 1/q, q even)
 
@@ -99,7 +104,7 @@ with equality iff (p, r) = (p*, r*) up to a permutation of A. (ε = 0: ℓ = 0, 
 
 **Proof (a duality certificate).** Let ε > 0 (ε = 0 is the disjoint-support case: H(p)+H(r) ≤ log|S|+log(q−|S|)
 ≤ 2 log(q/2) for S = supp p, since supp r ⊆ A∖S; equality iff |S| = q/2 and p, r are uniform on S and A∖S,
-which is (p*, r*) with ℓ = 0). Logarithms are natural. Put λ = log(h/ℓ)/(h − ℓ) > 0 and κ = −log h − 1 − λℓ;
+which is (p*, r*) with ℓ = 0). Put λ = log(h/ℓ)/(h − ℓ) > 0 and κ = −log h − 1 − λℓ;
 then also κ = −log ℓ − 1 − λh (subtract: log(h/ℓ) = λ(h−ℓ)). Let
 
   G(a, b) = φ(a) + φ(b) − κ(a + b) − λ a b   (a, b ≥ 0).
@@ -118,20 +123,38 @@ G* increases on (0,ℓ), decreases on (ℓ,z₂), increases on (z₂,h) and decr
 max_{b ≥ 0} G*(b) = G*(ℓ) = G*(h), attained only at b ∈ {ℓ, h} (b = 0 is not a maximiser since G*' > 0 near 0),
 and then only at a = a*(b). This proves the claim.
 
-*Conclusion.* For feasible p, r: Σ_i G(p_i, r_i) = H(p) + H(r) − 2κ − λε, and Σ_i G(p_i,r_i) ≤ q G(h,ℓ)
-= H(p*) + H(r*) − 2κ − λ ε (p*, r* are feasible: Σ p* = (q/2)(h+ℓ) = 1, ⟨p*,r*⟩ = q h ℓ = ε). Equality forces every
+*Conclusion.* For feasible p, r: Σ_i G(p_i, r_i) = H(p) + H(r) − 2κ − λε, and Σ_i G(p_i,r_i) ≤ q G(h,ℓ). Directly,
+q G(h,ℓ) = −q(h log h + ℓ log ℓ) − κ q(h+ℓ) − λ q h ℓ = −q(h log h + ℓ log ℓ) − 2κ − λε (using q(h+ℓ) = 2 and
+qhℓ = ε only; parity is not used). So H(p) + H(r) ≤ −q(h log h + ℓ log ℓ), which p*, r* attain (they are feasible:
+Σ p* = (q/2)(h+ℓ) = 1, ⟨p*,r*⟩ = q h ℓ = ε). Equality forces every
 pair (p_i, r_i) ∈ {(h,ℓ), (ℓ,h)}; if n of them equal (h,ℓ), Σ p = n h + (q−n) ℓ = 1 = (q/2)(h+ℓ) gives
 (n − q/2)(h − ℓ) = 0, so n = q/2. ∎
+
+*Checks.* code/check_certificate.py checks G ≤ G(h,ℓ) on a finite grid of [0, 3]² (plus a log-spaced grid near 0)
+for q = 2, 4, 6, 8, and code/search_eps_lt_1_over_q.py asserts, for even q = 2, 4, 6, that the best SLSQP value over
+all (p, r) (80 starts) agrees with −q(h log h + ℓ log ℓ) to 1e-6 (finite numerical runs, not part of the proof).
 
 ## Odd q, ε < 1/q (partial)
 
 - ε = 0: max = log((q−1)/2) + log((q+1)/2) (disjoint supports of sizes (q∓1)/2).
-- Upper bound (0 < ε < 1/q): the certificate above works for odd q (same h, ℓ, now not realisable since q/2 is not
-  an integer): H(p) + H(r) < −q(h log h + ℓ log ℓ) (strict: equality would need n = q/2). The bound is not tight.
+- Upper bound (0 < ε < 1/q): the certificate and the direct evaluation of q G(h,ℓ) above do not use parity (the
+  pair (p*, r*) does not exist for odd q): H(p) + H(r) < −q(h log h + ℓ log ℓ) (strict: equality would need n = q/2). By compactness the maximum is strictly below this bound.
   (At ε = 0 directly: log((q²−1)/4) < 2 log(q/2).)
-- Lower bound: any two-block configuration (sizes l, q − l; p and r constant on each block). Full-space numerics
-  (code/search_eps_lt_1_over_q.py: SLSQP over all (p, r), 80 random starts) return two-block optima for q = 3, 5 at the tested ε.
-  This is NOT proved: stationary points can have three pair types (e.g. a single diagonal pair (z, z) next to
-  (q−1)/2 pairs of each swapped type), which the second-order argument does not exclude. OPEN.
-- Numerical checks: code/search_eps_lt_1_over_q.py (SLSQP, 80 starts) matches Theorem 2 for q = 2, 4, 6 at all tested ε (e.g.
-  q = 4, ε = 0.15: 2.340425; q = 6, ε = 0.1: 3.151356); grid check of the claim G ≤ G(h,ℓ) for q = 2, 4, 6, 8.
+- Lower bound: any two-block configuration (sizes l, q − l; p and r constant on each block). The best candidates
+  found by code/search_eps_lt_1_over_q.py (SLSQP over all (p, r), 80 random starts, four interior ε) for q = 3, 5
+  appeared two-block at the printed precision; the script does not test this. NOT proved: stationary points can
+  have three pair types (e.g. a single diagonal pair (z, z) next to (q−1)/2 pairs of each swapped type), which we
+  have not excluded. OPEN.
+
+## Lean
+
+`MO293913Statement.lean` states Theorem 2 as `OMA.S_mo_293913.main`: for every even q > 0 and 0 ≤ ε < 1/q,
+q·(η(h) + η(ℓ)) is the greatest element (`IsGreatest`) of the set of joint entropies
+Σ_i Σ_j η(p_i r_j) (η = `Real.negMulLog`) over all laws p, r on `Fin q` with Σ p_i r_i = ε. `MO293913.lean`
+proves it (`OMA.solution`) along the lines above: the joint entropy splits as H(p) + H(r); the case ε = 0 by the
+tangent-line bound at 2/q; for ε > 0 the certificate G ≤ G(h,ℓ), with the one-variable step done by the mean
+value theorem and the fact that {b : G*''(b) > 0} is an interval; and the explicit maximiser for attainment.
+`Check.lean` restates the bound and its attainment without the statement file's set (`MO293913Check.theorem2`).
+The same statement and proof were also prepared in the Left to Solve house format (problem mo-293913). The uniqueness of the
+maximiser is not in Lean.
+

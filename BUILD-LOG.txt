@@ -1,0 +1,10 @@
+Build log: Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, build of a fresh git clone of this repository
+(Mathlib already compiled), 2026-11-28 UTC, started through our local compile gate. Lake output below, unedited except that
+per-file progress lines (✔) are omitted.
+
+$ lake build
+gate: busy=10/14 waited=0s freeGB=19 at 2026-11-28T08:09:31Z
+ℹ [8710/8711] Built Check (11s)
+info: Check.lean:28:0: 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:29:0: 'MO293913Check.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8711 jobs).

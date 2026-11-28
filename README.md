@@ -1,29 +1,32 @@
 # Maximal joint entropy of independent X, Y with given P(X = Y): an answer to MathOverflow 293913 (preliminary)
 
-Version 0.1.1 (preliminary, 28 November 2026). v0.1.1: Harremoës–Topsøe (2001) read and credited.
+Version 0.2.0 (preliminary, 28 November 2026). v0.1.1: Harremoës–Topsøe (2001) read and credited. v0.2.0: Lean proof
+of Theorem 2; fixes from the Astra 6.2 and Gemini 4 Neon pre-publication reviews.
 
 ## 1. The question and the results
 
 MathOverflow [293913](https://mathoverflow.net/questions/293913) (Nikita, 2018; no answers when checked on
-28 November 2026) asks: for independent X, Y with values in {0, …, q−1} and P(X = Y) = ε, what is the maximal
+28 November 2026) asks: for independent X, Y with values in {0, …, q−1} (q ≥ 2) and P(X = Y) = ε, what is the maximal
 entropy H(X, Y), and where is it attained? The asker conjectured the optimum P(X=0) = P(Y=0) = α,
 P(X=k) = P(Y=k) = (1−α)/(q−1), with α² + (1−α)²/(q−1) = ε. A comment notes that this cannot work for ε < 1/q.
 
 | Case | Result | Status |
 |---|---|---|
-| ε ≥ 1/q, every q | **Theorem 1.** The asker's hypothesis is true: max H(X,Y) = 2H(α, β, …, β), α = (1 + √((q−1)(qε−1)))/q, β = (1−α)/(q−1), attained only at p = r = (α, β, …, β) up to permutation | paper proof; referee Fable: CORRECT |
-| ε < 1/q, q even | **Theorem 2.** max H(X,Y) = −q(h log h + ℓ log ℓ), h, ℓ = (1 ± √(1−qε))/q, attained only when P(X = i) = h on one half of the points and ℓ on the other, and Y is X with the halves swapped | paper proof (duality certificate); referee Fable: CORRECT |
-| ε < 1/q, q odd | ε = 0 is exact (log((q−1)/2) + log((q+1)/2)); for 0 < ε < 1/q only a strict upper bound and numerics | **OPEN** |
+| 1/q ≤ ε ≤ 1, every q ≥ 2 | **Theorem 1.** The asker's hypothesis is true: max H(X,Y) = 2H(α, β, …, β), α = (1 + √((q−1)(qε−1)))/q, β = (1−α)/(q−1), attained only when the laws p of X and r of Y are both (α, β, …, β), up to one common permutation of the values | paper proof; referees CORRECT (see below) |
+| 0 ≤ ε < 1/q, q even | **Theorem 2.** max H(X,Y) = −q(h log h + ℓ log ℓ), h, ℓ = (1 ± √(1−qε))/q, attained only when P(X = i) = h on one half of the points and ℓ on the other, and the law of Y assigns ℓ to the first half and h to the second (up to a permutation of the values) | paper proof (duality certificate); referees CORRECT; Lean-checked |
+| 0 ≤ ε < 1/q, q odd | ε = 0 is exact (log((q−1)/2) + log((q+1)/2)); for 0 < ε < 1/q only a strict upper bound and numerics | **OPEN** |
 
-No part is in Lean yet. Here H(X,Y) = H(X) + H(Y) by independence, with natural logarithms.
+Theorem 2 is checked in Lean 4 / Mathlib (bound and attainment; not the uniqueness of the maximiser); Theorem 1 and the odd-q remarks are not in Lean. Here H(X,Y) = H(X) + H(Y) by independence, with natural logarithms.
 
 ## 2. Proof ideas
 
 - **Theorem 1.** With m = (p+r)/2, concavity gives H(p) + H(r) ≤ 2H(m), and Σm² ≥ ⟨p,r⟩ = ε. Moving m toward the
   uniform law reduces to Σm² = ε exactly. At fixed index of coincidence Σm², the entropy is maximised by
-  (α, β, …, β): a perturbation argument excludes zero coordinates, Lagrange multipliers give at most two values,
-  and a second-order condition shows that the larger value occurs once.
-- **Theorem 2.** A Lagrangian certificate: G(a,b) = φ(a) + φ(b) − κ(a+b) − λab (φ(t) = −t log t) is at most
+  (α, β, …, β): for 1/q < ε < 1, a perturbation argument excludes zero coordinates, Lagrange multipliers give at
+  most two values, and a second-order condition shows that the larger value occurs once (ε = 1/q and ε = 1 are
+  immediate: the uniform law and a point mass).
+- **Theorem 2.** For ε = 0 the supports of p and r are disjoint, and log s + log(q − s) ≤ 2 log(q/2). For
+  0 < ε < 1/q, a Lagrangian certificate: G(a,b) = φ(a) + φ(b) − κ(a+b) − λab (φ(t) = −t log t) is at most
   G(h,ℓ) for all a, b ≥ 0, with equality only at (h,ℓ) and (ℓ,h). Summing over the q coordinates gives the bound,
   and parity is needed only to realise it.
 
@@ -40,20 +43,38 @@ NOTE.md has the full proofs.
 
 ## 4. Contents and checks
 
+**Lean (Theorem 2).** Requirements: [elan](https://github.com/leanprover/elan). The toolchain (Lean v4.33.1) and
+Mathlib (commit `0df444a360eaa60ab8c11dca51a86af692955474`) are pinned by `lean-toolchain`, `lakefile.toml` and
+`lake-manifest.json`.
+
+```
+lake exe cache get   # downloads the compiled Mathlib (several GB)
+lake build           # builds MO293913Statement.lean, MO293913.lean and Check.lean
+```
+
+The build prints `#print axioms` for `OMA.solution` and `MO293913Check.theorem2`; each must report only
+`[propext, Classical.choice, Quot.sound]`. `BUILD-LOG.txt` records a build from a fresh clone. The Lean sources use
+no proof placeholders, no added axioms and no `native_decide`.
+
+
 | File | What it is |
 |---|---|
-| `NOTE.md` | statements and proofs (Theorems 1, 2; odd-q remarks) |
-| `code/search_eps_ge_1_over_q.py` | ε ≥ 1/q: compares the hypothesis with two-level laws and with SLSQP over all (p, r) (60 starts), q ≤ 6 |
-| `code/search_eps_lt_1_over_q.py` | ε < 1/q: SLSQP over all (p, r) (80 starts), q = 2, …, 6 |
-| `code/check_certificate.py` | grid check of the Theorem 2 certificate G ≤ G(h,ℓ) for q = 2, 4, 6, 8 |
+| `NOTE.md` | statements and proofs (Theorems 1, 2; odd-q remarks; the Lean summary) |
+| `MO293913Statement.lean`, `MO293913.lean` | the Lean statement and proof of Theorem 2 |
+| `Check.lean` | an independent restatement, and the axiom report |
+| `BUILD-LOG.txt` | a fresh-clone build on the pinned toolchain |
+| `code/search_eps_ge_1_over_q.py` | ε ≥ 1/q: compares the formula with the best two-level laws (q = 2, …, 6, 8, 10) and with SLSQP over all (p, r) (60 starts, q = 2, …, 6), at interior ε; asserts agreement |
+| `code/search_eps_lt_1_over_q.py` | ε < 1/q: SLSQP over all (p, r) (80 starts, q = 2, …, 6, four interior ε); asserts agreement with Theorem 2 for even q; prints candidates for odd q |
+| `code/check_certificate.py` | finite-grid check of the Theorem 2 certificate G ≤ G(h,ℓ) for q = 2, 4, 6, 8; prints the predicted values |
 | `code/*.out` | their outputs |
-| `reviews/` | the referee reports (Fable) |
+| `reviews/` | the referee reports: Fable (an Anthropic model), and the pre-publication reviews by Astra 6.2 and Gemini 4 Neon |
 
 The scripts need Python 3 with numpy and scipy. They are numerical illustrations, not part of the proofs.
 
 ## 5. Authorship, AI disclosure, license
 
 - Ming-Chih Kao (Stanford University, GitHub @koolkao).
-- The proofs, code and text were written by Claude Code agents (Anthropic), directed by the owner. Fable
-  refereed both theorems. The owner directed the work and is responsible for it.
+- The proofs, code and text were written by Claude Code agents (Anthropic), directed by the owner. All referees are AI models: Fable (Anthropic) refereed both theorems, and Astra 6.2 and Gemini 4 Neon reviewed
+  the v0.1.1 package separately before v0.2.0; their fixes are applied. The owner directed the work and is
+  responsible for it.
 - Code and text: Apache License 2.0 (`LICENSE`). The question is by Nikita on MathOverflow (CC BY-SA 3.0).
