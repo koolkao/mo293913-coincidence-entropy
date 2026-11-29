@@ -1,7 +1,7 @@
 # MathOverflow 293913: maximal H(X,Y) for independent X, Y with P(X = Y) = ε
 
 Ming-Chih Kao, 28 November 2026. Written with Claude Code agents (see README §5).
-Preliminary version 0.8.0 (v0.8.0: Theorem 6, (H2) and (H4) for every odd q ≥ 7, computer-assisted; v0.7.1: fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.5.0–v0.7.0, see below; v0.7.0: Theorem 5 and Corollary 5.1, q = 5 computer-assisted; v0.6.0: the end ranges, Corollary 3.1 for every 0 < ε < 1/q; v0.5.0: Theorem 4 and Corollary 4.1, q = 3 computer-assisted; v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
+Preliminary version 0.8.1 (v0.8.1: Corollary 3.2, every odd q with 7 ≤ q ≤ 121; v0.8.0: Theorem 6, (H2) and (H4) for every odd q ≥ 7, computer-assisted; v0.7.1: fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.5.0–v0.7.0, see below; v0.7.0: Theorem 5 and Corollary 5.1, q = 5 computer-assisted; v0.6.0: the end ranges, Corollary 3.1 for every 0 < ε < 1/q; v0.5.0: Theorem 4 and Corollary 4.1, q = 3 computer-assisted; v0.1.1: Harremoës–Topsøe read and credited; v0.2.0: Lean proof of Theorem 2, fixes
 from the Astra 6.2 and Gemini 4 Neon pre-publication reviews; v0.3.0: Theorem 3; v0.4.0: Corollary 3.1; v0.4.1:
 fixes from the Astra 6.2 and Gemini 4 Neon reviews of v0.4.0).
 
@@ -15,8 +15,8 @@ package and found both CORRECT (their fixes are applied in v0.4.1). Theorem 4 (q
 priced problem and a certified statement (C); Corollary 4.1 (computer-assisted, FLINT/Arb) settles q = 3 for
 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416 (Fable: CORRECT WITH MINOR FIXES, applied). Theorem 5 (q = 5, v0.7.0) is the same priced-problem method with a structure lemma (at most three values, Rolle test);
 Corollary 5.1 (computer-assisted) settles q = 5 for 6.82·10⁻¹² ≤ 5ε ≤ 0.9942 (Fable: CORRECT WITH MINOR FIXES, applied, reviews/fable-theorem5.md). Astra 6.2 and Gemini 4 Neon reviewed the v0.5.0–v0.7.0 additions (reviews/prepub-v070-*.md); both found one rounding-direction defect in the q = 3 certifier (fixed in v0.7.1, runs redone with the same results) and otherwise only wording and reporting issues (fixed). Theorem 6 (v0.8.0, computer-assisted; Fable: CORRECT WITH MINOR FIXES, applied) proves (H2) and (H4) for every
-odd q ≥ 7 and every 0 < ε < 1/q, so for any other odd q only (H3) remains. OPEN: odd q ≥ 7
-outside the list ((H3) only), and the q = 3 and q = 5 end ranges. Theorem 2 is checked in Lean 4 / Mathlib
+odd q ≥ 7 and every 0 < ε < 1/q, so for any other odd q only (H3) remains. Corollary 3.2 (v0.8.1, computer-assisted) settles every odd q with
+7 ≤ q ≤ 121 and every 0 < ε < 1/q (per-q runs of the same programs). OPEN: odd q ≥ 123 ((H3) only), and the q = 3 and q = 5 end ranges. Theorem 2 is checked in Lean 4 / Mathlib
 (Lean v4.33.1, Mathlib 0df444a; axioms propext, Classical.choice, Quot.sound only; see §Lean); Theorems 1 and 3 are
 not in Lean.
 
@@ -550,6 +550,28 @@ directly.
 Referee: Fable (fresh context), CORRECT WITH MINOR FIXES (`reviews/fable-theorem6.md`). The one proof-critical item, a
 possible rounding sliver just above a = A₁ at the upper P₃ limit of Part P, is fixed (padded limit) and all runs are redone.
 
+**Corollary 3.2 (v0.8.1, computer-assisted).** For every odd q with 7 ≤ q ≤ 121 and every 0 < ε < 1/q, H(X, Y) is maximised
+exactly at the balanced two-block layout Z(a) with qε(a) = qε and at its mirror, up to one common permutation of the
+values, and nowhere else (maximum value as in Corollary 3.1).
+
+*Proof.* For the ten q of Corollary 3.1 this is Corollary 3.1. For each of the other 48 odd q in [17, 121] the two programs of Lemma C and of the v0.4.0 runs were run with the same
+arguments (`code/allq.out`; the statement and certificate of Lemma C apply verbatim to any odd q for which `odd_cusp.c`
+prints CERTIFIED: its exact checks c_k = 0 (k < v) and c_v > 0 are done in ℚ for the given q), together with Lemma T:
+- `./odd_cusp q 0.0207 10 9999/10000`: Lemma C for this q (all four margins > 0 for 0 < a ≤ a₁, qε(a₁) ≤ 0.9999);
+- `./odd_certify q 0.9999 1e-8 9999/10000 100000004/10000000000000000`: (H1)–(H4) for 1.00000004·10⁻⁸ ≤ qε ≤ 0.9999
+  (for q = 69 the run with the default end point missed the lower claim, qε(a_hi) being just above the target; it was
+  rerun with epsq_lo = 0.99·10⁻⁸ and the same claim targets);
+- Lemma T (a paper proof; `tail_check.py` is q-independent and is not rerun) for y ≥ 15, whose (H3) part needs q ≤ 121; the link qε ≤ 1.00000004·10⁻⁸ ⇒ y ≥ 15 does not depend on q.
+Every run printed CERTIFIED and exited 0, except the superseded first q = 69 run (kept in the log); `code/allq_check.py`
+checks the exact command lines, the exact CERTIFIED lines, the absence of NOT CERTIFIED/FAILED, two exit 0 lines and that
+all 48 q are present. Then Theorem 3 applies as in the proof of Corollary 3.1 (full range). ∎
+
+(Theorem 6 makes the (H2) and (H4) parts of these runs redundant; they are kept as an independent check.)
+
+Referee: Fable (fresh context), CORRECT WITH MINOR FIXES for the scope argument and CORRECT for the v0.8.0 post-review
+change to the κ tail bound of `h4_free.c` (ρ = an upper bound of max(θ, 1 − θ)); fixes (wording, the strict log check)
+applied (`reviews/fable-corollary-3-2.md`).
+
 ## Theorem 4 (q = 3, computer-assisted): the priced problem
 
 Notation as before; q = 3, A = {0, 1, 2}, φ(t) = −t log t, F(p, r) = H(p) + H(r). For λ ∈ ℝ and a law p put
@@ -752,7 +774,8 @@ flattens as λ ↓ 5) and 5ε < 6.82·10⁻¹² (prices roughly above 80; the do
 layouts (m coordinates (x₁, y₁), m + 1 coordinates (x₃, y₃)) and their mirrors. PROVED (computer-assisted, Corollary
 3.1, full range since v0.6.0) for q ∈ {7, 9, 11, 13, 15, 21, 31, 41, 61, 101} and every 0 < ε < 1/q, and (Corollary 4.1) for
 q = 3 and 9.18·10⁻⁷ ≤ 3ε ≤ 0.8416, and (Corollary 5.1, v0.7.0) for q = 5 and 6.82·10⁻¹² ≤ 5ε ≤ 0.9942. Since v0.8.0, (H2) and (H4)
-hold for every odd q ≥ 7 (Theorem 6). Still OPEN: the q = 3 and q = 5 end ranges, and all other odd q ≥ 7 ((H3) only).
+hold for every odd q ≥ 7 (Theorem 6). Since v0.8.1, every odd q with 7 ≤ q ≤ 121 is settled for every ε (Corollary 3.2). Still OPEN: the q = 3 and q = 5
+end ranges, and odd q ≥ 123 ((H3) only).
 
 ## Lean
 

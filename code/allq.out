@@ -1,0 +1,640 @@
+# Per-q runs for Corollary 3.2 (v0.8.1): the 48 odd q in [17, 121] not in Corollary 3.1.
+# Each block: odd_cusp (Lemma C for this q) and odd_certify (1.00000004e-8 <= q eps <= 0.9999); nice 15, shared machine.
+# q = 69: the first odd_certify run (epsq_lo 1e-8) missed the lower claim by rounding (all margins certified); it is kept at the end and superseded by the rerun with epsq_lo 0.99e-8.
+
+## q = 17
+$ ./odd_cusp 17 0.0207 10 9999/10000
+q=17 q*eps(a1) in 0.999893313121890 +/- 4.2667e-19; <= 9999/10000: yes
+q=17 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 17 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=17 boxes: 136279 (splits: dom 39, H2 400, H3 103792, H4 32047; max depth 25); a in [0.020040595978462451, 2.1249999803262698]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999969726e-20   (outward-rounded; lower end)
+q=17 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (175 s)
+
+## q = 19
+$ ./odd_cusp 19 0.0207 10 9999/10000
+q=19 q*eps(a1) in 0.999893232400548 +/- 2.1348e-19; <= 9999/10000: yes
+q=19 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 19 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=19 boxes: 130732 (splits: dom 39, H2 395, H3 108966, H4 21331; max depth 25); a in [0.020033037164049652, 2.1111110920196818]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999974359e-20   (outward-rounded; lower end)
+q=19 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (171 s)
+
+## q = 23
+$ ./odd_cusp 23 0.0207 10 9999/10000
+q=23 q*eps(a1) in 0.999893128094074 +/- 4.2734e-19; <= 9999/10000: yes
+q=23 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 23 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=23 boxes: 123049 (splits: dom 39, H2 390, H3 119970, H4 2649; max depth 25); a in [0.020023287114954109, 2.0909090728605584]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000000433e-19   (outward-rounded; lower end)
+q=23 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (166 s)
+
+## q = 25
+$ ./odd_cusp 25 0.0207 10 9999/10000
+q=25 q*eps(a1) in 0.999893093157013 +/- 2.1373e-19; <= 9999/10000: yes
+q=25 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 25 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=25 boxes: 126635 (splits: dom 39, H2 388, H3 126206, H4 1; max depth 26); a in [0.020020026170642476, 2.0833333157443166]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999997049e-20   (outward-rounded; lower end)
+q=25 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (168 s)
+
+## q = 27
+$ ./odd_cusp 27 0.0207 10 9999/10000
+q=27 q*eps(a1) in 0.999893065437490 +/- 1.0689e-19; <= 9999/10000: yes
+q=27 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 27 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=27 boxes: 132492 (splits: dom 39, H2 386, H3 132066, H4 0; max depth 26); a in [0.020017440808519936, 2.0769230597545425]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999994135e-20   (outward-rounded; lower end)
+q=27 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (185 s)
+
+## q = 29
+$ ./odd_cusp 29 0.0207 10 9999/10000
+q=29 q*eps(a1) in 0.999893043049078 +/- 2.1382e-19; <= 9999/10000: yes
+q=29 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 29 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=29 boxes: 138014 (splits: dom 39, H2 382, H3 137592, H4 0; max depth 26); a in [0.020015354014912556, 2.0714285546442976]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000000234e-19   (outward-rounded; lower end)
+q=29 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (195 s)
+
+## q = 33
+$ ./odd_cusp 33 0.0207 10 9999/10000
+q=33 q*eps(a1) in 0.999893009425101 +/- 1.0694e-19; <= 9999/10000: yes
+q=33 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 33 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=33 boxes: 148219 (splits: dom 40, H2 380, H3 147798, H4 0; max depth 26); a in [0.020012222484827709, 2.0624999838880225]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000002048e-19   (outward-rounded; lower end)
+q=33 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (207 s)
+
+## q = 35
+$ ./odd_cusp 35 0.0207 10 9999/10000
+q=35 q*eps(a1) in 0.999892996590505 +/- 4.2780e-19; <= 9999/10000: yes
+q=35 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 35 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=35 boxes: 152962 (splits: dom 40, H2 380, H3 152541, H4 0; max depth 26); a in [0.020011028043487832, 2.0588235135939179]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000002514e-19   (outward-rounded; lower end)
+q=35 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (205 s)
+
+## q = 37
+$ ./odd_cusp 37 0.0207 10 9999/10000
+q=37 q*eps(a1) in 0.999892985684876 +/- 1.0696e-19; <= 9999/10000: yes
+q=37 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 37 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=37 boxes: 157499 (splits: dom 40, H2 378, H3 157080, H4 0; max depth 27); a in [0.020010013557537495, 2.055555540007572]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000001969e-19   (outward-rounded; lower end)
+q=37 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (206 s)
+
+## q = 39
+$ ./odd_cusp 39 0.0207 10 9999/10000
+q=39 q*eps(a1) in 0.999892976332443 +/- 4.2787e-19; <= 9999/10000: yes
+q=39 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 39 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=39 boxes: 161832 (splits: dom 40, H2 378, H3 161413, H4 0; max depth 27); a in [0.020009143905253442, 2.0526315636474797]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999998857e-20   (outward-rounded; lower end)
+q=39 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (212 s)
+
+## q = 43
+$ ./odd_cusp 43 0.0207 10 9999/10000
+q=43 q*eps(a1) in 0.999892961200280 +/- 4.2792e-19; <= 9999/10000: yes
+q=43 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 43 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=43 boxes: 169999 (splits: dom 40, H2 377, H3 169581, H4 0; max depth 27); a in [0.02000773757632178, 2.0476190327587682]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000000640e-19   (outward-rounded; lower end)
+q=43 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (220 s)
+
+## q = 45
+$ ./odd_cusp 45 0.0207 10 9999/10000
+q=45 q*eps(a1) in 0.999892955021224 +/- 1.0698e-19; <= 9999/10000: yes
+q=45 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 45 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=45 boxes: 173856 (splits: dom 40, H2 376, H3 173439, H4 0; max depth 27); a in [0.020007163619206701, 2.0454545307895531]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999981038e-20   (outward-rounded; lower end)
+q=45 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (222 s)
+
+## q = 47
+$ ./odd_cusp 47 0.0207 10 9999/10000
+q=47 q*eps(a1) in 0.999892949568376 +/- 1.0699e-19; <= 9999/10000: yes
+q=47 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 47 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=47 boxes: 177579 (splits: dom 40, H2 376, H3 177162, H4 0; max depth 27); a in [0.020006657280260201, 2.0434782463856749]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999997528e-20   (outward-rounded; lower end)
+q=47 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (232 s)
+
+## q = 49
+$ ./odd_cusp 49 0.0207 10 9999/10000
+q=49 q*eps(a1) in 0.999892944729287 +/- 1.0699e-19; <= 9999/10000: yes
+q=49 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 49 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=49 boxes: 181174 (splits: dom 40, H2 376, H3 180757, H4 0; max depth 27); a in [0.02000620807167211, 2.0416666523510836]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999985937e-20   (outward-rounded; lower end)
+q=49 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (245 s)
+
+## q = 51
+$ ./odd_cusp 51 0.0207 10 9999/10000
+q=51 q*eps(a1) in 0.999892940412695 +/- 4.2798e-19; <= 9999/10000: yes
+q=51 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 51 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=51 boxes: 184647 (splits: dom 40, H2 376, H3 184230, H4 0; max depth 27); a in [0.020005807484141651, 2.039999985841157]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000003360e-19   (outward-rounded; lower end)
+q=51 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (241 s)
+
+## q = 53
+$ ./odd_cusp 53 0.0207 10 9999/10000
+q=53 q*eps(a1) in 0.999892936543879 +/- 4.2800e-19; <= 9999/10000: yes
+q=53 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 53 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=53 boxes: 188019 (splits: dom 40, H2 375, H3 187603, H4 0; max depth 28); a in [0.020005448552929746, 2.0384615244489588]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000001566e-19   (outward-rounded; lower end)
+q=53 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (248 s)
+
+## q = 55
+$ ./odd_cusp 55 0.0207 10 9999/10000
+q=55 q*eps(a1) in 0.999892933061167 +/- 2.1400e-19; <= 9999/10000: yes
+q=55 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 55 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=55 boxes: 191279 (splits: dom 40, H2 374, H3 190864, H4 0; max depth 28); a in [0.020005125531368621, 2.0370370231612078]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999994981e-20   (outward-rounded; lower end)
+q=55 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (237 s)
+
+## q = 57
+$ ./odd_cusp 57 0.0207 10 9999/10000
+q=57 q*eps(a1) in 0.999892929913282 +/- 4.2802e-19; <= 9999/10000: yes
+q=57 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 57 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=57 boxes: 194455 (splits: dom 40, H2 374, H3 194040, H4 0; max depth 28); a in [0.020004833642400348, 2.0357142719665511]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999976538e-20   (outward-rounded; lower end)
+q=57 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (239 s)
+
+## q = 59
+$ ./odd_cusp 59 0.0207 10 9999/10000
+q=59 q*eps(a1) in 0.999892927057290 +/- 4.2802e-19; <= 9999/10000: yes
+q=59 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 59 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=59 boxes: 197542 (splits: dom 40, H2 374, H3 197127, H4 0; max depth 28); a in [0.020004568887492996, 2.0344827449931557]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000002333e-19   (outward-rounded; lower end)
+q=59 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (246 s)
+
+## q = 63
+$ ./odd_cusp 63 0.0207 10 9999/10000
+q=63 q*eps(a1) in 0.999892922081796 +/- 4.2804e-19; <= 9999/10000: yes
+q=63 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 63 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=63 boxes: 203457 (splits: dom 40, H2 374, H3 203042, H4 0; max depth 28); a in [0.02000410782009196, 2.0322580511079655]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000002270e-19   (outward-rounded; lower end)
+q=63 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (196 s)
+
+## q = 65
+$ ./odd_cusp 65 0.0207 10 9999/10000
+q=65 q*eps(a1) in 0.999892919905492 +/- 8.5609e-19; <= 9999/10000: yes
+q=65 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 65 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=65 boxes: 206305 (splits: dom 40, H2 374, H3 205890, H4 0; max depth 28); a in [0.020003906220398139, 2.0312499866921572]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999998154e-20   (outward-rounded; lower end)
+q=65 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (196 s)
+
+## q = 67
+$ ./odd_cusp 67 0.0207 10 9999/10000
+q=67 q*eps(a1) in 0.999892917905709 +/- 1.0701e-19; <= 9999/10000: yes
+q=67 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 67 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=67 boxes: 209078 (splits: dom 40, H2 374, H3 208663, H4 0; max depth 28); a in [0.020003721015247507, 2.0303030170899339]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999988336e-20   (outward-rounded; lower end)
+q=67 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (185 s)
+
+## q = 69
+$ ./odd_cusp 69 0.0207 10 9999/10000
+q=69 q*eps(a1) in 0.999892916063164 +/- 8.5612e-19; <= 9999/10000: yes
+q=69 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 69 0.9999 0.99e-8 9999/10000 100000004/10000000000000000
+q=69 boxes: 211781 (splits: dom 40, H2 374, H3 211366, H4 0; max depth 28); a in [0.020003550410696819, 2.0294117517122885]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 990000002763e-20   (outward-rounded; lower end)
+q=69 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (125 s)
+
+## q = 71
+$ ./odd_cusp 71 0.0207 10 9999/10000
+q=71 q*eps(a1) in 0.999892914361177 +/- 2.1403e-19; <= 9999/10000: yes
+q=71 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 71 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=71 boxes: 214423 (splits: dom 40, H2 374, H3 214008, H4 0; max depth 28); a in [0.02000339285530784, 2.0285714155328138]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999972862e-20   (outward-rounded; lower end)
+q=71 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (226 s)
+
+## q = 73
+$ ./odd_cusp 73 0.0207 10 9999/10000
+q=73 q*eps(a1) in 0.999892912785257 +/- 2.1403e-19; <= 9999/10000: yes
+q=73 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 73 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=73 boxes: 217008 (splits: dom 40, H2 374, H3 216593, H4 0; max depth 28); a in [0.02000324700154308, 2.0277777648196507]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999959983e-20   (outward-rounded; lower end)
+q=73 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (226 s)
+
+## q = 75
+$ ./odd_cusp 75 0.0207 10 9999/10000
+q=75 q*eps(a1) in 0.999892911322765 +/- 4.2807e-19; <= 9999/10000: yes
+q=75 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 75 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=75 boxes: 219538 (splits: dom 40, H2 374, H3 219123, H4 0; max depth 28); a in [0.020003111674177676, 2.0270270141453262]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000003188e-19   (outward-rounded; lower end)
+q=75 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (302 s)
+
+## q = 77
+$ ./odd_cusp 77 0.0207 10 9999/10000
+q=77 q*eps(a1) in 0.999892909962633 +/- 4.2808e-19; <= 9999/10000: yes
+q=77 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 77 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=77 boxes: 222009 (splits: dom 40, H2 374, H3 221594, H4 0; max depth 28); a in [0.020002985844303336, 2.026315776664644]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999956993e-20   (outward-rounded; lower end)
+q=77 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (299 s)
+
+## q = 79
+$ ./odd_cusp 79 0.0207 10 9999/10000
+q=79 q*eps(a1) in 0.999892908695134 +/- 2.1404e-19; <= 9999/10000: yes
+q=79 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 79 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=79 boxes: 224428 (splits: dom 40, H2 374, H3 224013, H4 0; max depth 28); a in [0.020002868607816637, 2.0256410129011426]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000003207e-19   (outward-rounded; lower end)
+q=79 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (302 s)
+
+## q = 81
+$ ./odd_cusp 81 0.0207 10 9999/10000
+q=81 q*eps(a1) in 0.999892907511689 +/- 4.2808e-19; <= 9999/10000: yes
+q=81 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 81 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=81 boxes: 226798 (splits: dom 40, H2 374, H3 226383, H4 0; max depth 28); a in [0.020002759167527258, 2.0249999873260158]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000002147e-19   (outward-rounded; lower end)
+q=81 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (314 s)
+
+## q = 83
+$ ./odd_cusp 83 0.0207 10 9999/10000
+q=83 q*eps(a1) in 0.999892906404709 +/- 2.1404e-19; <= 9999/10000: yes
+q=83 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 83 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=83 boxes: 229128 (splits: dom 40, H2 374, H3 228713, H4 0; max depth 28); a in [0.020002656818203707, 2.0243902312913153]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999985689e-20   (outward-rounded; lower end)
+q=83 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (316 s)
+
+## q = 85
+$ ./odd_cusp 85 0.0207 10 9999/10000
+q=85 q*eps(a1) in 0.999892905367456 +/- 8.5618e-19; <= 9999/10000: yes
+q=85 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 85 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=85 boxes: 231407 (splits: dom 40, H2 374, H3 230992, H4 0; max depth 29); a in [0.020002560934015666, 2.0238095112584231]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999973020e-20   (outward-rounded; lower end)
+q=85 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (316 s)
+
+## q = 87
+$ ./odd_cusp 87 0.0207 10 9999/10000
+q=87 q*eps(a1) in 0.999892904393933 +/- 4.2809e-19; <= 9999/10000: yes
+q=87 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 87 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=87 boxes: 233637 (splits: dom 40, H2 374, H3 233222, H4 0; max depth 29); a in [0.020002470957944003, 2.0232558014597579]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999981352e-20   (outward-rounded; lower end)
+q=87 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (293 s)
+
+## q = 89
+$ ./odd_cusp 89 0.0207 10 9999/10000
+q=89 q*eps(a1) in 0.999892903478788 +/- 2.1405e-19; <= 9999/10000: yes
+q=89 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 89 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=89 boxes: 235831 (splits: dom 40, H2 373, H3 235417, H4 0; max depth 29); a in [0.020002386392810934, 2.0227272602884288]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000001676e-19   (outward-rounded; lower end)
+q=89 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (299 s)
+
+## q = 91
+$ ./odd_cusp 91 0.0207 10 9999/10000
+q=91 q*eps(a1) in 0.999892902617229 +/- 4.2810e-19; <= 9999/10000: yes
+q=91 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 91 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=91 boxes: 237980 (splits: dom 40, H2 372, H3 237567, H4 0; max depth 29); a in [0.020002306793653231, 2.0222222098359373]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000000424e-19   (outward-rounded; lower end)
+q=91 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (295 s)
+
+## q = 93
+$ ./odd_cusp 93 0.0207 10 9999/10000
+q=93 q*eps(a1) in 0.999892901804954 +/- 1.0702e-19; <= 9999/10000: yes
+q=93 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 93 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=93 boxes: 241071 (splits: dom 40, H2 372, H3 240658, H4 0; max depth 29); a in [0.020002231761211652, 2.0217391180988713]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000000516e-19   (outward-rounded; lower end)
+q=93 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (296 s)
+
+## q = 95
+$ ./odd_cusp 95 0.0207 10 9999/10000
+q=95 q*eps(a1) in 0.999892901038096 +/- 1.0703e-19; <= 9999/10000: yes
+q=95 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 95 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=95 boxes: 244316 (splits: dom 40, H2 372, H3 243903, H4 0; max depth 29); a in [0.020002160936354804, 2.0212765834570892]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000002240e-19   (outward-rounded; lower end)
+q=95 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (294 s)
+
+## q = 97
+$ ./odd_cusp 97 0.0207 10 9999/10000
+q=97 q*eps(a1) in 0.999892900313165 +/- 1.0703e-19; <= 9999/10000: yes
+q=97 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 97 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=97 boxes: 247515 (splits: dom 40, H2 372, H3 247102, H4 0; max depth 29); a in [0.020002093995284374, 2.0208333210921294]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000000207e-19   (outward-rounded; lower end)
+q=97 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (302 s)
+
+## q = 99
+$ ./odd_cusp 99 0.0207 10 9999/10000
+q=99 q*eps(a1) in 0.999892899627009 +/- 8.5621e-19; <= 9999/10000: yes
+q=99 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 99 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=99 boxes: 250660 (splits: dom 40, H2 372, H3 250247, H4 0; max depth 29); a in [0.020002030645400695, 2.0204081510686693]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000001980e-19   (outward-rounded; lower end)
+q=99 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (281 s)
+
+## q = 103
+$ ./odd_cusp 103 0.0207 10 9999/10000
+q=103 q*eps(a1) in 0.999892898359862 +/- 2.1405e-19; <= 9999/10000: yes
+q=103 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 103 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=103 boxes: 256790 (splits: dom 40, H2 372, H3 256377, H4 0; max depth 29); a in [0.020001913683793573, 2.0196078310246994]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000003033e-19   (outward-rounded; lower end)
+q=103 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (283 s)
+
+## q = 105
+$ ./odd_cusp 105 0.0207 10 9999/10000
+q=105 q*eps(a1) in 0.999892897773923 +/- 4.2811e-19; <= 9999/10000: yes
+q=105 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 105 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=105 boxes: 259772 (splits: dom 40, H2 370, H3 259361, H4 0; max depth 29); a in [0.020001859612956925, 2.0192307571579136]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999983906e-20   (outward-rounded; lower end)
+q=105 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (282 s)
+
+## q = 107
+$ ./odd_cusp 107 0.0207 10 9999/10000
+q=107 q*eps(a1) in 0.999892897216806 +/- 1.0703e-19; <= 9999/10000: yes
+q=107 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 107 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=107 boxes: 262725 (splits: dom 40, H2 370, H3 262314, H4 0; max depth 29); a in [0.02000180821001913, 2.0188679124936968]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999995251e-20   (outward-rounded; lower end)
+q=107 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (4494 s)
+
+## q = 109
+$ ./odd_cusp 109 0.0207 10 9999/10000
+q=109 q*eps(a1) in 0.999892896686551 +/- 4.2811e-19; <= 9999/10000: yes
+q=109 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 109 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=109 boxes: 265635 (splits: dom 40, H2 370, H3 265224, H4 0; max depth 29); a in [0.020001759293173632, 2.0185185065207927]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000000394e-19   (outward-rounded; lower end)
+q=109 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (4498 s)
+
+## q = 111
+$ ./odd_cusp 111 0.0207 10 9999/10000
+q=111 q*eps(a1) in 0.999892896181366 +/- 8.5623e-19; <= 9999/10000: yes
+q=111 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 111 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=111 boxes: 268489 (splits: dom 40, H2 370, H3 268078, H4 0; max depth 29); a in [0.020001712696191644, 2.0181818062196717]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000003152e-19   (outward-rounded; lower end)
+q=111 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (4505 s)
+
+## q = 113
+$ ./odd_cusp 113 0.0207 10 9999/10000
+q=113 q*eps(a1) in 0.999892895699609 +/- 8.5623e-19; <= 9999/10000: yes
+q=113 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 113 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=113 boxes: 271316 (splits: dom 40, H2 370, H3 270905, H4 0; max depth 29); a in [0.020001668266828296, 2.0178571309293432]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000001470e-19   (outward-rounded; lower end)
+q=113 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (186 s)
+
+## q = 115
+$ ./odd_cusp 115 0.0207 10 9999/10000
+q=115 q*eps(a1) in 0.999892895239773 +/- 2.1406e-19; <= 9999/10000: yes
+q=115 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 115 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=115 boxes: 274076 (splits: dom 40, H2 370, H3 273665, H4 0; max depth 29); a in [0.02000162586541724, 2.0175438477544994]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000001584e-19   (outward-rounded; lower end)
+q=115 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (184 s)
+
+## q = 117
+$ ./odd_cusp 117 0.0207 10 9999/10000
+q=117 q*eps(a1) in 0.999892894800473 +/- 1.0703e-19; <= 9999/10000: yes
+q=117 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 117 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=117 boxes: 276815 (splits: dom 40, H2 370, H3 276404, H4 0; max depth 29); a in [0.020001585363628588, 2.0172413674477854]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000000137e-19   (outward-rounded; lower end)
+q=117 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (182 s)
+
+## q = 119
+$ ./odd_cusp 119 0.0207 10 9999/10000
+q=119 q*eps(a1) in 0.999892894380435 +/- 1.0703e-19; <= 9999/10000: yes
+q=119 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 119 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=119 boxes: 279511 (splits: dom 40, H2 370, H3 279100, H4 0; max depth 29); a in [0.02000154664336859, 2.0169491407108193]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000003106e-19   (outward-rounded; lower end)
+q=119 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (154 s)
+
+## q = 121
+$ ./odd_cusp 121 0.0207 10 9999/10000
+q=121 q*eps(a1) in 0.999892893978486 +/- 2.1406e-19; <= 9999/10000: yes
+q=121 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 121 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=121 boxes: 282181 (splits: dom 40, H2 370, H3 281770, H4 0; max depth 29); a in [0.020001509595802665, 2.0166666548651131]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 999999986357e-20   (outward-rounded; lower end)
+q=121 CERTIFIED: every eps with 100000004/10000000000000000 <= q*eps <= 9999/10000
+exit 0 (154 s)
+
+## q = 69, first attempt (superseded)
+$ ./odd_cusp 69 0.0207 10 9999/10000
+q=69 q*eps(a1) in 0.999892916063164 +/- 8.5612e-19; <= 9999/10000: yes
+q=69 CERTIFIED: (H2)-(H4) margins > 0 for all a in (0, a1], a1 = 0.02069999999999999965027975 (the double nearest the input), and q*eps(a1) <= 9999/10000
+   (with the monotonicity of q*eps(a) and q*eps(0+) = 1 from NOTE.md: every eps with 9999/10000 <= q*eps < 1 is covered)
+exit 0
+$ ./odd_certify 69 0.9999 1e-8 9999/10000 100000004/10000000000000000
+q=69 boxes: 211781 (splits: dom 40, H2 374, H3 211366, H4 0; max depth 28); a in [0.020003550410696819, 2.029411751582396]
+  q*eps(a_lo) >= 999900000000e-12   (outward-rounded; upper end)
+  q*eps(a_hi) <= 100000004410e-19   (outward-rounded; lower end)
+q=69 NOT CERTIFIED: claim 100000004/10000000000000000 <= q eps <= 9999/10000 not established (hi ok, lo FAIL)
+exit 1 (225 s)
